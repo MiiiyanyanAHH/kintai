@@ -6,6 +6,7 @@ body {
   display: flex;
   flex-direction: column; /*縦方向に並べる*/
   font-family: sans-serif;
+  background-color: #F1F5F2;
 }
 
 /*フッター*/
@@ -176,18 +177,18 @@ nth-child()は親要素の中で何番目にある要素か指定するもの*/
 }
 
 .btn1{
-  background-color: #3867c5;
+  background-color: #356B57;
   margin-right: 20px;
 }
 .btn2{
-  background-color: #c94e4e;
+  background-color: #C47B54;
 }
 .btn1:hover{
-  background-color:#284a8e;
+  opacity: 0.8;
 }
 
 .btn2:hover{
-  background-color:#8a3535;
+  opacity: 0.8;
 }
 
 #narabi {

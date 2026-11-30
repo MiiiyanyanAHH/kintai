@@ -3,6 +3,7 @@ body{
     margin: 0;
     padding: 0; /*余計な余白消し*/
     min-height: 100vh;/*ページの最小の高さ100％*/
+    background-color: #F1F5F2;
 }
 
 .container {
