@@ -143,7 +143,7 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
                     <td><?php echo nl2br(htmlspecialchars($employee['hire_date'], ENT_QUOTES, 'UTF-8')); ?></td>                    
                     <td><?php echo htmlspecialchars($authorityNames,  ENT_QUOTES, 'UTF-8'); ?></td>
                     <td><?php echo htmlspecialchars($activeNames, ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><a href="employee_detail.php" class="syousai">詳細</a></td>
+                    <td><a href="employee_detail.php?id=<?= urlencode($employee['employee_id']) ?>" class="syousai">詳細</a></td>
             </tr>
             <?php endforeach; ?>
             </tbody>

@@ -1,0 +1,22 @@
+body {
+  margin: 0; /*外側、内側の余白なし*/
+  padding: 0;
+  height: 100vh; 
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /*縦方向に並べる*/
+  font-family: sans-serif;
+}
+
+/* ヘッダー */
+.header-nav {
+  display: flex;
+  align-items: center;/*上下中央*/
+  justify-content: space-between;/*左右配置。間に余白*/
+  flex-wrap: nowrap;/*次の行に折り返さない*/
+  width: 100%;
+  min-height: 60px;/*最低の高さ*/
+  padding: 0 10px;
+  box-sizing: border-box;/*幅や高さにpadding.borderを含めて計算*/
+  color: #f8f8ff;
+}
