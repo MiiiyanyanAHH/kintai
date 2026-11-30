@@ -726,3 +726,5 @@ confirmDeleteBtn.addEventListener('click', function(){
     </script>
   </body>
 </html>
+
+<!-- キンタくんのログ連携と月別勤怠修正のテストの続きから -->
