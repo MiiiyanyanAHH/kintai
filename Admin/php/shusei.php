@@ -210,6 +210,7 @@ unset($row);
   }
   }
   //日付順に並び変える（古い日付から新しい日付）
+  // 並び替え前のデータを確認
   usort($rows,function($a, $b){
     //日付を比較
     $dateCompare = strcmp($a['display_date'], $b['display_date']);
@@ -219,8 +220,15 @@ unset($row);
       return $dateCompare;
     }
     //同じ日付なら出勤時刻を比較
-    $timeA = $a['detail']['start_time'] ?? $a['shukin_time'] ?? '';
-    $timeB = $b['detail']['start_time'] ?? $b['shukin_time'] ?? '';
+    $timeA =  !empty($a['detail']['start_time']) 
+    ? $a['detail'] ['start_time']
+    : (!empty($a['shukin_time'])
+    ? substr($a['shukin_time'],11,8) : '');
+
+    $timeB = !empty($b['detail']['start_time'])
+        ? $b['detail']['start_time']
+        : (!empty($b['shukin_time'])
+        ? substr($b['shukin_time'], 11, 8): '');
 
     return strcmp($timeA,$timeB);
   });
