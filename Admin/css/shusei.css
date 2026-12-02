@@ -190,6 +190,8 @@ align-items: center;
   margin-left: auto;
   margin-right: auto;
   border-collapse: separate;
+  border: 1px solid #d5e2dd;
+  border-radius: 6px;
   border-spacing: 0;
   table-layout: fixed;
 }
@@ -199,7 +201,8 @@ align-items: center;
   position: sticky;
   top: 0;
   z-index: 2;
-  background-color: #3cc6a6;
+  background-color: #ddf3ec;
+  color: #285f50;
 }
 
 /* 各列の幅 */
@@ -222,11 +225,21 @@ align-items: center;
 /* 見出しとデータの位置を揃える */
 .table-scroll th,
 .table-scroll td {
+  border-right: 1px solid #d5e2dd;
+  border-bottom: 1px solid #d5e2dd;
   text-align: center;
   vertical-align: middle;
   padding: 10px 8px;
   box-sizing: border-box;
 }
+
+/* 偶数行に薄い色を付ける */
+.table-scroll tbody tr:nth-child(even){
+  background-color: #f3f8f6;
+}
+
+
+
 /* 検索エリア */
 .search-area{
   background-color: #f3f8f6;
@@ -325,3 +338,95 @@ align-items: center;
   transition: 0.2s;
 }
 
+/* 修正ボタン */
+.edit-btn{
+  background-color: #287F8D;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-btn:hover{
+  background-color: #1F6672;
+}
+
+/* 保存ボタン */
+.save-btn{
+  background-color: #35B98A;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover{
+  background-color: #279B70;
+}
+
+
+/* キャンセルボタン */
+.cancel-btn{
+  background-color: #737B80;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cancel-btn:hover{
+  background-color: #5D656A;
+}
+
+/* 勤怠を削除の部分 キャンセル */
+#cancelDeleteBtn{
+  background-color: #737b80;
+}
+#cancelDeleteBtn:hover{
+  background-color: #5d656a;
+}
+
+/* 選択した勤怠を削除ボタン */
+#confirmDeleteBtn{
+  background-color: #b94444;
+}
+#confirmDeleteBtn:hover{
+  background-color: #963636;
+}
+
+/* モーダルのキャンセルボタン */
+.modal-buttons button[type="button"]{
+  background-color: #737b80;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.modal-buttons button[type="button"]:hover{
+  background-color: #5d656a;
+}
+
+
+/* モーダルの追加ボタン */
+.modal-buttons button[type="submit"]{
+  background-color: #35b98a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.modal-buttons button[type="submit"]:hover{
+  background-color: #279b70;
+}

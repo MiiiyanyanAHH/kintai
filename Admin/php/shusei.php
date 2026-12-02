@@ -8,8 +8,8 @@ $admin_id = $_SESSION['admin_id']?? '';
     ''
 );
 
-//社員一覧を取得
-$stmt = $pdo->query("select * from employees");
+//社員一覧を取得退職者を除外
+$stmt = $pdo->query("select * from employees where retire_date is null");
 $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $rows = [];
@@ -431,6 +431,7 @@ unset($row);
                   <label>
                     勤務区分
                     <select id="addWorkType" required>
+                      <option value="" selected disabled>勤務区分を選択してください</option>
                       <option value="通常勤務">通常勤務</option>
                       <option value="有給">有給</option>
                       <option value="欠勤">欠勤</option>
