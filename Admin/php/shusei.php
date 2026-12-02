@@ -252,9 +252,10 @@ unset($row);
 
     <main class="container">
       <div class="shusei-content">
+        <div class="search-row">
         <h1>月別勤怠修正</h1>
-          <div class="grup">
-    <form method="GET">
+          <div class="grup search-area">
+            <form method="GET">
             <label>
               社員名
                 <select name="employee_id">
@@ -278,9 +279,11 @@ unset($row);
           <button type = "submit" name="search" value="1" class="preview-btn">表示</button>
   </form>
    </div>
+   </div>
 <!-- 表示後の処理 -->
  <?php if(isset($_GET['search']) && !empty($example)): ?>
   <!-- 社員ID・社員名・対象年月 -->
+   <div class="info-row">
     <div class="employee-info">
       <span class="employee-name">
       <?= htmlspecialchars($employee_id) ?>
@@ -293,7 +296,7 @@ unset($row);
     <!-- 操作ボタン -->
       <div class="attendance-buttons">
         <!-- 勤怠追加ボタン -->
-        <button type="button" class="add-btn">＋ 勤怠追加</button>
+        <button type="button" id="add-btn">＋ 勤怠追加</button>
         <!-- 削除モード開始 -->
          <button type="button" id="deleteModeBtn">－ 勤怠削除</button>
 
@@ -301,22 +304,26 @@ unset($row);
           <button type="button" id="cancelDeleteBtn" hidden>キャンセル</button>
           <button type="button" id="confirmDeleteBtn" hidden disabled>選択した勤怠を削除</button>
       </div>
+      </div>
     <!-- 勤怠一覧（チェックボックス・修正ボタン付き） -->
     
     <div class="kintai">
+      <div class="table-scroll">
           <table>
-            <tr>
+            <thead>
+             <tr>
               <th class="delete-column" hidden>選択</th>
-              <th>日付</th>
-              <th>出勤予定</th>
-              <th>出勤</th>
-              <th>退勤予定</th>
-              <th>退勤</th>
-              <th>勤務区分</th>
-              <th>操作</th>
+              <th class="col-date">日付</th>
+              <th class="col-plan">出勤予定</th>
+              <th class="col-time">出勤</th>
+              <th class="col-plan">退勤予定</th>
+              <th class="col-time">退勤</th>
+              <th class="col-type">勤務区分</th>
+              <th class="col-action">操作</th>
             </tr>
+            </thead>
             
-            
+          <tbody>
           <?php 
                     foreach($rows as $data){
                       echo '<tr
@@ -392,7 +399,9 @@ unset($row);
                       echo '</tr>';
                }
               ?> 
+              </tbody>
           </table>
+        </div>
       </div>
 
       <!-- ポップアップ -->
@@ -565,7 +574,7 @@ unset($row);
  }
       //ポップアップを取得する
       const addModal = document.getElementById('addModal');
-      const addBtn = document.querySelector('.add-btn');
+      const addBtn = document.getElementById('add-btn');
       const closeModal = document.getElementById('closeModal');
 
       //クリックしたときにポップアップを開閉する処理
