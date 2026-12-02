@@ -33,6 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // アカウントが無効ならログインさせない
     if($admin['active'] == 0) {
       $error = 'このアカウントは無効化されています。';
+
+    // 権限が非正規雇用ならログインさせない  
+    } else if($admin['authority'] == 2) {
+      $error = 'ログインする権限がありません。';
+
     } else {
       // ログイン成功 [セッションIDを新しくする処理, ログイン時にセッションIDを再生成することで、セッションIDを悪用されるリスクを減らすセキュリティ対策]
       session_regenerate_id(true);
