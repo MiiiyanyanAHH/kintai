@@ -1,4 +1,3 @@
-
 <!--詳細画面。無効化確認モーダル-->
 
 
@@ -8,7 +7,7 @@ session_start();
 
 // CSRFトークン生成
 if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 
@@ -158,6 +157,8 @@ try {
                   $admin_id = "未登録";
                 } elseif ($employees['admin_id'] === null) {
                   $admin_id = "未登録";
+                  }elseif($employees['active'] == 0){
+                  $admin_id = "無効化済み";
                 } else {
                   $admin_id = $employees['admin_id'];
                 }
@@ -174,6 +175,8 @@ try {
                   $password = "未登録";
                 } elseif ($employees['password'] === null) {
                   $password = "未登録";
+                }elseif($employees['active'] == 0){
+                  $password = "無効化済み";
                 } else {
                   $password = $employees['password'];
                 }
@@ -186,16 +189,31 @@ try {
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
 
-              <!--もしIDがヌルじゃないor非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ　有効１、無効0)-->
-              <?php
-              if ($employees['admin_id'] !== null && $employees['authority'] != 2): ?>
-                <button type="button" class="btn-acount" id="disable_modalbtn">
-                  アカウントを無効化
-                </button>
+              
+
+
+              <!--もしIDがヌルじゃないor非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ有効１、無効0)-->
+              <?php if (
+                $employees['admin_id'] !== null
+                && $employees['authority'] != 2
+              ): ?>
+
+                <?php if ($employees['active'] == 0): ?>
+
+                  <button type="button" class="btn-acount" id="enable_modalbtn">
+                    アカウントを有効化
+                  </button>
+
+                <?php elseif ($employees['active'] == 1): ?>
+
+                  <button type="button" class="btn-acount" id="disable_modalbtn">
+                    アカウントを無効化
+                  </button>
+
+                <?php endif; ?>
               <?php endif; ?>
 
-
-              <!--👍無効化していいか確認用モーダル-->
+              <!--🔵無効化していいか確認用モーダル-->
               <div id="disable_modal" class="modal" hidden>
                 <div class="modal-content">
                   <h2>アカウントの無効化</h2>
@@ -222,19 +240,63 @@ try {
                         はい
                       </button>
                     </form>
-                      <!--🌏もし無効かつパスとIDが存在しているならパスを***で表示しようかな🌏-->
+                    <!--🌏もし無効かつパスとIDが存在しているならパスを***で表示しようかな🌏-->
                   </div>
                 </div>
               </div>
 
+              <!--無効化トースト-->
               <?php
-              $show_complete = (($_GET['status']??'') === 'succes');
+              $show_complete = (($_GET['status'] ?? '') === 'success');
               ?>
-              <?php if($show_complete):?>
-                <div class="toast" id="toast">
+              <?php if ($show_complete): ?>
+                <div class="toast1" id="toast">
                   アカウントを無効化しました。
                 </div>
-                <?php endif; ?>
+              <?php endif; ?>
+
+
+
+
+              <!--🔴有効化していいか確認用モーダル-->
+              <div id="enable_modal" class="modal" hidden>
+                <div class="modal-content">
+                  <h2>アカウントの有効化</h2>
+
+                  <p>アカウントを有効化します</p>
+                  <p>よろしいですか？</p>
+
+                  <div class="modal-btn">
+                    <button type="button" id="cancel_enable" class="btn-accountNO">
+                      キャンセル
+                    </button>
+
+                    <form action="account_enable.php" method="POST">
+                      <input type="hidden" name="admin_id" value="<?= htmlspecialchars($employees['admin_id'])  ?>">
+
+                      <input type="hidden" name="employee_id"
+                        value="<?= htmlspecialchars($employees['employee_id']) ?>">
+
+                      <input type="hidden" name="csrf_token"
+                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+                      <button type="submit" class="btn-accountOK">
+                        はい
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!--有効化トースト-->
+              <?php
+              $show_complete = (($_GET['status'] ?? '') === 'successE');
+              ?>
+              <?php if ($show_complete): ?>
+                <div class="toast1" id="toast">
+                  アカウントを有効化しました。
+                </div>
+              <?php endif; ?>
 
             </div>
           </div>

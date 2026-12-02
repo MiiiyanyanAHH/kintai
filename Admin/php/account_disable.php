@@ -63,7 +63,6 @@ $stmt->execute([
     ':employee_id' => $employee_id
 ]);
 
-//URLの後ろにsuccessをつけて戻す
 header("Location: employee_detail.php?id=" . urlencode($employee_id) . "&status=success");
 exit();
 
