@@ -35,13 +35,38 @@
               <?php 
               
                   $pdo = new PDO('mysql:host=localhost;dbname=kinta_db;charset=utf8','root','');
-                  $sql = $pdo->prepare('select * from attendance_logs inner join employees on attendance_logs.employee_id = employees.employee_id order by time_stamp desc');
+                  $sql = $pdo->prepare('
+                  
+                  SELECT
+                    correction_logs.changed_at, 
+                    correction_logs.admin_id, 
+                    correction_logs.employee_id, 
+                    correction_logs.changed_item, 
+                    correction_logs.new_value, 
+                    correction_logs.operation_type 
+                    FROM correction_logs 
+                  ORDER BY correction_logs.changed_at DESC
+                  ');
+                  //correction_logs テーブルからデータを取得
+                  //更新日時
+                  //変更者ID
+                  //対象社員ID
+                  //変更項目
+                  //変更後の値
+                  //操作種別
+
                   $sql->execute();
-                    while($row = $sql->fetch()){
-                          echo '<tr>'.'<td>'.$row['time_stamp'].'</td>';
-                          echo '<td>'.$row['employee_id'].'</td>';
-                          echo '<td>'.$row['employee_name'].'</td>';
-                          echo '<td>'.$row['time_type'].'</td>'.'</tr>';
+
+                    while($row = $sql->fetch(PDO::FETCH_ASSOC)){  
+                          
+                          echo '<tr>';
+                          echo '<td>' . htmlspecialchars($row['changed_at']) . '</td>';
+                          echo '<td>' . htmlspecialchars($row['admin_id']) . '</td>';
+                          echo '<td>' . htmlspecialchars($row['employee_id']) . '</td>';
+                          echo '<td>' . htmlspecialchars($row['changed_item']) . '</td>';
+                          echo '<td>' .htmlspecialchars($row['new_value']) . '</td>';
+                          echo '<td>' . htmlspecialchars($row['operation_type']) . '</td>';
+                          echo '</tr>';
                     }
                 
               ?>

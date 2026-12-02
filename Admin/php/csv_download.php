@@ -42,7 +42,23 @@
               WHEN l.time_type = '退勤'
               THEN DATE_FORMAT(l.time_stamp, '%H:%i') 
           END
-        ) AS end_time
+        ) AS end_time,
+
+        /* 修正前の出勤・退勤時刻を取得するSQLを追加 */
+
+        MAX(
+          CASE
+              WHEN l.time_type = '出勤'
+              THEN l.time_stamp
+          END
+        ) AS original_start_timestamp,
+
+        MAX(
+          CASE
+              WHEN l.time_type = '退勤'
+              THEN l.time_stamp
+          END
+        ) AS original_end_timestamp
 
         FROM attendance AS a 
         
@@ -77,6 +93,125 @@
         ':end_date' => $endDate
       ]);
 
+      // SQLで取得した通常の勤怠情報を配列に保存
+      $attendanceList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+      // 管理者が追加・修正した勤怠情報を取得するSQL
+      $sql = "
+        SELECT d.detail_id,
+               d.employee_id,
+               e.employee_name,
+               d.work_date,
+               d.start_time,
+               d.end_time,
+               d.work_type,
+               d.original_start_timestamp,
+               d.original_end_timestamp,
+               d.operation_type
+
+               FROM attendance_details AS d
+
+               INNER JOIN employees AS e
+                     ON d.employee_id = e.employee_id
+
+                WHERE d.work_date >= :start_date
+                  AND d.work_date < :end_date
+                  AND d.is_deleted = 0
+
+                ORDER BY d.detail_id DESC";
+      
+       // SQLを実行する準備(データベースから勤怠データを取得する処理を書く)
+      $stmt = $pdo->prepare($sql);
+
+      // 検索期間を渡してして実行
+      $stmt->execute([
+        ':start_date' => $startDate,
+        ':end_date' => $endDate
+      ]);
+      
+      // 管理者が追加・修正した勤怠情報を配列に保存
+      $detailsList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+      // 2つの日時が同じかどうかを確認する(通常の勤怠情報と管理者の修正データの「修正前の時刻」が一致しているか確認するための処理)
+      $sameTimestamp = function($a,$b) {
+        // 両方NULLの場合は同じと判断
+        if(empty($a) && empty($b)) {
+          return true;
+        }
+        // 片方だけNULLの場合は違うと判断
+        if(empty($a) || empty($b)) {
+          return false;
+        }
+        // 日時を比較する
+        return strtotime($a) === strtotime($b);
+      };
+
+      // 通常の勤怠情報を1件ずつ確認
+      foreach ($attendanceList as &$row) {
+        // 管理者が追加・修正した勤怠情報を1件ずつ確認
+        foreach ($detailsList as $detail) {
+          // 修正データ以外は対象外
+          if ($detail['operation_type'] !== '修正') {
+            continue;
+          }
+          // 社員IDと勤務日を確認
+          if ($row['employee_id'] !== $detail['employee_id'] || $row['work_date'] !== $detail['work_date']) {
+            continue;
+          }
+          // 修正前の出勤時刻と、退勤時刻を確認
+          if (!$sameTimestamp($row['original_start_timestamp'], $detail['original_start_timestamp']) || 
+                    !$sameTimestamp($row['original_end_timestamp'], $detail['original_end_timestamp'])) {
+            continue;
+          }
+          // 修正後の勤怠情報を反映
+          $row['start_time'] = $detail['start_time'];
+          $row['end_time'] = $detail['end_time'];
+          $row['work_type'] = $detail['work_type'];
+
+          // 一致する修正データが見つかったので次の行へ
+          break;
+        }
+      }
+
+      // foreachで使用した参照を解除
+      unset($row);
+
+      // 管理者が追加した勤怠情報を1件ずつ確認
+      foreach ($detailsList as $detail) {
+        // 追加データ以外は対象外
+        if ($detail['operation_type'] !== '追加') {
+          continue;
+        }
+        // 通常の勤怠情報に新しい行として追加
+        $attendanceList[] = ['employee_id' => $detail['employee_id'],
+                             'employee_name' => $detail['employee_name'],
+                             'work_date' => $detail['work_date'],
+                             'start_plan' => null,
+                             'end_plan' => null,
+                             'start_time' => $detail['start_time'],
+                             'end_time' => $detail['end_time'],
+                             'work_type' => $detail['work_type']];
+      }
+
+       // 社員ID・勤務日・出勤時刻の順番に並び替え
+      usort($attendanceList, function($a,$b) {
+        // 社員IDを比較
+        $result = strcmp($a['employee_id'], $b['employee_id']);
+
+        if ($result !== 0) {
+          return $result;
+        }
+
+        // 勤務日を比較
+        $result = strcmp($a['work_date'], $b['work_date']);
+        if ($result !== 0) {
+          return $result;
+        }
+
+        // 出勤時刻を比較
+        return strcmp($a['start_time'] ?? '', $b['start_time'] ?? '');
+      });
+
       // 選択された年月を使って、ダウンロードするCSVファイルの名前を作成
       $filename = 'kintakun_' .$month. '.CSV';
 
@@ -104,23 +239,22 @@
         '勤務区分'
       ], ',', '"', ''); // ','←列を区切る文字  '"'←囲み文字  ''←空文字指定
 
-      //SQLで取得したデータを1行ずつ取り出して、連想配列として $row に保存する処理。
-      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+     // 統合した勤怠情報を1件ずつ取り出す
+     foreach ($attendanceList as $row) {
+        // 取り出した勤怠情報をCSV形式の1行として出力する
+        fputcsv($output, [$row['employee_id'],
+                          $row['employee_name'],
+                          $row['work_date'],
+                          substr($row['start_plan'] ?? '', 0, 5),
+                          substr($row['end_plan'] ?? '', 0, 5),
+                          $row['start_time'],
+                          $row['end_time'],
+                          $row['work_type']
+        ]);
+      }
 
-      fputcsv($output, [  // 取り出した勤怠データをCSV形式の1行として出力
-        $row['employee_id'],
-        $row['employee_name'],
-        $row['work_date'],
-        substr($row['start_plan'] ?? '', 0, 5),
-        substr($row['end_plan'] ?? '', 0, 5),
-        $row['start_time'],
-        $row['end_time'],
-        $row['work_type']
-      ]);
-    }
+      // CSVファイルを閉じる
+      fclose($output);
 
-    // CSVファイルを閉じる
-    fclose($output);
-
-    exit;
+      exit;
 ?>
