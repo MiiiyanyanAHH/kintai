@@ -105,7 +105,6 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
 
             <?php
               $authorityNames = "";
-              
             if($employee['authority'] !== null){
 
               switch((int)$employee['authority']){
