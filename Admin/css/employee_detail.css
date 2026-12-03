@@ -253,7 +253,7 @@ footer {
     background: white;
     width: 400px;
     max-width: 90%;
-    padding: 30px;
+    padding: 25px;
     border-radius: 12px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -276,6 +276,7 @@ footer {
     margin-top: 25px;
 }
 
+/*キャンセルボタン*/
 .btn-accountNO{
     margin-top: 10px;
   margin-left: 25px;
@@ -291,6 +292,7 @@ footer {
   text-align: center;
 }
 
+/*OKボタン*/
 .btn-accountOK{
     margin-top: 10px;
   margin-left: 25px;
@@ -317,16 +319,37 @@ footer {
     color: white;
     cursor: pointer;
 }
+
+/* モーダルのタイトル下線 */
+.modal-content h2 {
+  border-bottom: 1px solid #bec4b9;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  font-size: 30px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/*権限の選択ラジオボタン*/
+.modal-content label {
+    display: block;
+    margin-bottom: 20px;
+}
+
+
+
 /*モーダルここまで*/
 
-/*ここからトースト*/
+/*トースト*/
 .toast1{
   position: fixed;
-  top: 24px;
+  top: 0px;
   left: 40%;
-  border-radius: 7px;
-  background-color: #f5e1c2;
-  padding:20px 30px;
+  border-radius: 5px;
+  background-color: #28292b81;
+  padding: 24px 35px;
   z-index: 9999;
   font-size: 24px;
+  color: #ffffff;
 }
+

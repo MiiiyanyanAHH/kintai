@@ -157,7 +157,7 @@ try {
                   $admin_id = "未登録";
                 } elseif ($employees['admin_id'] === null) {
                   $admin_id = "未登録";
-                  }elseif($employees['active'] == 0){
+                } elseif ($employees['active'] == 0) {
                   $admin_id = "無効化済み";
                 } else {
                   $admin_id = $employees['admin_id'];
@@ -175,7 +175,7 @@ try {
                   $password = "未登録";
                 } elseif ($employees['password'] === null) {
                   $password = "未登録";
-                }elseif($employees['active'] == 0){
+                } elseif ($employees['active'] == 0) {
                   $password = "無効化済み";
                 } else {
                   $password = $employees['password'];
@@ -189,10 +189,8 @@ try {
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
 
-              
 
-
-              <!--もしIDがヌルじゃないor非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ有効１、無効0)-->
+              <!--もしIDがヌルじゃないかつ非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ有効１、無効0)-->
               <?php if (
                 $employees['admin_id'] !== null
                 && $employees['authority'] != 2
@@ -289,7 +287,7 @@ try {
               </div>
 
               <!--有効化トースト-->
-              <?php
+               <?php
               $show_complete = (($_GET['status'] ?? '') === 'successE');
               ?>
               <?php if ($show_complete): ?>
@@ -298,9 +296,9 @@ try {
                 </div>
               <?php endif; ?>
 
+
             </div>
           </div>
-
         </section>
 
       </div>
@@ -344,7 +342,12 @@ try {
 
   </main>
   <?php include('footer.php'); ?>
+  <?php include('authority_modal.php'); ?>
   <script src="../js/account_control.js"></script>
+  <script src="../js/Authority.js"></script>
+
+
+
 </body>
 
 </html>
