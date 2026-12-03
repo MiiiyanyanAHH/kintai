@@ -306,7 +306,18 @@ unset($row);
       </div>
       </div>
     <!-- 勤怠一覧（チェックボックス・修正ボタン付き） -->
-    
+    <!-- 色分けの凡例 -->
+     <div class="legend">
+        <div class="legend-item">
+            <span class="legend-color check-color"></span>
+            <span>要確認（打刻漏れ）</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color edited-color"></span>
+          <span>修正済み・追加</span>
+        </div>
+     </div>
     <div class="kintai">
       <div class="table-scroll">
           <table>
@@ -326,7 +337,37 @@ unset($row);
           <tbody>
           <?php 
                     foreach($rows as $data){
-                      echo '<tr
+                      
+
+                      //行の状態を判定する
+                      $rowClass = '';
+
+                      //管理者が追加・修正した勤怠
+                      if(isset($data['detail'])){
+                        $rowClass ='status-edited';
+                      }else{
+                        //実際の出勤・退勤時刻を取得
+                                            $checkStartTime = $data['shukin_time'] ?? '';
+                        $checkEndTime = $data['taikin_time'] ?? '';
+
+                        // 打刻漏れがある場合
+                        if(
+                          (
+                             !empty($data['start_plan']) ||
+                             !empty($checkStartTime) ||
+                              !empty($checkEndTime)
+                           ) &&
+                           (
+                              empty($checkStartTime) || 
+                              empty($checkEndTime)
+                           ) &&
+                           ($data['work_type'] ?? '') !== '欠勤'
+                           ){
+                            $rowClass = 'status-check';
+                        }
+                    }
+                      
+                      echo '<tr class="'.$rowClass.'"
                         data-employee-id="'.htmlspecialchars($employee_id, ENT_QUOTES, 'UTF-8').'"
                         data-work-date="'.htmlspecialchars($data['display_date'], ENT_QUOTES,'UTF-8').'"
                         data-original-start="'.htmlspecialchars($data['original_start_timestamp'] ?? '', ENT_QUOTES, 'UTF-8').'"
@@ -397,7 +438,7 @@ unset($row);
                       //修正ボタン
                       echo '<td><button type="button" class="edit-btn">修正</button></td>';
                       echo '</tr>';
-               }
+                    }
               ?> 
               </tbody>
           </table>
@@ -713,7 +754,7 @@ confirmDeleteBtn.addEventListener('click', function(){
   }
   //削除対象を確認
   //削除前に確認
-  if(!confirm('選択した勤怠を削除しますか？')){
+  if(!confirm('選択した勤怠を削除します。\n\n・修正した勤怠：修正前の状態に戻ります。\n・追加した勤怠：勤怠データが削除されます。\n\nよろしいですか？')){
     return;
   }
   //PHPに削除対象のIDを送信
