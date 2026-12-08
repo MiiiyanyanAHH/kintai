@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,10 +10,13 @@
   <title>CSV出力</title>
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/csv_export.css">
+  <link rel="stylesheet" href="../css/kanri_menu.css">
 </head>
 <body>
 
-<?php include('header.php'); ?>
+        <?php include('kanri_header.php'); ?>
+        <?php include('kanri_sidebar.php'); ?>
+
     <div class="container">
       <h1>CSV出力</h1> 
       <div class="grup">
@@ -24,5 +31,6 @@
       </div>
     </div>
 <?php include('footer.php'); ?>
+<script src="../js/kanri_menu.js"></script>
 </body>
 </html>

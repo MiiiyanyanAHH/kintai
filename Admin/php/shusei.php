@@ -245,10 +245,12 @@ unset($row);
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/shusei.css">
     <link rel="stylesheet" href="../css/shusei_modal.css">
+    <link rel="stylesheet" href="../css/kanri_menu.css">
   </head>
 
   <body>
-    <?php include('header.php'); ?>
+    <?php include('kanri_header.php'); ?>
+    <?php include('kanri_sidebar.php'); ?>
 
     <main class="container">
       <div class="shusei-content">
@@ -732,6 +734,8 @@ confirmDeleteBtn.addEventListener('click', function(){
   
 });
     </script>
+     <!-- ハンバーガーメニュー用JavaScript -->
+    <script src="../js/kanri_menu.js"></script>
   </body>
 </html>
 

@@ -10,96 +10,314 @@ body {
     background-color: #F1F5F2;
 }
 
-/* メイン部分 */
-.container {
+
+/* メイン画面全体 */
+.dashboard-main {
     flex: 1;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    padding: 40px 15px;
     min-height: 0;
 }
 
-/* 見出し */
-.container h1 {
-    font-size: clamp(28px, 3.5vw, 48px);
-    font-weight: bold;
-    text-align: center;
-    color: #315B49;
-    margin: 10px 0 35px;
+
+/* 左側のサイドメニュー */
+.sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    border-right: 1px solid #DCE5DF;
+    box-sizing: border-box;
+    padding: 25px 10px;
 }
 
-/* ボタンをまとめる白いカード */
-.menu-buttons {
+
+/* メニューを縦に並べる */
+.sidebar-menu {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
-
-    width: min(90%, 480px);
-    box-sizing: border-box;
-    padding: 35px 30px;
-
-    background-color: #FFFFFF;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    gap: 10px;
 }
 
-/* ボタン共通 */
-.menu-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-    width: 100%;
+/* サイドメニューのリンク */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
     min-height: 65px;
+    padding: 10px 15px;
     box-sizing: border-box;
 
-    border-radius: 8px;
-    color: #FFFFFF;
-    font-size: clamp(20px, 2.5vw, 30px);
+    border-radius: 10px;
+    color: #315B49;
+    font-size: 18px;
+    font-weight: bold;
     text-decoration: none;
 
-    padding: 10px;
     transition: 0.2s;
-    cursor: pointer;
 }
 
-/* 月別勤怠修正 */
-.menu-btn:nth-child(1) {
-    background-color: #356B57;
+
+/* メニューのアイコン */
+.menu-icon {
+    font-size: 25px;
+    width: 30px;
+    text-align: center;
 }
 
-/* ログ */
-.menu-btn:nth-child(2) {
-    background-color: #648257;
+
+/* 選択中のメニュー */
+.sidebar-link.active {
+    background-color: #DCEBE3;
+    color: #315B49;
 }
 
-/* CSV出力 */
-.menu-btn:nth-child(3) {
-    background-color: #C77D53;
+/*アイコンが背景色と同化してるから追加したよ*/
+/* サイドメニューの画像アイコン */
+.menu-icon img {
+    width: 25px;
+    height: 25px;
+    display: block;
+    object-fit: contain;
 }
 
-/* 社員管理 */
-.menu-btn:nth-child(4) {
-    background-color: #A58B65;
+.sidebar-link.active .menu-icon img {
+    filter: none;
 }
 
 /* マウスを乗せたとき */
-.menu-btn:hover {
-    opacity: 0.75;
+.sidebar-link:hover {
+    background-color: #E5EFE8;
 }
 
-/* 画面が小さい場合 */
-@media (max-width: 480px) {
-    .menu-buttons {
-        padding: 25px 20px;
-        gap: 15px;
-    }
 
-    .menu-btn {
-        min-height: 55px;
-    }
+/* 選択中のメニューは色を維持 
+.sidebar-link.active:hover {
+    background-color: #356B57;
+}*/
+
+
+/* 中央のコンテンツ */
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+
+/* 上段：時計とログイン者情報 */
+.top-area {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+}
+
+
+/* 時計カード */
+.clock-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+
+    min-height: 230px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* アナログ時計の仮表示 */
+.clock-circle {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 7px solid #B8CFC1;
+    border-radius: 50%;
+    color: #356B57;
+    font-size: 65px;
+}
+
+
+/* 時計の日付・時刻 */
+.clock-info {
+    text-align: center;
+    color: #356B57;
+}
+
+
+/* 日付 */
+#today-date {
+    font-size: clamp(15px, 1.5vw, 23px);
+    font-weight: bold;
+}
+
+
+/* 時刻 */
+#current-time {
+    font-size: clamp(28px, 3vw, 45px);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+
+/* ログイン者情報カード */
+.profile-card {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 230px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #EAF2EC;
+    border-radius: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ログイン情報 */
+.login-info {
+    color: #315B49;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+.login-label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.login-info h2 {
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+
+.authority-label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* 本日の出勤状況 */
+.attendance-status {
+    padding: 10px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    color: #315B49;
+}
+
+
+.attendance-status h3 {
+    font-size: 16px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+
+/* 出勤状況の各項目 */
+.status-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    padding: 12px 0;
+    border-top: 1px solid #DCE5DF;
+    font-size: 15px;
+}
+
+
+.status-item strong {
+    font-size: 22px;
+}
+
+
+/* 中段：出勤者一覧と予定一覧 */
+.attendance-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    /* 残りのスペースを使って一覧を広げる */
+    flex: 1;
+}
+
+
+/* 一覧カード */
+.attendance-card {
+    min-width: 0;
+    min-height: 280px;
+    overflow: hidden;
+
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 一覧の見出し */
+.card-heading {
+    padding: 15px;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* 出勤者の見出し */
+.green-heading {
+    background-color: #356B57;
+}
+
+
+/* 出勤予定の見出し */
+.orange-heading {
+    background-color: #C77D53;
+}
+
+
+/* 一覧表 */
+.attendance-card table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    color: #333333;
+}
+
+
+/* 表の見出しとデータ */
+.attendance-card th,
+.attendance-card td {
+    padding: 13px 8px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+
+/* 表の見出し */
+.attendance-card th {
+    background-color: #EAF2EC;
+    font-size: 16px;
+}
+
+
+/* 予定一覧の見出し */
+.attendance-card:nth-child(2) th {
+    background-color: #F8EBDD;
 }
