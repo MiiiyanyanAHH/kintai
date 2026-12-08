@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/preview.css">
+   <link rel="stylesheet" href="../css/kanri_menu.css">
   <title>プレビュー</title>
 </head>
 
@@ -264,9 +265,13 @@
 ?>
 
 <body>
+
+    <?php include('kanri_header.php'); ?>
+    <?php include('kanri_sidebar.php'); ?>
+
   <main class="container">
     <div>
-  <a href="csv_export.php?month=<?= htmlspecialchars($month, ENT_QUOTES, 'UTF-8')?>" class="back-link">&larr; 戻る</a>
+ 
 
       <p><?= $year ?>年<?= $monthnumber ?>月 プレビュー</p>                          
 
@@ -333,5 +338,6 @@
 
 </main>
    <?php include('footer.php'); ?> 
+   <script src="../js/kanri_menu.js"></script>
 </body>
 </html>

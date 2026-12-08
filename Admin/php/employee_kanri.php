@@ -39,6 +39,10 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
 ?>
 
 
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
   <head>
@@ -47,10 +51,13 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
     <title>社員一覧</title>
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/employee_kanri.css">
+    <link rel="stylesheet" href="../css/kanri_menu.css">
   </head>
 
   <body>
-    <?php include('header.php'); ?>
+    
+     <?php include('kanri_header.php'); ?>
+     <?php include('kanri_sidebar.php'); ?>
 
     <main class="container">
      <div class = "container2"> 
@@ -154,6 +161,7 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
       </div>
     </main>
     <?php include('footer.php'); ?>
+    <script src="../js/kanri_menu.js"></script>
   </body>
 
 </html>

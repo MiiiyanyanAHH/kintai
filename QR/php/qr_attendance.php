@@ -1,4 +1,3 @@
-
 <?php
 $data = json_decode(file_get_contents("php://input"),true);
 
@@ -12,7 +11,7 @@ $sql->execute([$employeeId,$qrIssueDate]);
   //検索結果をresultへ
   $result = $sql->fetch();
 
-  //データが取れた場合　
+  //データが取れた場合
   if($result){
     //退職日を検索しNULLだったらログテーブルを検索
     if($result["retire_date"] == NULL){
@@ -22,8 +21,6 @@ $sql->execute([$employeeId,$qrIssueDate]);
         //$sql=$pdo->prepare('select * from attendance_logs where employee_id=? and DATE(time_stamp)=? order by time_stamp desc limit 1');
         //$sql->execute([$employeeId,date('Y-m-d')]);
         //$todayLog = $sql->fetch();
-        //打刻日時を定義（打刻した時間）
-        //$attendanceTime = date('Y-m-d H:i:s');
 
         // 打刻日時を定義（実際に打刻した時間）テスト終わったらこれに戻す
         $attendanceTime = date('Y-m-d H:i:s');
@@ -31,25 +28,27 @@ $sql->execute([$employeeId,$qrIssueDate]);
         // 打刻日時を定義(テスト用)
         //$attendanceTime = '2026-11-26 04:00:01';
 
-        // 打刻日時から4時間1秒引いて、何日分の勤務なのかを取得する
+       // 打刻日時から4時間1秒引いて、勤務日を判定する
         $targetDate = date('Y-m-d', strtotime($attendanceTime . ' -4 hours -1 second'));
 
-        // 勤怠日の開始時刻(午前4時1秒)当日の勤務
+        // 勤怠日の開始時刻(午前4時1秒)
         $startTime = $targetDate . ' 04:00:01';
 
-        // 勤怠日の終了時刻(翌日の午前4時1秒)
+        // 開始時刻の日付から1日後の日付を取得する
         $nextDate = date('Y-m-d', strtotime($startTime . ' +1 day'));
+        // 翌日の午前4時00分01秒を終了時刻に設定する
         $endTime = $nextDate . ' 04:00:01';
 
-        // 勤怠日の範囲内にある、社員の最新の打刻ログを検索(4時1秒から翌日の4時までを検索する)
-        // 打刻日時（time_stamp）が、開始時刻以上かつ終了時刻より前である
+        // QRコードを読み取った社員の、勤務日の最新の打刻ログを検索する
         $sql = $pdo->prepare('select * from attendance_logs where employee_id=? and
         time_stamp >= ? and time_stamp < ? order by time_stamp desc limit 1');
+        // 社員ID・勤務開始時刻・勤務終了時刻を指定して検索する
         $sql->execute([$employeeId, $startTime, $endTime]);
+        // 検索結果（最新の打刻ログ）を取得する
         $todayLog = $sql->fetch();
         
         if($todayLog == false){
-            //対象IDのログデータがなかった場合
+            //対象社員の当日の打刻データがなかった場合
             // "出勤しました";
             $sql= $pdo->prepare('insert into attendance_logs (employee_id, time_stamp, time_type) values(?,?,?)');
             $sql->execute([
@@ -57,14 +56,12 @@ $sql->execute([$employeeId,$qrIssueDate]);
             ]);
             //出勤画面を返す
             echo json_encode([
-              //保存場所が違う
-            "page" => "http://localhost/kintai/QR/php/shukin_complete.php",
             "page" => "http://localhost/kintai/QR/php/shukin_complete.php",
                       "time" => date( "H:i", strtotime($attendanceTime))
             ]);
           
         } else {
-          //対象IDのログが見つかった場合
+          //対象社員の当日の打刻データが見つかった場合
           //現在時間（秒）-直近の打刻時間（秒）
           //テスト終わったらこれに戻す。↓
             $time = time() - strtotime($todayLog["time_stamp"]) ;

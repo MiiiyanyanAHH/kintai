@@ -11,10 +11,13 @@
     <title>管理者ダッシュボード</title>
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/attendance_logs.css">
+    <link rel="stylesheet" href="../css/kanri_menu.css">
   </head>
 
   <body>
-    
+     
+    <?php include('kanri_header.php'); ?>
+    <?php include('kanri_sidebar.php'); ?>
 
     <main class="container">
       <h1>出退勤ログ</h1>
@@ -59,7 +62,8 @@
     </main>   
     
     <?php include('footer.php'); ?>
-    <a href="admin_dashboard_log.php" class="back-link">&larr; 戻る</a>
+    <!-- <a href="admin_dashboard_log.php" class="back-link">&larr; 戻る</a> -->
+     <script src="../js/kanri_menu.js"></script>
   </body>
 
 </html>
