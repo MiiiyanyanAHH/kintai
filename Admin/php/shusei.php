@@ -8,8 +8,8 @@ $admin_id = $_SESSION['admin_id']?? '';
     ''
 );
 
-//社員一覧を取得
-$stmt = $pdo->query("select * from employees");
+//社員一覧を取得退職者を除外
+$stmt = $pdo->query("select * from employees where retire_date is null");
 $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $rows = [];
@@ -254,9 +254,10 @@ unset($row);
 
     <main class="container">
       <div class="shusei-content">
+        <div class="search-row">
         <h1>月別勤怠修正</h1>
-          <div class="grup">
-    <form method="GET">
+          <div class="grup search-area">
+            <form method="GET">
             <label>
               社員名
                 <select name="employee_id">
@@ -280,9 +281,11 @@ unset($row);
           <button type = "submit" name="search" value="1" class="preview-btn">表示</button>
   </form>
    </div>
+   </div>
 <!-- 表示後の処理 -->
  <?php if(isset($_GET['search']) && !empty($example)): ?>
   <!-- 社員ID・社員名・対象年月 -->
+   <div class="info-row">
     <div class="employee-info">
       <span class="employee-name">
       <?= htmlspecialchars($employee_id) ?>
@@ -295,7 +298,7 @@ unset($row);
     <!-- 操作ボタン -->
       <div class="attendance-buttons">
         <!-- 勤怠追加ボタン -->
-        <button type="button" class="add-btn">＋ 勤怠追加</button>
+        <button type="button" id="add-btn">＋ 勤怠追加</button>
         <!-- 削除モード開始 -->
          <button type="button" id="deleteModeBtn">－ 勤怠削除</button>
 
@@ -303,25 +306,70 @@ unset($row);
           <button type="button" id="cancelDeleteBtn" hidden>キャンセル</button>
           <button type="button" id="confirmDeleteBtn" hidden disabled>選択した勤怠を削除</button>
       </div>
+      </div>
     <!-- 勤怠一覧（チェックボックス・修正ボタン付き） -->
-    
+    <!-- 色分けの凡例 -->
+     <div class="legend">
+        <div class="legend-item">
+            <span class="legend-color check-color"></span>
+            <span>要確認（打刻漏れ）</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color edited-color"></span>
+          <span>修正済み・追加</span>
+        </div>
+     </div>
     <div class="kintai">
+      <div class="table-scroll">
           <table>
-            <tr>
+            <thead>
+             <tr>
               <th class="delete-column" hidden>選択</th>
-              <th>日付</th>
-              <th>出勤予定</th>
-              <th>出勤</th>
-              <th>退勤予定</th>
-              <th>退勤</th>
-              <th>勤務区分</th>
-              <th>操作</th>
+              <th class="col-date">日付</th>
+              <th class="col-plan">出勤予定</th>
+              <th class="col-time">出勤</th>
+              <th class="col-plan">退勤予定</th>
+              <th class="col-time">退勤</th>
+              <th class="col-type">勤務区分</th>
+              <th class="col-action">操作</th>
             </tr>
+            </thead>
             
-            
+          <tbody>
           <?php 
                     foreach($rows as $data){
-                      echo '<tr
+                      
+
+                      //行の状態を判定する
+                      $rowClass = '';
+
+                      //管理者が追加・修正した勤怠
+                      if(isset($data['detail'])){
+                        $rowClass ='status-edited';
+                      }else{
+                        //実際の出勤・退勤時刻を取得
+                                            $checkStartTime = $data['shukin_time'] ?? '';
+                        $checkEndTime = $data['taikin_time'] ?? '';
+
+                        // 打刻漏れがある場合
+                        if(
+                          (
+                             !empty($data['start_plan']) ||
+                             !empty($checkStartTime) ||
+                              !empty($checkEndTime)
+                           ) &&
+                           (
+                              empty($checkStartTime) || 
+                              empty($checkEndTime)
+                           ) &&
+                           ($data['work_type'] ?? '') !== '欠勤'
+                           ){
+                            $rowClass = 'status-check';
+                        }
+                    }
+                      
+                      echo '<tr class="'.$rowClass.'"
                         data-employee-id="'.htmlspecialchars($employee_id, ENT_QUOTES, 'UTF-8').'"
                         data-work-date="'.htmlspecialchars($data['display_date'], ENT_QUOTES,'UTF-8').'"
                         data-original-start="'.htmlspecialchars($data['original_start_timestamp'] ?? '', ENT_QUOTES, 'UTF-8').'"
@@ -392,9 +440,11 @@ unset($row);
                       //修正ボタン
                       echo '<td><button type="button" class="edit-btn">修正</button></td>';
                       echo '</tr>';
-               }
+                    }
               ?> 
+              </tbody>
           </table>
+        </div>
       </div>
 
       <!-- ポップアップ -->
@@ -424,6 +474,7 @@ unset($row);
                   <label>
                     勤務区分
                     <select id="addWorkType" required>
+                      <option value="" selected disabled>勤務区分を選択してください</option>
                       <option value="通常勤務">通常勤務</option>
                       <option value="有給">有給</option>
                       <option value="欠勤">欠勤</option>
@@ -567,7 +618,7 @@ unset($row);
  }
       //ポップアップを取得する
       const addModal = document.getElementById('addModal');
-      const addBtn = document.querySelector('.add-btn');
+      const addBtn = document.getElementById('add-btn');
       const closeModal = document.getElementById('closeModal');
 
       //クリックしたときにポップアップを開閉する処理
@@ -705,7 +756,7 @@ confirmDeleteBtn.addEventListener('click', function(){
   }
   //削除対象を確認
   //削除前に確認
-  if(!confirm('選択した勤怠を削除しますか？')){
+  if(!confirm('選択した勤怠を削除します。\n\n・修正した勤怠：修正前の状態に戻ります。\n・追加した勤怠：勤怠データが削除されます。\n\nよろしいですか？')){
     return;
   }
   //PHPに削除対象のIDを送信

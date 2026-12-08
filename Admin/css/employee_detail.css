@@ -33,15 +33,347 @@ footer {
   padding: 34px 30px;
   min-height: 0;
   overflow: auto;
+  
+}
+
+/* ページ上部（戻るボタン＋タイトル） */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/*題名*/
+.page-header h1 {
+  margin: 0;
+  margin-left:150px;
+  color: #1f2937;
+  font-size: 40px;
 }
 
 /*アイコン画像*/
 .prof img{
   max-width: 100%;
-  width: 110px;
+  width: 120px;
+  height: 120px;
+  margin-right: 25px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .con{
   display: flex;
   align-items: center;
+  width: 500px;
+  
 }
+
+/*左列のh2*/
+.con p{
+  margin: 0;
+  width:120px;
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+/* 左右2列のグリッド */
+.detail-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1230px; /* 広がりすぎ防止 */
+  width: 100%;
+  margin: 0 auto;
+}
+
+.left-col,
+.right-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* 白いカード共通デザイン */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  font-size: 28px;
+  color: #283a17;
+  border-bottom: 1px solid #bec4b9; /* 見出し下の薄い線 */
+}
+
+.prof-text {
+  flex: 1;
+}
+
+/*権限を変更ボタン*/
+.btn-outline {
+  margin-top: 10px;
+  padding: 6px 16px;
+  background-color: #ffffff;
+  color: #4d8348;
+  border: 1px solid #375c36;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/*アカウントを無効化ボタン*/
+.btn-acount {
+  margin-top: 10px;
+  margin-left: 25px;
+  padding: 6px 16px;
+  background-color: #ffffff;
+  color: #a0514c;
+  border: 1px solid #5c3f36;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/*権限を変更ボタン*/
+.btn-outline:hover {
+  background-color: #d2dfd3;
+}
+
+/*アカウントを無効化ボタン*/
+.btn-acount:hover {
+  background-color: #dfd2d2;
+}
+
+/* システム機能：横長青ボタン */
+.QR_area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 410px;
+  margin: 0 auto;
+}
+
+.QR_gr {
+  width: 100%;
+  padding: 12px;
+  background-color: #7b9176;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.QR_gr:hover {
+  background-color: rgb(169, 184, 171);
+}
+
+.form-label {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #374151;
+}
+
+.retire-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.btn-green {
+  padding: 10px 20px;
+  background-color: #d39b5b;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-green:hover {
+  background-color: #e5bb89;
+}
+
+.kihon span{
+  font-size: 20px;
+}
+.kanri span{
+  font-size: 21px;
+  margin-left: 10px;
+}
+.kanri p{
+  text-align: justify;
+  text-align-last: justify;
+  width: 130px;
+}
+
+
+/*モーダルの背景*/
+.modal{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+/* hiddenのときは非表示 */
+.modal[hidden] {
+    display: none !important;
+}
+
+/* モーダルの中身 */
+.modal-content {
+    background: white;
+    width: 400px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content p{
+  text-align: left;
+  text-align-last: left;
+  letter-spacing: normal;
+  width: auto;
+  line-height: 0.4;
+  padding-top: 9px;
+}
+
+/* ボタン */
+.modal-btn {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/*キャンセルボタン(アカウントを無効化します。本当によろしいですかのモーダルのボタン*/
+.btn-accountNO{
+    margin-top: 10px;
+  margin-left: 25px;
+  padding: 4px 16px;
+  background-color: #ffffff;
+  color: #a0514c;
+  border: 1px solid #5c3f36;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 120px;
+  height: 30px;
+  text-align: center;
+}
+
+/*OKボタン（アカウントを無効化します。よろしいですかのモーダルボタン）*/
+.btn-accountOK{
+    margin-top: 10px;
+  margin-left: 25px;
+  padding: 4px 16px;
+  background-color: #ffffff;
+  color: #a0514c;
+  border: 1px solid #5c3f36;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 120px;
+  height: 30px;
+  text-align: center;
+}
+
+.btn-accountNO:hover {
+    background-color: #93bebe;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-accountOK:hover {
+    background-color: #d18d8d;
+    color: white;
+    cursor: pointer;
+}
+
+/* モーダルのタイトル下線 */
+.modal-content h2 {
+  border-bottom: 1px solid #bec4b9;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  font-size: 30px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/*権限変更モーダルのラジオボタンの上の権限の文字*/
+.role-title{
+  display: block;
+  font-weight: 570;
+  margin-bottom: 20px;
+  font-size: 20px;
+
+}
+
+/*権限の選択ラジオボタン*/
+.modal-content label {
+    display: block;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+/*モーダルここまで*/
+
+
+/*アカウントを無効化・有効化トースト*/
+.toast1{
+  position: fixed;
+  top: 0px;
+  left: 40%;
+  border-radius: 5px;
+  background-color: #28292b81;
+  padding: 24px 35px;
+  z-index: 9999;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.toast-authority{
+  position: fixed;
+  top: 0px;
+  left: 40%;
+  border-radius: 5px;
+  background-color: #28292b81;
+  padding: 24px 35px;
+  z-index: 9999;
+  font-size: 24px;
+  color: #ffffff;
+}
+

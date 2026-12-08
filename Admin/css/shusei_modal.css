@@ -24,7 +24,11 @@
 /* タイトル */
 .modal-content h2{
   text-align: center;
-  margin-bottom: 25px;
+  margin: -32px -30px 25px;
+  padding: 20px;
+  background-color: #e8f7f2;
+  color: #236d58;
+  border-radius: 16px 16px 0 0;
 }
 
 /* 入力項目 */
@@ -41,6 +45,16 @@
   padding: 10px;
   margin-top: 6px;
   box-sizing: border-box;
+  border: 1px solid #c9d8d3;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #333333;
+  outline: none;
+  transition: 0.2s;
+}
+.modal-content input:focus,
+.modal-content select:focus{
+  border-color: #35b98a;
 }
 
 /* ボタン */
