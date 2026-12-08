@@ -313,7 +313,11 @@ try {
       </div>
 
 
+
+
+
       <!-- 右列 -->
+
       <div class="right-col">
 
 
@@ -323,9 +327,15 @@ try {
             <h2>システム機能</h2>
             <div class="QR_area">
               <div>
-                <button type="button" id="QR_show" class="QR_gr">QRコード表示</button>
+              <!--表示ボタンを押してDBから社員IDとQR識別日を取得する-->
+                <button type="button" id="QR_show" class="QR_gr"
+                data-employee-id="<?= htmlspecialchars($employees['employee_id'], ENT_QUOTES, 'UTF-8') ?>"
+                data-qr-date="<?= htmlspecialchars($employees['qr_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                >
+                QRコード表示</button>
               </div>
 
+              
               <div>
                 <button type="button" id="QR_reset" class="QR_gr">QRコード再発行</button>
               </div>
@@ -356,6 +366,9 @@ try {
   <?php include('qr_modal.php'); ?>
   <script src="../js/account_control.js"></script>
   <script src="../js/Authority.js"></script>
+  <!-- QRコード作成の外部ライブラリ読み込み -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../js/qr_modal.js"></script>
 
 
 
