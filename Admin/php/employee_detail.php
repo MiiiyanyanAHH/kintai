@@ -116,6 +116,9 @@ try {
                           case 1:
                             $authorityNames = "正社員";
                             break;
+
+                          default:
+                            $authorityNames = "非正規雇用";
                         }
                       } else {
                         $authorityNames = "非正規雇用";
@@ -188,6 +191,12 @@ try {
 
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
+              <?php if (isset($_GET['status']) && $_GET['status'] === 'auth_success'): ?>
+                <div class="toast-authority" id="Authority_toast">
+                  権限の変更が完了しました
+                </div>
+              <?php endif; ?>
+
 
 
               <!--もしIDがヌルじゃないかつ非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ有効１、無効0)-->
@@ -287,7 +296,7 @@ try {
               </div>
 
               <!--有効化トースト-->
-               <?php
+              <?php
               $show_complete = (($_GET['status'] ?? '') === 'successE');
               ?>
               <?php if ($show_complete): ?>
@@ -306,6 +315,7 @@ try {
 
       <!-- 右列 -->
       <div class="right-col">
+
 
         <!-- システム機能カード -->
         <section class="card sis">
@@ -343,6 +353,7 @@ try {
   </main>
   <?php include('footer.php'); ?>
   <?php include('authority_modal.php'); ?>
+  <?php include('qr_modal.php'); ?>
   <script src="../js/account_control.js"></script>
   <script src="../js/Authority.js"></script>
 

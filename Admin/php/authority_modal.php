@@ -1,7 +1,12 @@
+<?php
+/**
+*@var array $employees
+*/
+?>
+
 <!--権限を変更していいか確認するモーダル-->
 <!--変更する権限を選択するモーダル-->
-<!DOCTYPE html>
-<html lang="ja">
+
 <!--確認モーダル-->
 <div id="authority_confirm_modal" class="modal" hidden>
   <div class="modal-content">
@@ -27,22 +32,25 @@
 <div id="authority_Select" class="modal" hidden>
   <div class="modal-content">
 
-    <h2>権限の変更</h2>
+    <h2>新しい権限の選択</h2>
 
-    <p>
-      <span class="role-title">権限</span><br>
-      <label><input type="radio" name="role" value="0" required>管理者<br></label>
-      <label><input type="radio" name="role" value="1">正社員<br></label>
-      <label><input type="radio" name="role" value="2">非正規雇用<br></label>
-    </p>
+    <form action="Update_authority.php" method="POST">
+      <!--誰の権限を変更するか-->
+      <input type="hidden" name="employee_id"
+        value="<?= htmlspecialchars($employees['employee_id']) ?>">
 
-    <!-- キャンセルボタン -->
-    <button type="button" id="cancel_Authorityselect" class="btn-accountNO">キャンセル</button>
-    <!---登録するボタン-->
-    <button type="button" id="OK_Authorityselect" class="btn-accountOK">登録する</button>
+      <p>
+        <span class="role-title">権限</span><br>
+        <label><input type="radio" name="role" value="0" required>管理者<br></label>
+        <label><input type="radio" name="role" value="1">正社員<br></label>
+        <label><input type="radio" name="role" value="2">非正規雇用<br></label>
+      </p>
 
+      <!-- キャンセルボタン -->
+      <button type="button" id="cancel_Authorityselect" class="btn-accountNO">キャンセル</button>
+      <!---登録するボタン-->
+      <button type="submit" id="OK_Authorityselect" class="btn-accountOK">登録する</button>
+    </form>
 
   </div>
 </div>
-
-</html>

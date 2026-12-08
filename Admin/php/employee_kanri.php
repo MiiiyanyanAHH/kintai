@@ -114,6 +114,8 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
                 case 1:
                   $authorityNames = "正社員";
                   break;
+                  default:
+                  $authorityNames = "非正規雇用";
               }
               }else{
                 $authorityNames = "非正規雇用";
