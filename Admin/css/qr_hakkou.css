@@ -189,3 +189,42 @@ body{
     font-size: 21px;
     font-weight: bold;
 }
+
+/* パスワード入力欄とボタン */
+.account-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* パスワード入力欄 */
+.account-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #f1f0f0;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* 👀ボタン */
+.eye-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 7px;
+    background-color: #e8f1ec;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.eye-button:hover {
+    background-color: #d1e5d9;
+}

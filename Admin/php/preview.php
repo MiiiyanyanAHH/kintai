@@ -37,8 +37,7 @@
       $startDate = $month. '-01';
       $endDate = date('Y-m-d', strtotime($startDate. '+1month'));
 
-      // 通常の勤怠情報を取得
-      //  attendanceテーブルから、社員ID、社員名、勤務日、出勤予定、退勤予定、勤務区分を取得 
+      // 通常の勤怠情報を取得(attendanceテーブルから、社員ID、社員名、勤務日、出勤予定、退勤予定、勤務区分を取得 ) 
       $sql = "
         SELECT e.employee_id,
                e.employee_name,
