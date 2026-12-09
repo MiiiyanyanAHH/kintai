@@ -252,16 +252,6 @@ try {
                 </div>
               </div>
 
-              <!--無効化トースト-->
-              <?php
-              $show_complete = (($_GET['status'] ?? '') === 'success');
-              ?>
-              <?php if ($show_complete): ?>
-                <div class="toast1" id="toast">
-                  アカウントを無効化しました。
-                </div>
-              <?php endif; ?>
-
 
 
 
@@ -295,15 +285,8 @@ try {
                 </div>
               </div>
 
-              <!--有効化トースト-->
-              <?php
-              $show_complete = (($_GET['status'] ?? '') === 'successE');
-              ?>
-              <?php if ($show_complete): ?>
-                <div class="toast1" id="toast">
-                  アカウントを有効化しました。
-                </div>
-              <?php endif; ?>
+
+              
 
 
             </div>
@@ -377,6 +360,47 @@ try {
   <!-- QRコード作成の外部ライブラリ読み込み -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="../js/qr_modal.js"></script>
+
+
+<?php
+$show_complete = (($_GET['status'] ?? '') === 'successE');
+?>
+
+
+              <!--アカウントを有効化しましたのアラート-->
+<?php if ($show_complete): ?>
+  <script>
+    window.addEventListener('load', function() {
+      // 0.1秒（100ミリ秒）だけ待ってからアラートを出す
+      setTimeout(function() {
+        alert('アカウントを有効化しました。');
+
+        const url = new URL(window.location);
+        url.searchParams.delete('status');
+        history.replaceState(null, '', url);
+      }, 100);
+    });
+  </script>
+<?php endif; ?>
+
+
+<!--無効化アラート-->
+<?php
+$show_disable_complete = (($_GET['status'] ?? '') === 'success');
+?>
+<?php if ($show_disable_complete): ?>
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        alert('アカウントを無効化しました。');
+
+        const url = new URL(window.location);
+        url.searchParams.delete('status');
+        history.replaceState(null, '', url);
+      }, 100);
+    });
+  </script>
+<?php endif; ?>
 
 
 

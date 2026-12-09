@@ -75,6 +75,7 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
   //失敗を返す
   http_response_code(500);
 
+  //PHPからJavaScriptにJSON形式のエラーを渡す
   echo json_encode([
     'success'=> false,
     'message'=> '退職日の登録に失敗しました。'
