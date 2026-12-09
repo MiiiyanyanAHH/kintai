@@ -116,6 +116,9 @@ try {
                           case 1:
                             $authorityNames = "正社員";
                             break;
+
+                          default:
+                            $authorityNames = "非正規雇用";
                         }
                       } else {
                         $authorityNames = "非正規雇用";
@@ -188,6 +191,12 @@ try {
 
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
+              <?php if (isset($_GET['status']) && $_GET['status'] === 'auth_success'): ?>
+                <div class="toast-authority" id="Authority_toast">
+                  権限の変更が完了しました
+                </div>
+              <?php endif; ?>
+
 
 
               <!--もしIDがヌルじゃないかつ非正規じゃないなら、管理者アカウントを無効化or有効化へ変更するボタン（activ有効１、無効0)-->
@@ -287,7 +296,7 @@ try {
               </div>
 
               <!--有効化トースト-->
-               <?php
+              <?php
               $show_complete = (($_GET['status'] ?? '') === 'successE');
               ?>
               <?php if ($show_complete): ?>
@@ -304,8 +313,13 @@ try {
       </div>
 
 
+
+
+
       <!-- 右列 -->
+
       <div class="right-col">
+
 
         <!-- システム機能カード -->
         <section class="card sis">
@@ -313,8 +327,14 @@ try {
             <h2>システム機能</h2>
             <div class="QR_area">
               <div>
-                <button type="button" id="QR_show" class="QR_gr">QRコード表示</button>
+              <!--表示ボタンを押してDBから社員IDとQR識別日を取得する-->
+                <button type="button" id="QR_show" class="QR_gr"
+                data-employee-id="<?= htmlspecialchars($employees['employee_id'], ENT_QUOTES, 'UTF-8') ?>"
+                data-qr-date="<?= htmlspecialchars($employees['qr_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                >
+                QRコード表示</button>
               </div>
+
 
               <div>
                 <button type="button" id="QR_reset" class="QR_gr">QRコード再発行</button>
@@ -343,8 +363,13 @@ try {
   </main>
   <?php include('footer.php'); ?>
   <?php include('authority_modal.php'); ?>
+  <?php include('qr_modal.php'); ?>
+  <?php include('qr_reissue_modal.php'); ?>
   <script src="../js/account_control.js"></script>
   <script src="../js/Authority.js"></script>
+  <!-- QRコード作成の外部ライブラリ読み込み -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../js/qr_modal.js"></script>
 
 
 

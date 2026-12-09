@@ -61,6 +61,7 @@ if ($employee !== null) {
 <script src="../js/qr_hakkou.js"></script>
 
 
+
 <?php if(!empty($admin_id)):?>
 <!--ここからモーダル-->
 <div id="myModal" class="modal">
@@ -87,9 +88,16 @@ if ($employee !== null) {
         <!--パスワード-->
         <div class="account-item">
             <p class="label">パスワード</p>
-            <p class="value">
-                <?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>
-            </p>
+
+            <div class="account-input-wrap">
+                <input type="password"
+                         id="admin-password"
+                         class="account-input"
+                         value="<?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>"
+                         readonly>
+
+                <button type="button" class="eye-button" onclick="passwordview()">👀</button>
+            </div>
         </div>
 
         <div class="message">
@@ -118,6 +126,18 @@ window.onclick = function(event) {
   if (event.target == modal) {
     modal.style.display = "none";
   }
+}
+
+function passwordview() {
+    // パスワード欄を取得
+    const passwordInput = document.getElementById("admin-password");
+
+    // パスワードの表示・非表示を切り替える
+    if (passwordInput.type == "password") {
+        passwordInput.type = "text";
+    } else {
+        passwordInput.type = "password";
+    }
 }
 </script>
 <?php endif; ?>

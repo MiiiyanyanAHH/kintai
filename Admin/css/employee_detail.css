@@ -276,7 +276,7 @@ footer {
     margin-top: 25px;
 }
 
-/*キャンセルボタン*/
+/*キャンセルボタン(アカウントを無効化します。本当によろしいですかのモーダルのボタン*/
 .btn-accountNO{
     margin-top: 10px;
   margin-left: 25px;
@@ -292,7 +292,7 @@ footer {
   text-align: center;
 }
 
-/*OKボタン*/
+/*OKボタン（アカウントを無効化します。よろしいですかのモーダルボタン）*/
 .btn-accountOK{
     margin-top: 10px;
   margin-left: 25px;
@@ -330,6 +330,15 @@ footer {
   padding-top: 0;
 }
 
+/*権限変更モーダルのラジオボタンの上の権限の文字*/
+.role-title{
+  display: block;
+  font-weight: 570;
+  margin-bottom: 20px;
+  font-size: 20px;
+
+}
+
 /*権限の選択ラジオボタン*/
 .modal-content label {
     display: block;
@@ -338,10 +347,25 @@ footer {
 
 
 
+
+
 /*モーダルここまで*/
 
-/*トースト*/
+
+/*アカウントを無効化・有効化トースト*/
 .toast1{
+  position: fixed;
+  top: 0px;
+  left: 40%;
+  border-radius: 5px;
+  background-color: #28292b81;
+  padding: 24px 35px;
+  z-index: 9999;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.toast-authority{
   position: fixed;
   top: 0px;
   left: 40%;

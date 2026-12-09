@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/preview.css">
+   <link rel="stylesheet" href="../css/kanri_menu.css">
   <title>プレビュー</title>
 </head>
 
@@ -36,8 +37,7 @@
       $startDate = $month. '-01';
       $endDate = date('Y-m-d', strtotime($startDate. '+1month'));
 
-      // 通常の勤怠情報を取得
-      //  attendanceテーブルから、社員ID、社員名、勤務日、出勤予定、退勤予定、勤務区分を取得 
+      // 通常の勤怠情報を取得(attendanceテーブルから、社員ID、社員名、勤務日、出勤予定、退勤予定、勤務区分を取得 ) 
       $sql = "
         SELECT e.employee_id,
                e.employee_name,
@@ -264,9 +264,13 @@
 ?>
 
 <body>
+
+    <?php include('kanri_header.php'); ?>
+    <?php include('kanri_sidebar.php'); ?>
+
   <main class="container">
     <div>
-  <a href="csv_export.php?month=<?= htmlspecialchars($month, ENT_QUOTES, 'UTF-8')?>" class="back-link">&larr; 戻る</a>
+ 
 
       <p><?= $year ?>年<?= $monthnumber ?>月 プレビュー</p>                          
 
@@ -333,5 +337,6 @@
 
 </main>
    <?php include('footer.php'); ?> 
+   <script src="../js/kanri_menu.js"></script>
 </body>
 </html>
