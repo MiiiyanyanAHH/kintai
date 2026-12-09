@@ -6,7 +6,6 @@ body {
   display: flex;
   flex-direction: column; /*縦方向に並べる*/
   font-family: sans-serif;
-  background-color: #F1F5F2;
 }
 
 /*フッター*/
@@ -51,6 +50,10 @@ footer {
 
 .container2{
    display: flex;
+   justify-content: space-between;
+   align-items: center;
+   width: 80%;
+   margin: 0 auto 15px;
 }
 
 .container2,
@@ -59,11 +62,21 @@ footer {
 }
 
 .kanri-content{
-  width: 100%; 
+  width: auto; 
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   align-items: center;
-  gap:20px;
+  /* gap:20px; */
+}
+
+.kanri-content h1{
+  font-size: 40px;
+  font-weight: bold;
+  color: #000;
+  letter-spacing: 1px;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateY(-10px);
 }
 
 .kazoe_container{
@@ -72,36 +85,45 @@ footer {
   align-items: center;
 }
 .kazoe{
-  font-size: 20px;
-  margin-bottom: 19px;
-  margin-left: 30px;
-  background-color: #7f8d722d;
-  padding: 3px 60px;
-  border-radius: 19px;
+  font-size: 18px;
+  margin: 0;
+  background-color: #e5f0eb;
+  padding: 6px 20px;
+  border-radius: 10px;
+  color: #285F50;
 }
 .count-number {
-    color: rgb(32, 155, 15);
-    font-size: 23px;
+    color: #087864;
+    font-size: 24px;
+    font-weight: bold;
 }
 .yoko_con{
    display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  width: 80%;
+  margin: 0 auto 10px;
 }
 
 #narabi{
-  position: absolute;
-  left: 30px;
-  margin-top: -10px;
+  width: 80px;
+  height: 36px;
+  font-size: 16px;
+  color: #285f50;
+  background-color: #ffffff;
+  border: 1px solid #B5D9CC;
+  border-radius: 6px;
+  padding: 0 6px;
+  cursor: pointer;
 }
 
 .kintai table{
-  margin-top: 0px;
-  width: auto; /* 必要に応じて幅を微調整 */
-  min-width: 75%;
+  margin-top: 0;
+  width: 100%; /* 必要に応じて幅を微調整 */
+  min-width: 0;
   margin-left: auto;
   margin-right: auto;
-  border-collapse: collapse;
+  border-collapse: separate;
 }
 
 .kintai{
@@ -110,6 +132,8 @@ footer {
 
 /* テーブル部分だけスクロール*/
 #table_scroll {
+  width: 80%;
+  margin: 0 auto;
    flex: 1;           /* 残りのスペースを全部使う */
   min-height: 0;     /* 内容に合わせて無制限に伸びない */
   overflow-y: auto;  /* 縦スクロール */
@@ -118,10 +142,11 @@ footer {
 }
 
 .preview-table{
-  width: 80%;
+  width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   margin: 0 auto;
+  border: 1px solid #B5D9CC;
 }
 
 .preview-table th {
@@ -129,8 +154,16 @@ footer {
   height: 40px;
   top: 0;
   z-index: 2;
-  background-color: #354742;
-  color: rgb(255, 255, 255);
+  background-color: #C9E5DC;
+  color: #285F50;
+}
+
+/* 各セルに薄い緑の線 */
+.preview-table th,
+.preview-table td{
+  border-right: 1px solid #d5e2dd;
+  border-bottom: 1px sokid #d5e2dd;
+  box-sizing: border-box;
 }
 
 
@@ -156,29 +189,31 @@ nth-child()は親要素の中で何番目にある要素か指定するもの*/
 
 
 .btn{
-  text-align: right;
+  display: flex;
+  align-items: center;
   white-space: nowrap;
-  padding-right: 40px;
-  text-decoration: none;
-  border-radius: 12px;
-  gap: 10;
+  padding-right: 0px;
+  gap: 20px;
 }
 
 .btn1,
 .btn2{
+  font-weight: bold;
   text-decoration: none;
-  border-radius: 5px;
-  color: rgb(240, 241, 241);
-  padding: 9px 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 10px 16px;
   font-size: 18px;
   display: inline-block;
-  width: 120px;
+  width: 140px;
   text-align: center;
+  box-sizing: border-box;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
 }
 
 .btn1{
-  background-color: #356B57;
-  margin-right: 20px;
+  background-color: #397FAD;
 }
 .btn2{
   background-color: #C47B54;
@@ -191,17 +226,26 @@ nth-child()は親要素の中で何番目にある要素か指定するもの*/
   opacity: 0.8;
 }
 
-#narabi {
-    width: 150px;
-    height: 36px;
-    font-size: 17px;
-}
-
 /* 奇数行 */
 .preview-table tbody tr:nth-child(odd) {
-  background-color: #e2e9e0;
+  background-color: #F0F6F3;
 }
 
+/* 詳細ボタン */
+.syousai{
+  display: inline-block;
+  padding: 4px 14px;
+  background-color: #568675;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+.syousai:hover{
+  background-color: #28658d;
+}
 
 
 
