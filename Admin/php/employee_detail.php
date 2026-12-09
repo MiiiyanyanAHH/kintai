@@ -335,7 +335,7 @@ try {
                 QRコード表示</button>
               </div>
 
-              
+
               <div>
                 <button type="button" id="QR_reset" class="QR_gr">QRコード再発行</button>
               </div>
@@ -364,6 +364,7 @@ try {
   <?php include('footer.php'); ?>
   <?php include('authority_modal.php'); ?>
   <?php include('qr_modal.php'); ?>
+  <?php include('qr_reissue_modal.php'); ?>
   <script src="../js/account_control.js"></script>
   <script src="../js/Authority.js"></script>
   <!-- QRコード作成の外部ライブラリ読み込み -->
