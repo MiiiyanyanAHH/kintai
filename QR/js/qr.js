@@ -16,8 +16,8 @@ let contentHeight;
 const media = navigator.mediaDevices.getUserMedia({ audio: false, video: { width: 640, height: 480 } }).then((stream) => {
   video.srcObject = stream;
   video.onloadeddata = () => {
-    contentWidth = video.clientWidth;
-    contentHeight = video.clientHeight;
+    contentWidth = video.videoWidth;
+    contentHeight = video.videoHeight;
     canvasUpdate();
     checkImage();
   }
