@@ -64,26 +64,44 @@ input[type="date"] {
     padding: 4px 8px; /* 入力欄の内側に余白を付ける */
     font-size: 20px; /* 入力文字の大きさ */
     border: 2px solid #aaa; /* 枠線の太さと色 */
+    border-radius: 7px;
 }
 
-/* 権限の選択部分の設定 */
-form p {
-    font-size: 20px; /* 文字の大きさ */
-    margin: 20px 0 25px; /* 上下の余白を設定する */
-    line-height: 1.7; /* 行と行の間隔 */
+/* 権限の選択部分 */
+.role-group {
+    font-size: 20px;
+    margin: 20px 0 25px;
 }
 
-/* 権限の見出しの設定 */
+/* 権限の見出し */
 .role-title {
+    display: block;
     font-size: 24px;
-    font-weight: 590; /* 文字を少し太くする */
+    font-weight: 590;
+    margin-bottom: 8px;
 }
 
-/* ラジオボタンの設定 */
-input[type="radio"] {
-    margin: 0 5px 0 20px; /* ボタンの周囲に余白を付ける */
-    vertical-align: middle; /* 文字と上下の位置をそろえる */
+/* 権限の選択肢 */
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    margin-bottom: 5px;
+    font-size: 20px;
+    cursor: pointer;
 }
+
+/* ラジオボタン */
+.role-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
 
 /* 登録ボタンの設定 */
 button[type="submit"] {
@@ -96,6 +114,7 @@ button[type="submit"] {
     color: #222; /* 文字色 */
     font-size: 19px; /* 文字の大きさ */
     cursor: pointer; /* マウスを乗せるとポインターにする */
+    border-radius: 8px;
 }
 
 /* ボタンにマウスを乗せたときの設定 */
