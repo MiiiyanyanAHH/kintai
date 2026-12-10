@@ -64,81 +64,159 @@ if ($employee !== null) {
 
 <?php if(!empty($admin_id)):?>
 <!--ここからモーダル-->
+
+
+
+
+
+<!-- アカウント発行完了モーダル -->
 <div id="myModal" class="modal">
   <div class="modal-content">
+
+    <!-- 閉じるボタン -->
     <span class="close-button">×</span>
 
+    <!-- タイトル -->
     <div class="modal-title">
-        <p class="title">アカウント発行完了</p>
-        <p class = "modal-subtitle">管理者アカウントを発行しました</p>
+      <p class="title">アカウント発行完了</p>
+      <p class="modal-subtitle">
+        管理者アカウントを発行しました
+      </p>
     </div>
 
-        <p class="employee-name">
-            対象社員：<?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
-        </p>
+    <!-- 対象社員 -->
+    <p class="employee-name">
+      対象社員：
+      <?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
+    </p>
 
-        <!--管理者ID-->
-        <div class="account-item">
-            <p class="label">管理者ID</p>
-            <p class="value">
-                <?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>
-            </p>
+    <!-- 管理者ID -->
+    <div class="account-item">
+        <p class="label">管理者ID</p>
+
+        <div class="account-input-wrap">
+            <input type="text"
+                   id="admin-id"
+                   class="account-input"
+                   value="<?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>"
+                   readonly>
+
+            <button type="button"
+                    class="copy-button"
+                    onclick="copyAccount('admin-id')">
+                📋
+            </button>
         </div>
+    </div>
 
-        <!--パスワード-->
-        <div class="account-item">
-            <p class="label">パスワード</p>
+    <!-- パスワード -->
+    <div class="account-item">
+        <p class="label">パスワード</p>
 
-            <div class="account-input-wrap">
-                <input type="password"
-                         id="admin-password"
-                         class="account-input"
-                         value="<?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>"
-                         readonly>
+        <div class="account-input-wrap">
+            <input type="password"
+                   id="admin-password"
+                   class="account-input"
+                   value="<?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>"
+                   readonly>
 
-                <button type="button" class="eye-button" onclick="passwordview()">👀</button>
-            </div>
+            <button type="button"
+                    class="eye-button"
+                    onclick="passwordview()">
+                👀
+            </button>
+
+            <button type="button"
+                    class="copy-button"
+                    onclick="copyAccount('admin-password')">
+                📋
+            </button>
         </div>
+    </div>
 
-        <div class="message">
-            <p class="k">ご確認ください</p>
-            <p>発行した管理者IDとパスワードを、対象の社員に伝えてください。</p>
-        </div>
+    <!-- コピー完了メッセージ -->
+    <p id="copy-message" class="copy-message" aria-live="polite"></p>
+
+    <div class="message">
+        <p class="k">ご確認ください</p>
+        <p>発行した管理者IDとパスワードを、対象の社員に伝えてください。</p>
+    </div>
   </div>
 </div>
 
+
+
+
+
+
+
+
 <!--JS.モーダル設定-->
 <script>
+
 var modal = document.getElementById("myModal");
 var closeButton = document.querySelector(".close-button");
 
+// モーダルを表示
 window.onload = function() {
-  setTimeout(function() {
-    modal.style.display = "flex";
-  }, 0);
+    setTimeout(function() {
+        modal.style.display = "flex";
+    }, 0);
 }
 
+// 閉じるボタン
 closeButton.onclick = function() {
-  modal.style.display = "none";
-}
-
-window.onclick = function(event) {
-  if (event.target == modal) {
     modal.style.display = "none";
-  }
 }
 
+// モーダルの外側をクリックしたとき
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+// パスワードの表示・非表示
 function passwordview() {
-    // パスワード欄を取得
+
     const passwordInput = document.getElementById("admin-password");
 
-    // パスワードの表示・非表示を切り替える
     if (passwordInput.type == "password") {
         passwordInput.type = "text";
     } else {
         passwordInput.type = "password";
     }
 }
+
+
+// 管理者ID・パスワードをコピーする
+async function copyAccount(inputId) {
+
+    // コピーする入力欄を取得
+    const input = document.getElementById(inputId);
+
+    // コピー完了メッセージを取得
+    const message = document.getElementById("copy-message");
+
+    try {
+        // 入力欄の値をコピーする
+        await navigator.clipboard.writeText(input.value);
+
+        // コピーした項目に合わせてメッセージを変更
+        if (inputId === "admin-id") {
+            message.textContent = "管理者IDをコピーしました。";
+        } else {
+            message.textContent = "パスワードをコピーしました。";
+        }
+
+    } catch (error) {
+
+        // コピーに失敗した場合
+        message.textContent = "コピーできませんでした。";
+    }
+}
+
+
 </script>
 <?php endif; ?>
 

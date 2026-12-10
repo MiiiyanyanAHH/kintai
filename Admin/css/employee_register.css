@@ -4,16 +4,18 @@ body{
     padding: 0; /*余計な余白消し*/
     min-height: 100vh;/*ページの最小の高さ100％*/
     background-color: #F1F5F2;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
-    flex: 1;/*ボディの要素いっぱいにコンテナ伸ばす。*/
+    flex: 1;
     display: flex;
-    flex-direction: column;/*中の要素を縦方向に並べる*/
-    align-items: center;/*左右の中央*/
-    justify-content: center;/*上下の中央*/
-    box-sizing: border-box;/*余白も含めて全体のサイズ計算*/
-    padding: 30px 20px;/*画面が小さいときに画面崩れ防止*/
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: 20px 20px;
 }
 
 /* フォームの中身を縦に並べる */
@@ -91,4 +93,26 @@ button:hover {
     background-color: #373335;
     color: white;
     cursor: pointer;
+}
+
+/* 戻るボタン */
+.backbutton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 35px;
+    left: 5px;
+    width: 120px;
+    height: 47px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    color: #087864;
+    border-radius: 40px;
+    border: 1px solid #b8e5da;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }
