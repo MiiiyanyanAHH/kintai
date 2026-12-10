@@ -32,14 +32,16 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <div class="message">
             <h1>ログアウトしますか？</h1>
             <p>再度ログインが必要になります</p>
-        </div>
-
-        <div class="buttons">
+            <div class="buttons">
             <a href="admin_dashboard.php" class="cancel-btn">キャンセル</a>
             <form action="logout.php" method = "post">
             <button type = "submit" class = "logout-btn">ログアウト</button>
             </form>
         </div>
+
+        </div>
+
+        
         
     </main>
 <?php include('footer.php');?>
