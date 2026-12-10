@@ -4,6 +4,8 @@ body{
     padding: 0; /*余計な余白消し*/
     min-height: 100vh;/*ページの最小の高さ100％*/
     background-color: #F1F5F2;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
@@ -91,4 +93,26 @@ button:hover {
     background-color: #373335;
     color: white;
     cursor: pointer;
+}
+
+/* 戻るボタン */
+.backbutton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 35px;
+    left: 5px;
+    width: 120px;
+    height: 47px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    color: #087864;
+    border-radius: 40px;
+    border: 1px solid #b8e5da;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }

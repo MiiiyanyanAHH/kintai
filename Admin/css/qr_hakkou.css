@@ -228,3 +228,32 @@ body{
 .eye-button:hover {
     background-color: #d1e5d9;
 }
+
+
+/* コピー・表示切替ボタン */
+.copy-button,
+.eye-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 7px;
+    background-color: #e8f1ec;
+    cursor: pointer;
+    font-size: 19px;
+    transition: background-color 0.2s;
+}
+
+/* ボタンにマウスを乗せたとき */
+.copy-button:hover,
+.eye-button:hover {
+    background-color: #d1e5d9;
+}
+
+/* コピー完了メッセージ */
+.copy-message {
+    min-height: 20px;
+    margin: 5px 0;
+    color: #356B57;
+    font-size: 13px;
+}
