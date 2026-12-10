@@ -305,8 +305,8 @@ footer {
 /*いいえボタン（アカウントを無・有効化します。と権限変更しますの確認のモーダルボタン）*/
 .btn-accountNO {
     padding: 4px 16px;
-    background-color: #666464;
-    color: #f7f7f7;
+    background-color: #d9d9d9;
+    color: #1b1a1a;
     border: none;
     border-radius: 6px;
     font-weight: bold;
@@ -317,8 +317,8 @@ footer {
     margin: 0;
 }
 .btn-accountNO:hover {
-    background-color: #323535;
-    color: white;
+    background-color: #b5b5b5;
+    color: rgb(29, 27, 27);
 }
 
 
@@ -327,8 +327,8 @@ footer {
 /* OKボタン */
 .btn-accountOK {
     padding: 4px 16px;
-    background-color: #74b986;
-    color: #fffefe;
+    background-color: #286e5e;
+    color: #ffffff;
     border: none;
     border-radius: 6px;
     font-weight: bold;
@@ -340,7 +340,7 @@ footer {
 }
 
 .btn-accountOK:hover {
-    background-color: #497555;
+    background-color: #1e5246;
     color: white;
 }
 
@@ -534,6 +534,7 @@ footer {
 /* 注意事項 */
 .account-result-message {
     margin-top: 20px;
+    margin-bottom: 8px;
     padding: 12px;
     background: #f1f5f2;
     border-radius: 8px;
@@ -621,5 +622,225 @@ footer {
 #qr_close:hover {
     background-color: #323535;
 }
-/*------------------*QRコードを再発行しますかのモーダル--------------*/
 
+
+
+/*------------------ここからQRコードを再発行のモーダル--------------*/
+
+
+/*確認モーダルは下の方でまとめてつくってます。QR再発行確認と、退職日確認共通*/
+
+
+
+
+
+
+/* =====================================
+   QRコード再発行完了モーダル
+===================================== */
+
+/* モーダル本体 */
+.qr-reissue-content {
+    width: 400px;
+    padding: 30px;
+}
+
+/* QRコード */
+.qr-reissue-print-area {
+    text-align: center;
+}
+
+.qr-reissue-print-area .qr-code {
+    display: inline-block;
+    border: 1px dashed #000;
+    padding: 30px;
+    margin: 15px auto;
+}
+
+/* ボタン配置 */
+.qr-reissue-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* ボタン共通 */
+.qr-reissue-buttons button {
+    width: 120px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 印刷ボタン */
+.qr-reissue-buttons .print-btn {
+    padding: 0;
+    margin: 0;
+    background-color: #d9d9d9;
+    font-size: 16px;
+}
+
+.qr-reissue-buttons .print-btn:hover {
+    background-color: #313131;
+    color: white;
+}
+
+/* 閉じるボタン */
+#qr_reissue_close {
+    background-color: #666464;
+    color: white;
+}
+
+#qr_reissue_close:hover {
+    background-color: #323535;
+}
+
+
+/* =====================================
+   印刷プレビュー専用（QR表示＆再発行完了 共通）
+===================================== */
+@media print {
+    /* 画面全体を非表示 */
+    body * {
+        visibility: hidden;
+    }
+
+    /* 開いている方のモーダルだけ表示（hidden属性がない方だけdisplay:flexにする） */
+    #qr_modal:not([hidden]),
+    #qr_modal:not([hidden]) *,
+    #reissue_complete_modal:not([hidden]),
+    #reissue_complete_modal:not([hidden]) * {
+        visibility: visible;
+    }
+
+    /* モーダル背景を消す */
+    #qr_modal:not([hidden]),
+    #reissue_complete_modal:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        background: transparent !important;
+        display: flex !important;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    /* モーダル本体を0.4倍に縮小 */
+    .qr-display-content,
+    .qr-reissue-content {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        transform: scale(0.4);
+        transform-origin: top center;
+    }
+
+    /* タイトル・説明文・ボタンを非表示 */
+    .qr-display-content h2,
+    .qr-display-content .success-message,
+    .qr-modal-buttons,
+    .qr-reissue-content h2,
+    .qr-reissue-buttons {
+        display: none !important;
+    }
+
+    /* QRコードの切り取り線 */
+    .qr-display-content .qr-code,
+    .qr-reissue-print-area .qr-code {
+        border: 1px dashed #000;
+        padding: 30px;
+        display: inline-block;
+    }
+}
+
+
+
+
+
+/*-------------------退職日手続き-------------------*/
+
+/* =====================================
+   確認モーダル共通（QR再発行・退職日登録）
+===================================== */
+
+/* モーダル本体 */
+#reissue_checkmodal .modal-content,
+#retire_checkmodal .modal-content {
+    width: 420px;
+    padding: 30px;
+    text-align: center;
+}
+
+#reissue_checkmodal h3,
+#retire_checkmodal h3 {
+    margin: 15px 0 8px;
+    font-size: 18px;
+}
+
+#reissue_checkmodal p,
+#retire_checkmodal p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 24px;
+}
+
+/* ボタン配置 */
+#reissue_checkmodal .modal-btn,
+#retire_checkmodal .modal-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ボタン共通 */
+#reissue_checkmodal .modal-btn button,
+#retire_checkmodal .modal-btn button {
+    width: 120px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* キャンセルボタン */
+#reissue_checkmodal .r_no,
+#retire_checkmodal .r_no {
+    background-color: #d9d9d9;
+    color: #333;
+}
+
+#reissue_checkmodal .r_no:hover,
+#retire_checkmodal .r_no:hover {
+    background-color: #b5b5b5;
+}
+
+/* 確定ボタン（再発行・登録） */
+#reissue_checkmodal .r_OK,
+#retire_checkmodal .r_OK {
+    background-color: #286e5e;
+    color: white;
+}
+
+#reissue_checkmodal .r_OK:hover,
+#retire_checkmodal .r_OK:hover {
+    background-color: #1e5246;
+}
+.retire-complete-icon {
+  width: 55px;                /* 横幅55px */
+  height: 55px;               /* 高さ55px（幅と高さを同じにして正方形にする） */
+  background-color: #e5f1eb;  /* 背景を薄い緑色にする */
+  color: #286e5e;             /* チェック文字の色を濃い緑にする */
+  border-radius: 50%;         /* 正方形の角を50%丸めて「正円」にする */
+  display: flex;              /* 中の文字を配置しやすくする */
+  justify-content: center;    /* 左右の真ん中に配置 */
+  align-items: center;        /* 上下の真ん中に配置 */
+  margin: 0 auto 20px;        /* 丸自体をモーダルの左右中央に置き、下に20px余白 */
+  font-size: 32px;            /* チェック記号の大きさ */
+  font-weight: bold;          /* チェック記号を太字にする */
+}
