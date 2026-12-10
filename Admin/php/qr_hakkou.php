@@ -64,18 +64,31 @@ if ($employee !== null) {
 
 <?php if(!empty($admin_id)):?>
 <!--ここからモーダル-->
-<div id="myModal" class="modal">
-  <div class="modal-content">
-    <span class="close-button">×</span>
 
-    <div class="modal-title">
-        <p class="title">アカウント発行完了</p>
-        <p class = "modal-subtitle">管理者アカウントを発行しました</p>
+
+
+
+
+<!-- アカウント発行完了モーダル -->
+<div id="myModal" class="modal account-result-modal">
+  <div class="account-result-content">
+
+    <!-- 閉じるボタン -->
+    <span class="close-button account-result-close">×</span>
+
+    <!-- タイトル -->
+    <div class="account-result-title">
+      <p class="account-result-heading">アカウント発行完了</p>
+      <p class="account-result-subtitle">
+        管理者アカウントを発行しました
+      </p>
     </div>
 
-        <p class="employee-name">
-            対象社員：<?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
-        </p>
+    <!-- 対象社員 -->
+    <p class="account-result-employee">
+      対象社員：
+      <?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
+    </p>
 
      
         <!-- 管理者ID -->
@@ -131,6 +144,13 @@ if ($employee !== null) {
         </div>
   </div>
 </div>
+
+
+
+
+
+
+
 
 <!--JS.モーダル設定-->
 <script>
