@@ -347,7 +347,6 @@ footer {
 
 
 
-
 /*アカウントを無効化ボタン*/
 #disable_modalbtn{
   background-color: #ad7373;
@@ -365,27 +364,262 @@ footer {
   padding-top: 0;
 }
 
-/*権限変更モーダルのラジオボタンの上の権限の文字*/
-.role-title{
-  display: block;
-  font-weight: 570;
-  margin-bottom: 20px;
-  font-size: 20px;
 
+
+
+/*--------------------ここから権限の選択モーダル-----------------------*/
+
+
+
+/* 権限選択の説明 */
+.role-description {
+    text-align: center;
+    margin: 15px 0 20px;
+    font-size: 15px;
 }
 
-/*権限の選択ラジオボタン*/
-.modal-content label {
-    display: block;
+/* 選択肢全体 */
+.role-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 85%;
+    margin: 0 auto;
+}
+
+/* 選択肢 */
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid #d5dcd6;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    background: white;
+}
+
+/* ラジオボタン */
+.role-option input {
+    accent-color: #286e5e;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* 選択中 */
+.role-option:has(input:checked) {
+    border: 2px solid #286e5e;
+    background-color: #f0f7f3;
+}
+
+/* 選択肢の文字 */
+.role-option span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ボタンとの間隔 */
+#authority-form .modal-btn {
+    margin-top: 25px;
+}
+
+/*---------------ここまで権限の選択モーダル--------------*/
+
+/*--------ここから権限を変更してIDとパスワードを発行完了したときのモーダル----------*/
+
+
+/* アカウント発行完了モーダル */
+.account-result-modal {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* モーダル本体 */
+.account-result-content {
+    position: relative;
+    background: white;
+    width: 510px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* このモーダル内のpの設定 */
+.account-result-content p {
+    width: auto;
+    text-align: center;
+    text-align-last: center;
+    letter-spacing: normal;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* 閉じるボタン */
+.account-result-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* タイトル部分 */
+.account-result-title {
+    border-bottom: 1px solid #bec4b9;
+    padding-bottom: 15px;
     margin-bottom: 20px;
 }
 
+/* メインタイトル */
+.account-result-heading {
+    font-size: 25px;
+    font-weight: bold;
+    color: #286e5e;
+}
+
+/* サブタイトル */
+.account-result-subtitle {
+    font-size: 16px;
+}
+
+/* 対象社員 */
+.account-result-employee {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 20px !important;
+}
+
+/* ID・パスワードの各項目 */
+.account-result-item {
+    margin: 15px 0;
+}
+
+/* 項目名 */
+.account-result-label {
+    font-size: 15px;
+    color: #666;
+}
+
+/* ID・パスワードの値 */
+.account-result-value {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* パスワード入力欄 */
+.account-result-input-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* パスワード */
+.account-result-input {
+    width: 210px;
+    padding: 7px;
+    font-size: 16px;
+}
+
+/* パスワード表示ボタン */
+.account-result-eye {
+    cursor: pointer;
+    padding: 5px 8px;
+}
+
+/* 注意事項 */
+.account-result-message {
+    margin-top: 20px;
+    padding: 12px;
+    background: #f1f5f2;
+    border-radius: 8px;
+}
+
+/* 注意事項の見出し */
+.account-result-message-title {
+    font-weight: bold;
+    color: #286e5e;
+}
+
+/* 注意事項の文章 */
+.account-result-message-text {
+    font-size: 14px;
+}
+
+/*--------ここまで権限を変更してIDとパスワードを発行完了したときのモーダル----------*/
+
+/*-------------------------左側のモーダルについてはここまで-----------------------------*/
+
+/*----------------------------ここから右側のモーダルデザイン----------------------------*/
 
 
+/*-------------------------QRコード表示のみのモーダルデザイン---------------------*/
+/* QRコード表示モーダル専用 */
 
+/* モーダル本体 */
+.qr-display-content {
+    width: 400px;
+    padding: 30px;
+}
 
-/*モーダルここまで*/
+/* QRコード */
+.qr-display-content .qr-code {
+    display: inline-block;
+    border: 1px dashed #000;
+    padding: 30px;
+    margin: 15px auto;
+}
 
+/* 説明文 */
+.qr-display-content .success-message {
+    font-size: 14px;
+    color: #555;
+}
 
+/* ボタン配置 */
+.qr-modal-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
 
+/* 印刷・閉じるボタン */
+.qr-modal-buttons button {
+    width: 120px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 印刷ボタン */
+.qr-modal-buttons .print-btn {
+    padding: 0;
+    margin: 0;
+    background-color: #d9d9d9;
+    font-size: 16px;
+}
+
+.qr-modal-buttons .print-btn:hover {
+    background-color: #313131;
+    color: white;
+}
+
+/* 閉じるボタン */
+#qr_close {
+    background-color: #666464;
+    color: white;
+}
+
+#qr_close:hover {
+    background-color: #323535;
+}
+/*------------------*QRコードを再発行しますかのモーダル--------------*/
 

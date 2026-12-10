@@ -59,6 +59,7 @@ try {
   <title>社員詳細</title>
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/employee_detail.css">
+  <link rel="stylesheet" href="../css/account_result.css">
 </head>
 
 <body>

@@ -64,48 +64,79 @@ if ($employee !== null) {
 
 <?php if(!empty($admin_id)):?>
 <!--ここからモーダル-->
-<div id="myModal" class="modal">
-  <div class="modal-content">
-    <span class="close-button">×</span>
 
-    <div class="modal-title">
-        <p class="title">アカウント発行完了</p>
-        <p class = "modal-subtitle">管理者アカウントを発行しました</p>
+
+
+
+
+<!-- アカウント発行完了モーダル -->
+<div id="myModal" class="modal account-result-modal">
+  <div class="account-result-content">
+
+    <!-- 閉じるボタン -->
+    <span class="close-button account-result-close">×</span>
+
+    <!-- タイトル -->
+    <div class="account-result-title">
+      <p class="account-result-heading">アカウント発行完了</p>
+      <p class="account-result-subtitle">
+        管理者アカウントを発行しました
+      </p>
     </div>
 
-        <p class="employee-name">
-            対象社員：<?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
-        </p>
+    <!-- 対象社員 -->
+    <p class="account-result-employee">
+      対象社員：
+      <?= htmlspecialchars($employee_name, ENT_QUOTES, 'UTF-8') ?>
+    </p>
 
-        <!--管理者ID-->
-        <div class="account-item">
-            <p class="label">管理者ID</p>
-            <p class="value">
-                <?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-        </div>
+    <!-- 管理者ID -->
+    <div class="account-result-item">
+      <p class="account-result-label">管理者ID</p>
+      <p class="account-result-value">
+        <?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>
+      </p>
+    </div>
 
-        <!--パスワード-->
-        <div class="account-item">
-            <p class="label">パスワード</p>
+    <!-- パスワード -->
+    <div class="account-result-item">
+      <p class="account-result-label">パスワード</p>
 
-            <div class="account-input-wrap">
-                <input type="password"
-                         id="admin-password"
-                         class="account-input"
-                         value="<?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>"
-                         readonly>
+      <div class="account-result-input-wrap">
+        <input
+          type="password"
+          id="admin-password"
+          class="account-result-input"
+          value="<?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8') ?>"
+          readonly
+        >
 
-                <button type="button" class="eye-button" onclick="passwordview()">👀</button>
-            </div>
-        </div>
+        <button
+          type="button"
+          class="eye-button account-result-eye"
+          onclick="passwordview()"
+        >👀</button>
+      </div>
+    </div>
 
-        <div class="message">
-            <p class="k">ご確認ください</p>
-            <p>発行した管理者IDとパスワードを、対象の社員に伝えてください。</p>
-        </div>
+    <!-- 注意事項 -->
+    <div class="account-result-message">
+      <p class="account-result-message-title">ご確認ください</p>
+      <p class="account-result-message-text">
+        発行した管理者IDとパスワードを、
+        対象の社員に伝えてください。
+      </p>
+    </div>
+
   </div>
 </div>
+
+
+
+
+
+
+
 
 <!--JS.モーダル設定-->
 <script>
