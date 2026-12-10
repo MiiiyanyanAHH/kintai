@@ -229,7 +229,7 @@ try {
 
                   <div class="modal-btn">
                     <button type="button" id="cancel_disable" class="btn-accountNO">
-                      キャンセル
+                      いいえ
                     </button>
 
                     <form action="account_disable.php" method="POST">
@@ -263,7 +263,7 @@ try {
 
                   <div class="modal-btn">
                     <button type="button" id="cancel_enable" class="btn-accountNO">
-                      キャンセル
+                      いいえ
                     </button>
 
                     <form action="account_enable.php" method="POST">
@@ -336,7 +336,7 @@ try {
 
             <input type="date" id="retire_date" name="retire_date" class="date-input" required><!--日付選択入力欄。typeをdateにしてカレンダー表示-->
 
-            <button type="button" id="retire_register" class="btn-green">登録</button>
+            <button type="button" id="retire_register" class="btn-touroku">登録</button>
 
           </form>
 

@@ -19,7 +19,7 @@
     <div class="modal-btn">
 
       <!-- キャンセルボタン -->
-      <button type="button" id="cancel_authority" class="btn-accountNO">キャンセル</button>
+      <button type="button" id="cancel_authority" class="btn-accountNO">いいえ</button>
 
       <!-- 次のモーダルへ進むボタン -->
       <button type="button" id="next_authority" class="btn-accountOK">はい</button>

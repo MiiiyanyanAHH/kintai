@@ -117,39 +117,48 @@ footer {
   flex: 1;
 }
 
+/*--------------------左側のボタン--------------------------*/
+
+
+
 /*権限を変更ボタン*/
 .btn-outline {
   margin-top: 10px;
   padding: 6px 16px;
-  background-color: #ffffff;
-  color: #4d8348;
-  border: 1px solid #375c36;
+  background-color: #79a37b;
+  color: #ffffff;
+  border: none;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
 }
-/*アカウントを無効化ボタン*/
+
+/*アカウントを無効化.有効化ボタン共通（下らへんで個別で無効化だけ設定してる）*/
 .btn-acount {
   margin-top: 10px;
   margin-left: 25px;
   padding: 6px 16px;
-  background-color: #ffffff;
-  color: #a0514c;
-  border: 1px solid #5c3f36;
+  background-color: #82bfc4;
+  color: #fffefd;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
+  border: none;
 }
 
 /*権限を変更ボタン*/
 .btn-outline:hover {
-  background-color: #d2dfd3;
+  background-color: #658a67;
 }
 
-/*アカウントを無効化ボタン*/
+/*アカウントを無効化・有効化ボタン*/
 .btn-acount:hover {
-  background-color: #dfd2d2;
+  background-color: #598c91;
 }
+
+
+/*---------------------左側のボタンここまで-------------------------------*/
+
 
 /* システム機能：横長青ボタン */
 .QR_area {
@@ -196,7 +205,7 @@ footer {
   font-size: 0.95rem;
 }
 
-.btn-green {
+.btn-touroku {
   padding: 10px 20px;
   background-color: #d39b5b;
   color: #ffffff;
@@ -208,7 +217,7 @@ footer {
   white-space: nowrap;
 }
 
-.btn-green:hover {
+.btn-touroku:hover {
   background-color: #e5bb89;
 }
 
@@ -243,10 +252,12 @@ footer {
   z-index: 1000;
 }
 
+
 /* hiddenのときは非表示 */
 .modal[hidden] {
     display: none !important;
 }
+
 
 /* モーダルの中身 */
 .modal-content {
@@ -259,66 +270,90 @@ footer {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.modal-content p{
-  text-align: left;
-  text-align-last: left;
-  letter-spacing: normal;
-  width: auto;
-  line-height: 0.4;
-  padding-top: 9px;
+
+.modal-content p {
+    text-align: center;
+    text-align-last: center;
+
+    letter-spacing: normal;
+    width: 100%;
+
+    line-height: 1.6;
+    padding-top: 0;
+    margin: 10px 0;
 }
 
-/* ボタン */
+
+/* ボタンの配置 */
 .modal-btn {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    align-items: center;
+    gap: 15px;
     margin-top: 25px;
 }
-
-/*キャンセルボタン(アカウントを無効化します。本当によろしいですかのモーダルのボタン*/
-.btn-accountNO{
-    margin-top: 10px;
-  margin-left: 25px;
-  padding: 4px 16px;
-  background-color: #ffffff;
-  color: #a0514c;
-  border: 1px solid #5c3f36;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  width: 120px;
-  height: 30px;
-  text-align: center;
+/* フォームの余計な余白をなくす */
+.modal-btn form {
+    margin: 0;
+    padding: 0;
+    display: flex;
 }
 
-/*OKボタン（アカウントを無効化します。よろしいですかのモーダルボタン）*/
-.btn-accountOK{
-    margin-top: 10px;
-  margin-left: 25px;
-  padding: 4px 16px;
-  background-color: #ffffff;
-  color: #a0514c;
-  border: 1px solid #5c3f36;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  width: 120px;
-  height: 30px;
-  text-align: center;
-}
 
-.btn-accountNO:hover {
-    background-color: #93bebe;
-    color: white;
+
+
+/*いいえボタン（アカウントを無・有効化します。と権限変更しますの確認のモーダルボタン）*/
+.btn-accountNO {
+    padding: 4px 16px;
+    background-color: #666464;
+    color: #f7f7f7;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
     cursor: pointer;
+    width: 120px;
+    height: 36px;
+    text-align: center;
+    margin: 0;
+}
+.btn-accountNO:hover {
+    background-color: #323535;
+    color: white;
+}
+
+
+
+/*はいボタン（アカウントを無・有効化します。と権限変更しますの確認のモーダルボタン）*/
+/* OKボタン */
+.btn-accountOK {
+    padding: 4px 16px;
+    background-color: #74b986;
+    color: #fffefe;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 120px;
+    height: 36px;
+    text-align: center;
+    margin: 0;
 }
 
 .btn-accountOK:hover {
-    background-color: #d18d8d;
+    background-color: #497555;
     color: white;
-    cursor: pointer;
 }
+
+
+
+
+
+/*アカウントを無効化ボタン*/
+#disable_modalbtn{
+  background-color: #ad7373;
+  color: #f3f3f3;
+}
+
 
 /* モーダルのタイトル下線 */
 .modal-content h2 {
@@ -352,28 +387,5 @@ footer {
 /*モーダルここまで*/
 
 
-/*アカウントを無効化・有効化トースト*/
-.toast1{
-  position: fixed;
-  top: 0px;
-  left: 40%;
-  border-radius: 5px;
-  background-color: #28292b81;
-  padding: 24px 35px;
-  z-index: 9999;
-  font-size: 24px;
-  color: #ffffff;
-}
 
-.toast-authority{
-  position: fixed;
-  top: 0px;
-  left: 40%;
-  border-radius: 5px;
-  background-color: #28292b81;
-  padding: 24px 35px;
-  z-index: 9999;
-  font-size: 24px;
-  color: #ffffff;
-}
 
