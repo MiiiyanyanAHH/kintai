@@ -13,8 +13,10 @@ body{
  background-color:#356B57;
   color: #ffffff;
   padding: 15px 30px;
+  box-sizing: border-box;
   box-shadow: 0 2px 5px rgb(47, 100, 75);
   height: 120px;
+  flex-shrink: 0;
 }
 
 /*ロゴ画像*/
@@ -33,10 +35,11 @@ h1 {
 }
 
 .container {
-  min-height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column; /*縦方向に並べる*/
   box-sizing: border-box; /*幅や高さにpadding・borderを含めて計算する*/
+  overflow: hidden;
 }
 
 .dakoku-btn {
@@ -58,10 +61,13 @@ h1 {
   aspect-ratio: 2/1;
   height: auto;
   margin-top: 0px;/*50px*/
-  border: none;
-  background-color:  #75A88A; 
+  border: 3px solid #ffffff;
+  box-shadow: 0 5px 12px rgba(40, 95, 80, 0.20);
+  transition: 0.2s;
+  background-color:  #a8d8c3; 
   border-radius: 11px;
-  color: #ffffff;
+  color: #285f50;
+  font-weight: bold;
 }
 
 .sub-btn {
@@ -77,18 +83,23 @@ h1 {
   font-weight: bold;
   font-size: clamp(14px, 1.5vw, 23px);
   border: none;
-  background-color: #49634C;
+  background-color: #568675;
   border-radius: 11px;
   color: #ffffff;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 8px rgba(40, 95, 80, 0.20);
+ transition: 0.2s;
 }
 
 .sub-btn button:hover {
  /* background-color: rgb(61, 73, 68); /* 少しだけ濃い色にする */
- background-color: #A1A878;
+ background-color: #477665;
 }
 
 .dakoku-btn button:hover {
-  background-color:#527F68;
+  background-color:#7FBEA3;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(40, 95, 80, 0.25);
  /* background-color: rgb(61, 73, 68); /* 少しだけ濃い色にする */
 }
 
