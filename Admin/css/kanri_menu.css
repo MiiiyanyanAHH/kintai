@@ -1,214 +1,229 @@
 
-/* 管理者ヘッダー */
+/* 管理者ヘッダー全体 */
 .kanri-header {
-    height: 60px;
-    background-color: #356B57;
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    gap: 18px;
-    position: relative;
-    z-index: 1001;
-    box-sizing: border-box;
+    height: 60px;                   /* ヘッダーの高さ */
+    background-color: #356B57;      /* ヘッダーの背景色 */
+    display: flex;                  /* 中の要素を横並びにする */
+    align-items: center;            /* 中の要素を上下中央に揃える */
+    padding: 0 20px;                /* 左右に余白をつける */
+    gap: 18px;                      /* 要素同士の間隔 */
+    position: relative;             /* 重なり順の基準にする */
+    z-index: 1001;                  /* 他の要素より前に表示する */
+    box-sizing: border-box;         /* 余白を含めて高さを60pxにする */
 }
 
 /* ハンバーガーボタン */
 .kanri-menu-button {
-    height: 35px;
-    border: none;
-    background: transparent;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding: 4px;
-    z-index: 1002;
-    flex-shrink: 0;
+    height: 35px;                   /* ボタンの高さ */
+    border: none;                   /* ボタンの枠線を消す */
+    background: transparent;        /* ボタンの背景を透明にする */
+    display: flex;                  /* 中の要素を横並びにする */
+    flex-direction: row;            /* 横方向に並べる */
+    align-items: center;            /* 中の要素を上下中央に揃える */
+    gap: 10px;                      /* 三本線と文字の間隔 */
+    cursor: pointer;                /* マウスを乗せたときに指の形にする */
+    padding: 4px;                   /* ボタンの内側に余白をつける */
+    z-index: 1002;                  /* サイドメニューより前に表示する */
+    flex-shrink: 0;                 /* ボタンが縮まないようにする */
 }
 
 /* 三本線をまとめる部分 */
 .hamburger-lines {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
+    display: flex;                  /* 三本線を並べる */
+    flex-direction: column;         /* 三本線を縦方向に並べる */
+    justify-content: center;        /* 三本線を上下中央に揃える */
+    gap: 6px;                       /* 線と線の間隔 */
 }
 
-/* 三本線 */
+/* ハンバーガーメニューの三本線 */
 .hamburger-lines span {
-    display: block;
-    width: 27px;
-    height: 3px;
-    background-color: white;
-    border-radius: 3px;
+    display: block;                 /* 線をブロック要素として表示する */
+    width: 27px;                    /* 線の横幅 */
+    height: 3px;                    /* 線の太さ */
+    background-color: white;        /* 線の色 */
+    border-radius: 3px;             /* 線の角を丸くする */
 }
 
-/* メニューの文字 */
+/* ハンバーガーボタンの「メニュー」の文字 */
 .menu-label {
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    white-space: nowrap;
+    color: white;                   /* 文字の色 */
+    font-size: 16px;                /* 文字の大きさ */
+    font-weight: bold;              /* 文字を太字にする */
+    white-space: nowrap;            /* 文字が途中で改行されないようにする */
 }
 
-/* ロゴ */
+/* 管理者画面のロゴ部分 */
 .kanri-header-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
+    display: flex;                  /* ロゴ画像と文字を横並びにする */
+    align-items: center;            /* 画像と文字を上下中央に揃える */
+    gap: 10px;                      /* 画像と文字の間隔 */
+    color: white;                   /* 文字の色 */
+    font-size: 24px;                /* 文字の大きさ */
+    font-weight: bold;              /* 文字を太字にする */
 }
 
+/* ヘッダーに表示するロゴ画像 */
 .kanri-header-brand img {
-    width: 35px;
-    height: 35px;
-    object-fit: contain;
+    width: 35px;                    /* 画像の横幅 */
+    height: 35px;                   /* 画像の高さ */
+    object-fit: contain;            /* 画像の縦横比を保って表示する */
 }
 
-/* サイドメニュー */
+/* サイドメニュー全体 */
 .kanri-sidebar {
-    position: fixed;
-    top: 60px;
-    left: 0;
-    width: 230px;
-    height: calc(100vh - 60px);
-    background-color: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    z-index: 1000;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
-    box-sizing: border-box;
+    position: fixed;                /* 画面上の決まった位置に固定する */
+    top: 60px;                      /* ヘッダーの下から表示する */
+    left: 0;                        /* 画面の左端に配置する */
+    width: 230px;                   /* サイドメニューの横幅 */
+    height: calc(100vh - 60px);     /* 画面の高さからヘッダー分を引く */
+    background-color: #FFFFFF;      /* 背景色を白にする */
+    display: flex;                  /* 中の要素を配置する */
+    flex-direction: column;         /* 中の要素を縦方向に並べる */
+    justify-content: space-between; /* メニューとログアウトを上下に分ける */
+    z-index: 1000;                  /* 背景より前に表示する */
+    transform: translateX(-100%);   /* 初期状態では左側に隠しておく */
+    transition: transform 0.3s ease; /* 表示・非表示をなめらかに切り替える */
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1); /* 右側に影をつける */
+    box-sizing: border-box;         /* 余白を含めて幅を230pxにする */
 }
 
+/* サイドメニューを開いたとき */
 .kanri-sidebar.open {
-    transform: translateX(0);
+    transform: translateX(0);       /* 左側から元の位置に表示する */
 }
 
-/* メニュー一覧 */
+/* サイドメニューのメニュー一覧 */
 .kanri-sidebar-menu {
-    padding: 15px 10px;
+    padding: 15px 10px;             /* メニュー一覧の内側に余白をつける */
 }
 
+/* サイドメニューの各リンク */
 .kanri-sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 17px 15px;
-    margin-bottom: 8px;
-    color: #356B57;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 8px;
-    transition: background-color 0.2s;
+    display: flex;                  /* アイコンと文字を横並びにする */
+    align-items: center;            /* アイコンと文字を上下中央に揃える */
+    gap: 15px;                      /* アイコンと文字の間隔 */
+    padding: 17px 15px;             /* リンクの内側に余白をつける */
+    margin-bottom: 8px;              /* リンク同士の間隔 */
+    color: #356B57;                  /* 文字の色 */
+    text-decoration: none;          /* リンクの下線を消す */
+    font-weight: bold;              /* 文字を太字にする */
+    border-radius: 8px;              /* 角を丸くする */
+    transition: background-color 0.2s; /* 背景色の変化をなめらかにする */
 }
 
+/* サイドメニューのアイコン */
 .kanri-sidebar-link span {
-    font-size: 22px;
-    width: 25px;
-    text-align: center;
+    font-size: 22px;                /* アイコンの大きさ */
+    width: 25px;                    /* アイコン部分の横幅 */
+    text-align: center;             /* アイコンを中央に揃える */
 }
 
+/* サイドメニューにマウスを乗せたとき */
 .kanri-sidebar-link:hover {
-    background-color: #E5F0EA;
+    background-color: #E5F0EA;      /* 背景色を変更する */
 }
 
-/* ログアウト */
+/* ログアウト部分 */
 .kanri-sidebar-bottom {
-    padding: 10px;
-    border-top: 1px solid #DDE5DF;
+    padding: 10px;                  /* 内側に余白をつける */
+    border-top: 1px solid #DDE5DF;  /* 上側に区切り線をつける */
 }
 
+/* ログアウトリンク */
 .logout-link {
-    color: #A45A4A;
+    color: #A45A4A;                 /* ログアウトの文字を赤茶色にする */
 }
 
-/* メニューの背景 */
+/* サイドメニューを開いたときの背景 */
 .kanri-overlay {
-    display: none;
-    position: fixed;
-    inset: 60px 0 0;
-    background-color: rgba(0, 0, 0, 0.25);
-    z-index: 999;
+    display: none;                  /* 初期状態では非表示にする */
+    position: fixed;                /* 画面上の決まった位置に固定する */
+    inset: 60px 0 0;                 /* ヘッダーの下から画面全体に広げる */
+    background-color: rgba(0, 0, 0, 0.25); /* 背景を半透明の黒にする */
+    z-index: 999;                   /* サイドメニューより後ろに表示する */
 }
 
+/* 背景を表示したとき */
 .kanri-overlay.show {
-    display: block;
+    display: block;                 /* 背景を表示する */
 }
 
-/* ログのサブメニュー */
+/* ログのサブメニュー全体 */
 .kanri-menu-group {
-    width: 100%;
+    width: 100%;                    /* 親要素いっぱいに広げる */
 }
 
+/* ログのサブメニューを開閉するボタン */
 .kanri-submenu-button {
-    width: 100%;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    font: inherit;
-    background: transparent;
+    width: 100%;                    /* 横幅いっぱいに広げる */
+    border: none;                   /* ボタンの枠線を消す */
+    cursor: pointer;                /* マウスを乗せたときに指の形にする */
+    text-align: left;               /* 文字を左揃えにする */
+    font: inherit;                  /* 親要素の文字の設定を引き継ぐ */
+    color: #356B57;                  /* 文字の色 */
+    background-color: #FFFFFF;      /* 背景色を白にする */
+    font-weight: bold;              /* 文字を太字にする */
+    opacity: 1;                     /* 透明にせず表示する */
 }
 
+/* サブメニューの開閉を示す矢印 */
 .submenu-arrow {
-    margin-left: auto;
-    font-size: 12px;
-    transition: transform 0.2s;
+    margin-left: auto;              /* 矢印を右端に配置する */
+    font-size: 12px;                /* 矢印の大きさ */
+    transition: transform 0.2s;     /* 矢印の回転をなめらかにする */
 }
 
 /* サブメニュー */
 .kanri-submenu {
-    display: none;
-    padding-left: 35px;
+    display: none;                  /* 初期状態では非表示にする */
+    padding-left: 35px;             /* 左側に余白をつける */
 }
 
+/* サブメニューを開いたとき */
 .kanri-submenu.open {
-    display: block;
+    display: block;                 /* サブメニューを表示する */
 }
 
+/* サブメニュー内のリンク */
 .kanri-submenu-link {
-    display: block;
-    padding: 12px 10px;
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+    display: block;                 /* リンクをブロックとして表示する */
+    padding: 12px 10px;             /* リンクの内側に余白をつける */
+    color: white;                   /* 文字の色 */
+    text-decoration: none;          /* リンクの下線を消す */
+    font-size: 14px;                /* 文字の大きさ */
 }
 
+/* サブメニューにマウスを乗せたとき */
 .kanri-submenu-link:hover {
-    background-color: #527F68;
+    background-color: #527F68;      /* 背景色を変更する */
 }
 
-/* 開いたときの矢印 */
+/* サブメニューを開いたときの矢印 */
 .kanri-submenu-button.open .submenu-arrow {
-    transform: rotate(180deg);
+    transform: rotate(180deg);      /* 矢印を180度回転させる */
 }
 
-/* ログのサブメニュー表示 */
+/* ログのサブメニューを表示する設定 */
 #kanri-log-submenu.open {
-    display: block !important;
-    padding: 5px 0 5px 45px;
-    position: relative;
-    z-index: 1002;
+    display: block !important;      /* サブメニューを強制的に表示する */
+    padding: 5px 0 5px 45px;        /* 上下と左側に余白をつける */
+    position: relative;             /* 重なり順を設定できるようにする */
+    z-index: 1002;                  /* 他の要素より前に表示する */
 }
 
-/* サブメニューのリンク */
+/* ログのサブメニュー内のリンク */
 #kanri-log-submenu .kanri-submenu-link {
-    display: block !important;
-    padding: 12px 10px;
-    color: #356B57 !important;
-    background-color: #FFFFFF;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
+    display: block !important;      /* リンクを強制的に表示する */
+    padding: 12px 10px;             /* リンクの内側に余白をつける */
+    color: #356B57 !important;      /* 文字の色を緑色にする */
+    background-color: #FFFFFF;      /* 背景色を白にする */
+    text-decoration: none;          /* リンクの下線を消す */
+    font-size: 14px;                /* 文字の大きさ */
+    font-weight: bold;              /* 文字を太字にする */
+    cursor: pointer;                /* マウスを乗せたときに指の形にする */
 }
 
-/* マウスを乗せたとき */
+/* ログのサブメニューにマウスを乗せたとき */
 #kanri-log-submenu .kanri-submenu-link:hover {
-    background-color: #E5F0EA;
+    background-color: #E5F0EA;      /* 背景色を変更する */
 }
