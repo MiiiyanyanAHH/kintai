@@ -21,13 +21,17 @@
 </div>
 
 <!-------------------ここから退職日登録完了モーダル------------------->
-
+<!-- 退職日登録完了モーダル -->
 <div id="retire_complete_modal" class="modal" hidden>
-  <div class="modal-content">
+  <div class="modal-content retire-complete-content">
 
-    <h2>退職日の登録が完了しました。</h2>
-    <h3>3秒後に社員一覧画面へ戻ります。</h3>
+    <div class="retire-complete-icon">
+      <span>✓</span>
+    </div>
 
+    <h2>退職日の登録が完了しました</h2>
+
+    <p>3秒後に社員一覧画面へ戻ります。</p>
 
   </div>
 </div>
