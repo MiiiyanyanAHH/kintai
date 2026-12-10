@@ -1,7 +1,7 @@
 
 
 <?php
-//職日手続きのDB更新
+//退職日手続きのDB更新
 
 session_start();
 header('Content-Type: application/json; charset=utf-8');

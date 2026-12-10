@@ -191,11 +191,9 @@ try {
 
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
-              <?php if (isset($_GET['status']) && $_GET['status'] === 'auth_success'): ?>
-                <div class="toast-authority" id="Authority_toast">
-                  権限の変更が完了しました
-                </div>
-              <?php endif; ?>
+
+             
+
 
 
 
@@ -286,7 +284,7 @@ try {
               </div>
 
 
-              
+
 
 
             </div>
@@ -362,45 +360,45 @@ try {
   <script src="../js/qr_modal.js"></script>
 
 
-<?php
-$show_complete = (($_GET['status'] ?? '') === 'successE');
-?>
+  <?php
+  $show_complete = (($_GET['status'] ?? '') === 'successE');
+  ?>
 
 
-              <!--アカウントを有効化しましたのアラート-->
-<?php if ($show_complete): ?>
-  <script>
-    window.addEventListener('load', function() {
-      // 0.1秒（100ミリ秒）だけ待ってからアラートを出す
-      setTimeout(function() {
-        alert('アカウントを有効化しました。');
+  <!--アカウントを有効化しましたのアラート-->
+  <?php if ($show_complete): ?>
+    <script>
+      window.addEventListener('load', function() {
+        // 0.1秒（100ミリ秒）だけ待ってからアラートを出す
+        setTimeout(function() {
+          alert('アカウントを有効化しました。');
 
-        const url = new URL(window.location);
-        url.searchParams.delete('status');
-        history.replaceState(null, '', url);
-      }, 100);
-    });
-  </script>
-<?php endif; ?>
+          const url = new URL(window.location);
+          url.searchParams.delete('status');
+          history.replaceState(null, '', url);
+        }, 100);
+      });
+    </script>
+  <?php endif; ?>
 
 
-<!--無効化アラート-->
-<?php
-$show_disable_complete = (($_GET['status'] ?? '') === 'success');
-?>
-<?php if ($show_disable_complete): ?>
-  <script>
-    window.addEventListener('load', function() {
-      setTimeout(function() {
-        alert('アカウントを無効化しました。');
+  <!--無効化アラート-->
+  <?php
+  $show_disable_complete = (($_GET['status'] ?? '') === 'success');
+  ?>
+  <?php if ($show_disable_complete): ?>
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          alert('アカウントを無効化しました。');
 
-        const url = new URL(window.location);
-        url.searchParams.delete('status');
-        history.replaceState(null, '', url);
-      }, 100);
-    });
-  </script>
-<?php endif; ?>
+          const url = new URL(window.location);
+          url.searchParams.delete('status');
+          history.replaceState(null, '', url);
+        }, 100);
+      });
+    </script>
+  <?php endif; ?>
 
 
 
