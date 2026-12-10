@@ -9,13 +9,13 @@ body{
 }
 
 .container {
-    flex: 1;/*ボディの要素いっぱいにコンテナ伸ばす。*/
+    flex: 1;
     display: flex;
-    flex-direction: column;/*中の要素を縦方向に並べる*/
-    align-items: center;/*左右の中央*/
-    justify-content: center;/*上下の中央*/
-    box-sizing: border-box;/*余白も含めて全体のサイズ計算*/
-    padding: 30px 20px;/*画面が小さいときに画面崩れ防止*/
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: 20px 20px;
 }
 
 /* フォームの中身を縦に並べる */
