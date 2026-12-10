@@ -1,14 +1,28 @@
 
 /*ここからフッターの設定*/
 
-body {
+html,body{
+  height: 100%;
   margin: 0; /*外側、内側の余白なし*/
   padding: 0;
-  min-height: 100vh; /*最小の高さ（画面の高さの100％）*/
+}
+
+body{
+  overflow: hidden;
   display: flex;
-  flex-direction: column; /*縦方向に並べる*/
+  flex-direction: column;
   font-family: sans-serif;
 }
+
+/* body {
+  margin: 0; 
+  padding: 0;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  font-family: sans-serif;
+}  */
 
 
 footer {

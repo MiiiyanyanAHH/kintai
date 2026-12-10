@@ -9,23 +9,26 @@
     min-height: 0;
     justify-content: flex-start;
     margin-top: 20px;
+    overflow: hidden;
 }
 
 /* タイトル */
 .container h1 {
-    width: 100%;
+    width: 80%;
     box-sizing: border-box;
-    font-size: clamp(28px, 3vw, 42px);
+    font-size: 40px;
     font-weight: bold;
+    color: #000;
+    letter-spacing: 1px;
     text-align: left;
-    margin: 10px 0 25px;
-    padding-left: 0;
+    margin: -30px 0 25px;
+    padding: 0;
 }
 
 /* 区切り線 */
 .container hr {
-    width: 100%;
-    align-self: flex-start;
+    width: 80%;
+    align-self: center;
     border: none;
     border-top: 1px solid #cccccc;
     margin: 0 0 25px;
@@ -33,30 +36,33 @@
 
 /* テーブルのスクロール部分 */
 #table_scroll {
-    width: 100%;
-    max-height: 450px;
+    width: 80%;
+    max-height: 550px;
     overflow-y: auto;
     overflow-x: auto;
-    margin-top: 10px;
+    margin: 10px auto 0;
     font-size: 18px;
     box-sizing: border-box;
+    padding-bottom: 10px;
 }
 
 /* テーブル全体 */
 .table_1 {
     width: 100%;
     min-width: 650px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background-color: #ffffff;
+    border: 1px solid #B8D8CD;
 }
 
 /* 見出し */
 .table_1 th {
-    background-color: #356B57;
+    background-color: #087864;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
-    padding: 16px 15px;
+    padding: 12px 15px;
     text-align: left;
     position: sticky;
     top: 0;
@@ -65,27 +71,41 @@
 
 /* データ部分 */
 .table_1 td {
-    padding: 16px 15px;
+    position: relative;
+    padding: 10px 15px;
     font-size: 18px;
     border-bottom: 1px solid #e5e9e6;
     white-space: nowrap;
 }
 
+/* 見出し・データ部分の縦線 */
+.table_1 th,
+.table_1 td {
+    border-right: 1px solid #DCEBE5;
+}
+
+/* 最後の列は縦線なし */
+.table_1 th:last-child,
+.table_1 td:last-child {
+    border-right: none;
+}
+
+
 /* 偶数行の背景色 */
 .table_1 tbody tr:nth-child(even) {
-    background-color: #f3f6f4;
+    background-color: #F0F8F5;
 }
 
 /* マウスを乗せたとき */
 .table_1 tbody tr:hover {
-    background-color: #e8f0eb;
+    background-color: #E0F3ED;
 }
 
 /* 出勤ラベル */
 .type-attendance {
     display: inline-block;
-    background-color: #e3f1e8;
-    color: #356B57;
+    background-color: #B8E5DA;
+    color: #075D50;
     padding: 5px 18px;
     border-radius: 20px;
     font-weight: bold;
@@ -94,8 +114,8 @@
 /* 退勤ラベル */
 .type-leave {
     display: inline-block;
-    background-color: #f9e9e4;
-    color: #a6533c;
+    background-color: #F5D5CA;
+    color: #963F2C;
     padding: 5px 18px;
     border-radius: 20px;
     font-weight: bold;
