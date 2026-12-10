@@ -105,12 +105,25 @@ foreach ($todaySchedule as $schedule) {
             <!-- 上段：時計とログイン者情報 -->
             <div class="top-area">
 
-                <!-- 時計・日付 -->
+
+
+
+
+            <!-- 時計・日付 -->
                 <div class="clock-card">
 
-                    <div class="clock-circle">
-                        <span>⌚</span>
-                    </div>
+                    <analog-clock
+                        class="clock-circle"
+                        size="150"
+                        face-color="#FAFDFB"
+                        rim-color="#B8CFC1"
+                        marker-color="#356B57"
+                        minute-marker-color="#9BB7A8"
+                        hour-hand-color="#315B49"
+                        minute-hand-color="#356B57"
+                        second-hand-color="#C77D53"
+                        centre-cap-color="#356B57">
+                    </analog-clock>
 
                     <div class="clock-info">
                         <p id="today-date"></p>
@@ -118,6 +131,21 @@ foreach ($todaySchedule as $schedule) {
                     </div>
 
                 </div>
+
+
+                <!-- 時計・日付 -->
+                <!-- <div class="clock-card"> -->
+
+                    <!-- <div class="clock-circle"> -->
+                        <!-- <span>⌚</span> -->
+                    <!-- </div> -->
+
+                    <!-- <div class="clock-info"> -->
+                        <!-- <p id="today-date"></p> -->
+                        <!-- <p id="current-time"></p> -->
+                    <!-- </div> -->
+
+                <!-- </div> -->
 
 
                 <!-- ログイン者情報・本日の出勤状況 -->
@@ -226,44 +254,11 @@ foreach ($todaySchedule as $schedule) {
     <?php include('footer.php'); ?>
 
 
-    <!-- 時計を動かすJavaScript -->
-    <script>
-        // 日付と時刻を表示する関数
-        function updateClock() {
+  
 
-            // 現在の日付と時刻をまとめて取得する
-            const now = new Date();
-
-            // 年月日と曜日を取得する(日付を取り出す)
-            const date = now.toLocaleDateString('ja-JP', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                weekday: 'short'
-            });
-
-            // 時刻を取り出す
-            const time = now.toLocaleTimeString('ja-JP', {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            });
-
-            // HTMLの指定した場所に日付と時刻を表示する
-            document.getElementById('today-date').textContent = date;
-            document.getElementById('current-time').textContent = time;
-
-        }
-
-        // ページを開いたときに、最初の時刻をすぐ画面に表示する
-        updateClock();
-
-        // 1秒ごとに時計を更新する
-        setInterval(updateClock, 1000);
-
-    </script>
-    
-<script src="../js/kanri_menu.js"></script>
+    <!-- </script> -->
+    <script src="../../Admin/js/clock.js"></script>
+   <script src="../../QR/js/analog-clock.js"></script>
+    <script src="../js/kanri_menu.js"></script>
 </body>
 </html>

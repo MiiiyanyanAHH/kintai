@@ -116,6 +116,62 @@ body {
     gap: 20px;
 }
 
+/* 時計カード */
+.clock-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    min-height: 230px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* アナログ時計 */
+.clock-circle {
+    flex-shrink: 0;
+}
+
+
+/* 時計の日付・時刻 */
+.clock-info {
+    text-align: left;
+    color: #356B57;
+}
+
+
+/* 日付 */
+#today-date {
+    font-size: clamp(15px, 1.5vw, 23px);
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* 時刻 */
+#current-time {
+    font-size: clamp(28px, 3vw, 45px);
+    font-weight: bold;
+    margin: 12px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+
+
+
+
+
+
+
+
 
 /* 時計カード */
 .clock-card {
@@ -134,43 +190,7 @@ body {
 }
 
 
-/* アナログ時計の仮表示 */
-.clock-circle {
-    width: 150px;
-    height: 150px;
-    flex-shrink: 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 7px solid #B8CFC1;
-    border-radius: 50%;
-    color: #356B57;
-    font-size: 65px;
-}
-
-
-/* 時計の日付・時刻 */
-.clock-info {
-    text-align: center;
-    color: #356B57;
-}
-
-
-/* 日付 */
-#today-date {
-    font-size: clamp(15px, 1.5vw, 23px);
-    font-weight: bold;
-}
-
-
-/* 時刻 */
-#current-time {
-    font-size: clamp(28px, 3vw, 45px);
-    font-weight: bold;
-    margin: 15px 0;
-}
 
 
 /* ログイン者情報カード */
