@@ -66,7 +66,7 @@ try {
   <main class="container">
     <!--戻ると題名横並び-->
     <div class="page-header">
-      <a href="employee_kanri.php" class="back-link">← 戻る</a>
+      <a href="../../Admin/php/employee_kanri.php" class="backbutton">←戻る</a>
       <h1>社員情報詳細</h1>
     </div>
 
