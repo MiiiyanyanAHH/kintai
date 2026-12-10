@@ -13,31 +13,33 @@
 
 /* タイトル */
 .container h1 {
-    width: 100%;
+    width: 80%;
     box-sizing: border-box;
-    font-size: clamp(28px, 3vw, 42px);
+    font-size: 40px;
     font-weight: bold;
+    color: #000;
+    letter-spacing: 1px;
     text-align: left;
-    margin: 10px 0 25px;
-    padding-left: 0;
+    margin: -30px 0 25px;
+    padding: 0;
 }
 
 /* 区切り線 */
 .container hr {
-    width: 100%;
-    align-self: flex-start;
+    width: 80%;
+    align-self: center;
     border: none;
-    border-top: 1px solid #cccccc;
-    margin: 0 0 25px;
+    border-top: 2px solid #B8D8CD;
+    margin: -10px 0 25px;
 }
 
 /* テーブルのスクロール部分 */
 #table_scroll {
-    width: 100%;
-    max-height: 450px;
+    width: 80%;
+    max-height: 550px;
     overflow-y: auto;
     overflow-x: auto;
-    margin-top: 10px;
+    margin: 0 auto 0;
     font-size: 18px;
     box-sizing: border-box;
 }
@@ -46,26 +48,29 @@
 .table_1 {
     width: 100%;
     min-width: 650px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background-color: #ffffff;
+    border:  1px solid #B8D8CD;
 }
 
 /* 見出し */
 .table_1 th {
-    background-color: #356B57;
+    background-color: #397B83;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
-    padding: 16px 15px;
+    padding: 12px 15px;
     text-align: left;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
 }
 
 /* データ部分 */
 .table_1 td {
-    padding: 16px 15px;
+    position: relative;
+    padding: 13px 15px;
     font-size: 18px;
     border-bottom: 1px solid #e5e9e6;
     white-space: nowrap;
@@ -73,10 +78,22 @@
 
 /* 偶数行の背景色 */
 .table_1 tbody tr:nth-child(even) {
-    background-color: #f3f6f4;
+    background-color: #F0F8F5;
 }
 
 /* マウスを乗せたとき */
 .table_1 tbody tr:hover {
-    background-color: #e8f0eb;
+    background-color: #E0F3ED;
+}
+
+/* 見出し・データ部分の縦線 */
+.table_1 th,
+.table_1 td{
+    border-right: 1px solid #dcebe5;
+}
+
+/* 最後の列は縦線なし */
+.table_1 th:last-child,
+.table_1 td:last-child{
+    border-right: none;
 }
