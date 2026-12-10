@@ -1,88 +1,329 @@
-/**/
-#wrapper{
-  position: relative;
+
+/* 背景の基本設定 */
+ body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  background: #E3EAE5;
+  isolation: isolate;
+  overflow: hidden; 
+  } 
+
+
+/* ヘッダ*/
+#header{
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 70px;
+  padding: 0 2.5%;
+  box-sizing: border-box;
+  gap: 30px;
+  background-color: rgba(255,255,255,0.5);
+  border-bottom: 5px solid #55bea7;
 }
 
-body{
-  /*background-color: #d8d8d8;*/
-  background-color:#EAE8E2;
-}
-h1{
-  position: relative;
-  top: -15px;
-  margin-left: 270px;
-}
-h2{
-  position: relative;
-  top: -35px;
-}
-
-#t_css{
-  position: relative;
-  top: -43px;
-  margin-left: auto;
-  margin-right: auto;
-  height: 550px;
-  width: 800px;
+/* 戻るボタン */
+.backbutton{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 47px;
+  flex-shrink: 0;
   background-color: #ffffff;
-  border-radius:30px;
-}
-
-button{
-  border: none;
-  /*background-color: #d8d8d8;*/
-  background: transparent; /* 背景を透明にする */
-  font-size: 35px;
-  margin-top: 15px;
-  margin-left: 10px;
+  color: #087864;
+  border-radius: 40px;
+  border: 1px solid #b8e5da;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
 }
 
 /* マウスを乗せた時（ホバー時） */
-button:hover {
-  text-decoration: underline; /* 下線を出す */
-  text-underline-offset: 4px;
-}
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
 
-#container{
+/* システムタイトル */
+.title-area{
   display: flex;
-
+  align-items: center;
+  gap: 12px;
 }
 
+.logo{
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+#title{
+  margin: 0;
+  font-size: 30px;
+  color: #075d50;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+/* 右上の待機表示 */
+.header-status{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 7px 30px;
+  background-color: #F0F8F5;
+  color: #087864;
+  border: 1px solid #b8e5da;
+  border-radius: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* 待機中ランプ */
+.status-lamp{
+  width: 15px;
+  height: 15px;
+  background-color: #55bea7;
+  border-radius: 50%;
+  margin-right: 15px;
+  animation: status-blink 1.5s ease-in-out infinite;
+}
+
+/* ランプの点滅 */
+@keyframes status-blink{
+  0%, 100%{
+    opacity: 1;
+  }50%{
+    opacity: 0.3;
+  }
+}
+
+/* メイン画面 */
+#main-container{
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  width: 90%;
+  margin: 0px auto;
+}
+
+/* カードの影 */
+.clock-container,
+.qr-container{
+  box-shadow: 0 40px 15px rgba(7, 93, 80, 0.08);
+}
+
+/* 時計エリア */
+.clock-container{
+  flex: 4;
+  min-width: 0;
+  min-height: 0;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+/* 時計エリアのタイトル */
+.clock-title{
+  font-size: 25px;
+  font-weight: bold;
+  color: #075d50;
+  text-align: center;
+  border-radius: 40px;
+  background-color: #B8E5DA;
+  width: 300px;
+  height: 60px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin: 15px auto 10px;
+  padding-top: 10px;
+}
+
+/* 日付 */
+#today-date{
+  font-size: 21px;
+  font-weight: bold;
+  color: #737b80;
+  text-align: left;
+  margin: 20px 25px 0;
+}
+
+/* デジタル時計 */
+#current-time{
+  font-size: 65px;
+  font-weight: bold;
+  color: #075d50;
+  text-align: center;
+  font-family: sans-serif;
+  font-variant-numeric: tabular-nums;
+  margin: 10px auto 8px;
+}
+
+/* 時計の区切り線 */
+.clock-line{
+  width: 80%;
+  height: 2px;
+  background-color: #b8e5da;
+  margin: 8px auto 25px;
+  border-radius: 10px;
+}
+
+/* アナログ時計 */
+.analog-clock{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+}
+
+
+/* QR読み取りエリア */
+.qr-container{
+  flex: 6;
+  min-width: 0;
+  min-height: 0;
+  background-color: #ffffff;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* QRコードかざしてください文字 */
+.camera-status{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 60%;
+  box-sizing: border-box;
+  font-size: 23px;
+  font-weight: bold;
+  background-color: #E0F3ED;
+  border: 1px solid #D5EBE3;
+  border-radius: 15px;
+  color: #075d50;
+  padding: 12px 20px;
+  margin: 15px auto;
+}
+.qr-icon{
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* QRを読み取ると打刻が完了します文字 */
+.camera-guide{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 10px;
+  width: 85%;
+  background-color: #F0F8F5;
+  padding: 10px 20px;
+  margin: 15px auto;
+  border-radius: 40px;
+  color: black;
+}
+
+.info-icon{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #075d50;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 17px;
+  background-color: #075d50;
+}
+
+
+/* カメラ映像とcanvasの配置基準 */
+#wrapper{
+  position: relative;
+  width: 700px;
+  height: 380px;
+  margin: 0 auto;
+}
+
+/* QR読み取り枠の装飾 */
+#t_css{
+  position: relative;
+  width: 700px;
+  height: 380px;
+  margin: 0 auto;
+  background-color: transparent;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+#camera-canvas,
+#rect-canvas{
+  width: 700px;
+  height: 380px;
+  border-radius: 30px;
+}
+
+ /* カメラ枠の内側の細いライン */
+#t_css::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    border: 1px solid rgba(7, 93, 80, 0.22);
+    border-radius: 20px;
+
+    z-index: 110;
+    pointer-events: none;
+} 
+ 
+/* カメラ映像 */
 #video{
   position: absolute;
-  top: 0px;
-  left: 0px;
-  visibility: hidden;
+  top: 0;
+  left: 0;
+  visibility: hidden; 
+  
 }
 
-#camera-canvas{
+/* カメラ映像の描画 */
+  #camera-canvas{
   position: absolute;
-  top: 35px;
-  bottom: 30px;
+  top: 0px;
   left: 50%;
   transform: translateX(-50%) scaleX(-1);
   z-index: 50;/*要素を重ねたとき奥側に表示*/
-  border-radius:30px;
-}
+   border-radius:30px;
+}  
 
-#rect-canvas{
+/* QRコードの読み取り枠 */
+ #rect-canvas{
   position: absolute;
   top: 0px;
   left:50%;
   transform: translateX(-50%) scaleX(-1);
   z-index: 100;
-}
+} 
 
-#title{
-  
-  font-size: 50px;
-  text-align: center;
-}
-
-#subtitle{
-  size: 40px;
-  text-align: center;
-}
 
 /*インフレームの大きさ*/
 #result-frame{
@@ -97,48 +338,27 @@ button:hover {
   display: none;
 }
 
-
-
-/* =================================
-   デザイン追加
-================================= */
-
-/* 背景の基本設定 */
-/*body {
-    background-color: #d8d8d8;
-    isolation: isolate;
-    overflow-x: hidden;
-}*/
-
-body {
-    background: #E3EAE5 !important;
-    isolation: isolate;
-    overflow-x: hidden;
-}
-
-/* 左上の斜めライン */
+ /* 左上の斜めライン */
 body::before {
     content: "";
     position: fixed;
     top: 0;
     left: 0;
-    width: 380px;
-    height: 380px;
+    width: 300px;
+    height: 300px;
     z-index: -1;
     pointer-events: none;
-
     background: repeating-linear-gradient(
         135deg,
         transparent 0px,
-        transparent 35px,
-        rgba(53, 107, 87, 0.13) 35px,
-        rgba(53, 107, 87, 0.13) 85px,
-        transparent 85px,
-        transparent 125px
+        transparent 30px,
+        rgba(7, 93, 80, 0.07) 30px,
+        rgba(7, 93, 80, 0.07) 65px,
+        transparent 65px,
+        transparent 100px
     );
-
     clip-path: polygon(0 0, 100% 0, 0 100%);
-}
+} 
 
 /* 右下の斜めライン */
 body::after {
@@ -146,72 +366,24 @@ body::after {
     position: fixed;
     right: 0;
     bottom: 0;
-    width: 400px;
-    height: 380px;
+    width: 320px;
+    height: 300px;
     z-index: -1;
     pointer-events: none;
-
     background: repeating-linear-gradient(
         135deg,
         transparent 0px,
         transparent 35px,
-        rgba(53, 107, 87, 0.13) 35px,
-        rgba(53, 107, 87, 0.13) 85px,
-        transparent 85px,
-        transparent 125px
+        rgba(7, 93, 80, 0.07) 30px,
+        rgba(7, 93, 80, 0.07) 65px,
+        transparent 65px,
+        transparent 100px
     );
-
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
+} 
 
-/* タイトル下のアクセントライン */
-#title {
-    position: relative;
-}
 
-#title::after {
-    content: "";
-    position: absolute;
 
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
 
-    width: min(78vw, 1300px);
-    height: 24px;
-    margin-top: 10px;
 
-    background:
-        linear-gradient(#356B57, #356B57)
-        left center / calc(100% - 95px) 8px no-repeat,
 
-        repeating-linear-gradient(
-            110deg,
-            #356B57 0px,
-            #356B57 10px,
-            transparent 10px,
-            transparent 20px
-        )
-        right center / 70px 24px no-repeat;
-}
-
-/* QR読み取り枠の装飾 */
-#t_css {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-}
-
-/* カメラ枠の内側の細いライン */
-#t_css::before {
-    content: "";
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    right: 15px;
-    bottom: 15px;
-
-    border: 1px solid rgba(53, 107, 87, 0.18);
-    border-radius: 22px;
-
-    z-index: 110;
-    pointer-events: none;
-}

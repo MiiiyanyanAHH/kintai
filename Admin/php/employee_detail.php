@@ -191,11 +191,9 @@ try {
 
             <div>
               <button type="button" id="open_modalbtn" class="btn-outline">権限を変更</button>
-              <?php if (isset($_GET['status']) && $_GET['status'] === 'auth_success'): ?>
-                <div class="toast-authority" id="Authority_toast">
-                  権限の変更が完了しました
-                </div>
-              <?php endif; ?>
+
+             
+
 
 
 
@@ -231,7 +229,7 @@ try {
 
                   <div class="modal-btn">
                     <button type="button" id="cancel_disable" class="btn-accountNO">
-                      キャンセル
+                      いいえ
                     </button>
 
                     <form action="account_disable.php" method="POST">
@@ -252,16 +250,6 @@ try {
                 </div>
               </div>
 
-              <!--無効化トースト-->
-              <?php
-              $show_complete = (($_GET['status'] ?? '') === 'success');
-              ?>
-              <?php if ($show_complete): ?>
-                <div class="toast1" id="toast">
-                  アカウントを無効化しました。
-                </div>
-              <?php endif; ?>
-
 
 
 
@@ -275,7 +263,7 @@ try {
 
                   <div class="modal-btn">
                     <button type="button" id="cancel_enable" class="btn-accountNO">
-                      キャンセル
+                      いいえ
                     </button>
 
                     <form action="account_enable.php" method="POST">
@@ -295,15 +283,8 @@ try {
                 </div>
               </div>
 
-              <!--有効化トースト-->
-              <?php
-              $show_complete = (($_GET['status'] ?? '') === 'successE');
-              ?>
-              <?php if ($show_complete): ?>
-                <div class="toast1" id="toast">
-                  アカウントを有効化しました。
-                </div>
-              <?php endif; ?>
+
+
 
 
             </div>
@@ -327,15 +308,14 @@ try {
             <h2>システム機能</h2>
             <div class="QR_area">
               <div>
-              <!--表示ボタンを押してDBから社員IDとQR識別日を取得する-->
+                <!--表示ボタンを押してDBから社員IDとQR識別日を取得する-->
                 <button type="button" id="QR_show" class="QR_gr"
-                data-employee-id="<?= htmlspecialchars($employees['employee_id'], ENT_QUOTES, 'UTF-8') ?>"
-                data-qr-date="<?= htmlspecialchars($employees['qr_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                >
-                QRコード表示</button>
+                  data-employee-id="<?= htmlspecialchars($employees['employee_id'], ENT_QUOTES, 'UTF-8') ?>"
+                  data-qr-date="<?= htmlspecialchars($employees['qr_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                  QRコード表示</button>
               </div>
 
-              
+
               <div>
                 <button type="button" id="QR_reset" class="QR_gr">QRコード再発行</button>
               </div>
@@ -350,8 +330,14 @@ try {
           <h2>退職手続き</h2>
           <p class="form-label">退職日</p>
           <form action="" method="post" class="retire-form">
+
+            <input type="hidden" name="employee_id" id="retire_employee_id"
+              value="<?= htmlspecialchars($employees['employee_id'], ENT_QUOTES, 'UTF-8') ?>">
+
             <input type="date" id="retire_date" name="retire_date" class="date-input" required><!--日付選択入力欄。typeをdateにしてカレンダー表示-->
-            <button type="submit" id="QR_new" class="btn-green">登録</button>
+
+            <button type="button" id="retire_register" class="btn-touroku">登録</button>
+
           </form>
 
 
@@ -364,11 +350,55 @@ try {
   <?php include('footer.php'); ?>
   <?php include('authority_modal.php'); ?>
   <?php include('qr_modal.php'); ?>
+  <?php include('qr_reissue_modal.php'); ?>
+  <?php include('retire_modal.php'); ?>
   <script src="../js/account_control.js"></script>
   <script src="../js/Authority.js"></script>
+  <script src="../js/retire.js"></script>
   <!-- QRコード作成の外部ライブラリ読み込み -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="../js/qr_modal.js"></script>
+
+
+  <?php
+  $show_complete = (($_GET['status'] ?? '') === 'successE');
+  ?>
+
+
+  <!--アカウントを有効化しましたのアラート-->
+  <?php if ($show_complete): ?>
+    <script>
+      window.addEventListener('load', function() {
+        // 0.1秒（100ミリ秒）だけ待ってからアラートを出す
+        setTimeout(function() {
+          alert('アカウントを有効化しました。');
+
+          const url = new URL(window.location);
+          url.searchParams.delete('status');
+          history.replaceState(null, '', url);
+        }, 100);
+      });
+    </script>
+  <?php endif; ?>
+
+
+  <!--無効化アラート-->
+  <?php
+  $show_disable_complete = (($_GET['status'] ?? '') === 'success');
+  ?>
+  <?php if ($show_disable_complete): ?>
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          alert('アカウントを無効化しました。');
+
+          const url = new URL(window.location);
+          url.searchParams.delete('status');
+          history.replaceState(null, '', url);
+        }, 100);
+      });
+    </script>
+  <?php endif; ?>
 
 
 

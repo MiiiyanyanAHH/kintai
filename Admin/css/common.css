@@ -10,6 +10,7 @@ body {
   font-family: sans-serif;
 }
 
+
 footer {
   flex-shrink: 0; /*フッターが縮むのを防ぐ*/
   text-align: center;/*文字を左右中央へ*/
