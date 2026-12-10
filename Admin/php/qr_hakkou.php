@@ -80,9 +80,20 @@ if ($employee !== null) {
         <!--管理者ID-->
         <div class="account-item">
             <p class="label">管理者ID</p>
-            <p class="value">
-                <?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>
-            </p>
+
+            <div class="account-input-wrap">
+                    <input type="text"
+                            id="admin-id"
+                            class="account-input"
+                            value="<?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?><?= htmlspecialchars($admin_id, ENT_QUOTES, 'UTF-8') ?>"
+                            readonly>
+
+                    <button type="button"
+                            class="copy-button"
+                            onclick="copyAcount('admin-id')">
+                            📋
+                    </button>
+            </div>
         </div>
 
         <!--パスワード-->
