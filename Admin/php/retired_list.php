@@ -43,13 +43,22 @@ $sql = "SELECT employee_id,employee_name,hire_date,retire_date
 
   <body>
     <main class="container">
-      <div class="yoko_con">
-        <a href="employee_kanri.php" class="back-link">← 戻る</a>
+      <!-- 戻るボタン -->
+        <a href="../../Admin/php/employee_kanri.php" class="backbutton">←戻る</a>
+
+      <!-- ページタイトル -->
+        <div class="yoko_con">
+            <div class="h1_container">
+              <h1>退職者一覧</h1>
+            </div>
+        </div>
+      <!-- <div class="yoko_con">
+        <a href="../../Admin/php/employee_kanri.php" class="backbutton">←戻る</a>
 
         <div class="h1_container">
           <h1>退職者一覧</h1>
         </div>
-      </div>
+      </div> -->
           <div class="kazoe_container">
             <div class="kazoe">
               退職者数：
