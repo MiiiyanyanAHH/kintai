@@ -168,6 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <a href="../../Admin/php/employee_kanri.php" class="backbutton">←戻る</a>
     <main class="container">
+        <div class="register-card">
         <h1>新規社員登録</h1>
 
         <form action="" method="post">
@@ -204,6 +205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="POST_TOKEN" value="<?php echo $_SESSION["POST_TOKEN"]; ?>" />
 
         </form>
+        </div>
     </main>
     <?php include('footer.php'); ?>
 </body>
