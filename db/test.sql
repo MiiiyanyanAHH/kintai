@@ -384,3 +384,14 @@ FROM attendance
 WHERE work_date BETWEEN '2026-12-01' AND '2026-12-31'
 GROUP BY employee_id
 ORDER BY employee_id;
+
+--の後に間違えて出退勤のログもはいってるから👇も一緒にやること
+START TRANSACTION;
+
+DELETE FROM attendance_logs
+WHERE DATE(time_stamp - INTERVAL 4 HOUR - INTERVAL 1 SECOND)
+      BETWEEN '2026-12-01' AND '2026-12-31';
+
+COMMIT;
+
+--これをやったら好きにログつくってOK
