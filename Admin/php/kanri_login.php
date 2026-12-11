@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <button type = "submit">ログイン</button>
            </div>
          </form>
-              <a href="home.php" class="back-link">&larr; 戻る</a>
+              <a href="home.php" class="backbutton">&larr; 戻る</a>
               <?php include('footer.php');?>
       </div>
   </body>

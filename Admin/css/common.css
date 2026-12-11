@@ -14,17 +14,6 @@ body{
   font-family: sans-serif;
 }
 
-/* body {
-  margin: 0; 
-  padding: 0;
-  height: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column; 
-  font-family: sans-serif;
-}  */
-
-
 footer {
   flex-shrink: 0; /*フッターが縮むのを防ぐ*/
   text-align: center;/*文字を左右中央へ*/
@@ -109,3 +98,28 @@ footer {
   text-decoration: underline;
 }
 
+/* 戻るボタン */
+.backbutton{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 47px;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  color: #087864;
+  border-radius: 40px;
+  border: 1px solid #b8e5da;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
