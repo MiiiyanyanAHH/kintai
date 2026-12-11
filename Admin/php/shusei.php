@@ -389,7 +389,7 @@ unset($row);
 
                       // 出勤予定
                       echo '<td>'.(!empty($data['start_plan'])
-                          ? substr($data['start_plan'],0,5) : '').'</td>';
+                          ? '<strong>('.substr($data['start_plan'],0,5).')</strong>' : '').'</td>';
 
                       // 実際の出勤
                       echo '<td>'.(
@@ -404,7 +404,7 @@ unset($row);
 
                       // 退勤予定
                       echo '<td>'.(!empty($data['end_plan'])
-                          ? substr($data['end_plan'],0,5) : '').'</td>';
+                          ? '<strong> ('.substr($data['end_plan'],0,5).') </strong>' : '').'</td>';
 
                       // 実際の退勤
                       echo '<td>'.(

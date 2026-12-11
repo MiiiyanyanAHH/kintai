@@ -28,11 +28,11 @@
             <div class="kanri-submenu" id="kanri-log-submenu">
 
                 <a href="attendance_logs.php" class="kanri-submenu-link">
-                    出退勤ログ
+                    ー　出退勤ログ
                 </a>
 
                 <a href="admin_correction_logs.php" class="kanri-submenu-link">
-                    管理者修正ログ
+                    ー　管理者修正ログ
                 </a>
 
             </div>
