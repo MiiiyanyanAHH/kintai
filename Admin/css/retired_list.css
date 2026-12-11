@@ -87,6 +87,14 @@ footer {
    transition: 0.2s;
  }
 
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
+
 
 .kazoe{
   font-size: 20px;
