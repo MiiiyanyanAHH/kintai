@@ -1,199 +1,228 @@
-
 /* 全体の設定 */
 body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    font-family: sans-serif;
-    background-color: #Ffffff;
+    margin: 0; /* ブラウザ標準の余白をなくす */
+    padding: 0; /* 内側の余白をなくす */
+    height: 100%; /* 高さを画面全体に合わせる */
+    display: flex; /* 要素を並べるための設定 */
+    flex-direction: column; /* 要素を縦方向に並べる */
+    font-family: sans-serif; /* 文字のフォントを設定 */
+    background-color: #FFFFFF; /* 背景色を白にする */
 }
 
 /* フッター */
 footer {
-    flex-shrink: 0;
-    text-align: center;
-    line-height: 50px;
-    padding: 0;
-    font-size: 16px;
-    color: #f8f8ff;
-    height: 50px;
-    width: 100%;
-    box-sizing: border-box;
+    flex-shrink: 0; /* フッターの高さが縮まないようにする */
+    text-align: center; /* 文字を中央に配置する */
+    line-height: 50px; /* 文字の高さを設定する */
+    padding: 0; /* 内側の余白をなくす */
+    font-size: 16px; /* 文字の大きさ */
+    color: #f8f8ff; /* 文字色を設定する */
+    height: 50px; /* フッターの高さ */
+    width: 100%; /* 横幅を画面いっぱいにする */
+    box-sizing: border-box; /* 幅や高さに余白と枠線を含める */
 }
 
 /* メイン部分 */
 main.container {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-    padding: 20px 3%;
+    flex: 1; /* 残りの高さをメイン部分に割り当てる */
+    min-width: 0; /* 横幅が必要以上に広がらないようにする */
+    min-height: 0; /* 高さの最小値を0にする */
+    width: 100%; /* 横幅を画面いっぱいにする */
+    display: flex; /* 要素を並べるための設定 */
+    flex-direction: column; /* 要素を縦方向に並べる */
+    box-sizing: border-box; /* 幅や高さに余白と枠線を含める */
+    padding: 45px 3% 20px; /* 上・左右・下の余白を設定する */
 }
 
-/* 戻るボタン */
-.back-link {
-    display: inline-block;
-    position: static;
-    margin: 0 0 25px 5px;
-    color: #52645B;
-    text-decoration: none;
-    font-size: clamp(18px, 2vw, 28px);
+/* メイン部分の内側 */
+main.container > div {
+    display: flex; /* 要素を並べるための設定 */
+    flex-direction: column; /* 要素を縦方向に並べる */
+    flex: 1; /* 残りの高さを使用する */
+    min-height: 0; /* 高さが必要以上に広がらないようにする */
 }
 
-.back-link:hover {
-    opacity: 0.7;
-    text-decoration: underline;
+/* プレビュータイトルとCSV出力ボタン */
+.preview-heading {
+    width: 80%; /* 横幅を親要素の80%にする */
+    margin: 0 auto 20px; /* 左右を中央に配置し、下に余白を作る */
+    display: flex; /* 要素を横並びにする */
+    align-items: center; /* 要素を上下中央に揃える */
+    justify-content: space-between; /* 左右に間隔を空けて配置する */
+    gap: 15px; /* 要素同士の間隔 */
 }
 
 /* プレビュー画面のタイトル */
-.container > div > p {
-    margin: 0 0 20px 5px;
-    font-weight: bold;
-    font-size: clamp(20px, 2.5vw, 28px);
-    color: #294D3D;
+.preview-heading p {
+    margin: 0; /* 外側の余白をなくす */
+    font-weight: bold; /* 文字を太くする */
+    font-size: 32px; /* 文字の大きさ */
+    color: #718B68; /* 文字色を設定する */
+    letter-spacing: 1px; /* 文字の間隔を設定する */
+}
+
+/* CSV出力ボタン */
+.csv-download-button {
+    display: inline-flex; /* アイコンと文字を横並びにする */
+    align-items: center; /* アイコンと文字を上下中央に揃える */
+    justify-content: center; /* 内容を左右中央に配置する */
+    gap: 8px; /* アイコンと文字の間隔 */
+    padding: 12px 22px; /* ボタンの内側の余白 */
+    background-color: #356B57; /* ボタンの背景色 */
+    color: #FFFFFF; /* 文字とアイコンの色 */
+    border-radius: 8px; /* ボタンの角を丸くする */
+    text-decoration: none; /* リンクの下線を消す */
+    font-size: 17px; /* 文字の大きさ */
+    font-weight: bold; /* 文字を太くする */
+    white-space: nowrap; /* 文字が途中で改行されないようにする */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* ボタンに影を付ける */
+    transition: background-color 0.2s; /* 背景色の変化を滑らかにする */
+}
+
+/* CSV出力ボタンにマウスを乗せたとき */
+.csv-download-button:hover {
+    background-color: #294F40; /* 背景色を少し濃くする */
 }
 
 /* テーブルのスクロール部分 */
-/* .table-scroll {
-    width: 100%;
-    max-height: 600px;
-    overflow-y: auto;
-    overflow-x: auto;
-    box-sizing: border-box;
-    background-color: #FFFFFF;
-    border-radius: 8px;
-} */
-
-.table-scroll{
-    width: 80%;
-    flex: 1;
-    min-height: 0;
-    margin: 0 auto;
-    overflow-y: auto;
-    overflow-x: auto;
-    box-sizing: border-box;
-    background-color: #FFFFFF;
-    border: 1px solid #B8D8CD;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-}
-
-/* 表の縦線 */
-.preview-table th,
-.preview-table td {
-    border-right: 1px solid #DCEBE5;
-}
-
-/* 見出しの縦線 */
-.preview-table th {
-    border-right-color: rgba(255, 255, 255, 0.25);
-} 
-
-/* 最後の列は縦線なし */
-.preview-table th:last-child,
-.preview-table td:last-child {
-    border-right: none;
+.table-scroll {
+    width: 80%; 
+    flex: 0 1 auto; /* 内容に合わせて高さを調整する */
+    min-height: 0; /* 高さの最小値を0にする */
+    max-height: 60vh; /* 最大の高さを画面の高さの60%にする */
+    margin: 0 auto; /* 左右中央に配置する */
+    overflow-y: auto; /* データが多い場合は縦スクロールする */
+    overflow-x: auto; /* 横幅が足りない場合は横スクロールする */
+    box-sizing: border-box; /* 幅や高さに余白と枠線を含める */
+    background-color: #FFFFFF; /* 背景色を白にする */
+    border: 1px solid #B8D8CD; /* 枠線を設定する */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06); /* 表に影を付ける */
 }
 
 /* テーブル全体 */
 .preview-table {
-    width: 100%;
-    min-width: 950px;
-    border-collapse: collapse;
-    table-layout: auto;
+    width: 100%; /* 横幅をスクロール部分いっぱいにする */
+    min-width: 950px; /* テーブルの最小横幅を設定する */
+    border-collapse: collapse; /* 隣り合うセルの枠線をまとめる */
+    table-layout: auto; /* 内容に合わせて列幅を調整する */
+}
+
+/* テーブルの縦線 */
+.preview-table th,
+.preview-table td {
+    border-right: 1px solid #DCEBE5; /* セルの右側に縦線を付ける */
 }
 
 /* 見出し部分 */
 .preview-table th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background-color: #91A98A;
-    color: #FFFFFF;
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 16px 12px;
-    white-space: nowrap;
+    position: sticky; /* スクロールしても見出しを固定する */
+    top: 0; /* スクロール領域の上部に固定する */
+    z-index: 2; /* データ部分より手前に表示する */
+    background-color: #91A98A; /* 見出しの背景色 */
+    color: #FFFFFF; /* 見出しの文字色 */
+    text-align: center; /* 文字を中央に配置する */
+    font-size: 18px; /* 文字の大きさ */
+    font-weight: bold; /* 文字を太くする */
+    padding: 16px 12px; /* セルの内側の余白 */
+    white-space: nowrap; /* 見出しが途中で改行されないようにする */
+    border-right-color: rgba(255, 255, 255, 0.25); /* 見出しの縦線の色 */
 }
 
 /* データ部分 */
 .preview-table td {
-    text-align: center;
-    font-size: 18px;
-    padding: 16px 12px;
-    border-bottom: 1px solid #E5E9E6;
-    white-space: nowrap;
-    color: #333333;
+    text-align: center; 
+    font-size: 18px; 
+    padding: 16px 12px; 
+    border-bottom: 1px solid #E5E9E6; 
+    white-space: nowrap; /* データが途中で改行されないようにする */
+    color: #333333; 
+}
+
+/* 最後の列は縦線なし */
+.preview-table th:last-child,
+.preview-table td:last-child {
+    border-right: none; /* 最後の列の右側の縦線を消す */
 }
 
 /* 偶数行の背景色 */
 .preview-table tbody tr:nth-child(even) {
-    background-color: #F3F6F4;
+    background-color: #F3F6F4; /* 偶数行の背景色を設定する */
 }
 
 /* マウスを乗せたとき */
 .preview-table tbody tr:hover {
-    background-color: #E5EFE8;
+    background-color: #E5EFE8; /* 行の背景色を変更する */
 }
 
- main.container > div{
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-height: 0;
-    }
-
-
-.container > div > p {
-    width: 80%;
-    margin: 0 auto 20px;
-    font-weight: bold;
-    font-size: 32px;
-    color: #718B68;
-    letter-spacing: 1px;
-    }
-
-/* スマホ対応 */
-@media screen and (max-width: 600px) {
-
-    main.container {
-        padding: 20px 15px;
-    }
-
-    .preview-table th {
-        font-size: 16px;
-        padding: 12px 10px;
-    }
-
-    .preview-table td {
-        font-size: 16px;
-        padding: 12px 10px;
-    }
-}
-
-/* 戻るボタンの設定 */
+/* 戻るボタン */
 .backbutton {
-    display: flex;
+    display: inline-flex; /* 文字を中央に配置しやすくする */
     align-items: center; /* 文字を上下中央に配置する */
     justify-content: center; /* 文字を左右中央に配置する */
-    position: absolute; /* 通常の配置から独立させて位置を指定する */
-    top: 35px; /* 画面上端から35pxの位置 */
-    left: 5px; /* 画面左端から5pxの位置 */
-    width: 120px; /* ボタンの幅 */
-    height: 47px; /* ボタンの高さ */
+    position: static; /* 通常の配置方法にする */
+    width: 120px; 
+    height: 47px; 
     flex-shrink: 0; /* ボタンが縮まないようにする */
-    background-color: #ffffff; /* 背景色 */
-    color: #087864; /* 文字色 */
+    background-color: #FFFFFF; 
+    color: #087864; 
     border-radius: 40px; /* 角を丸くする */
-    border: 1px solid #b8e5da; /* 枠線の太さと色 */
+    border: 1px solid #B8E5DA; 
     text-decoration: none; /* リンクの下線を消す */
-    font-size: 23px; /* 文字の大きさ */
-    font-weight: bold; /* 文字を太くする */
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* 影を付ける */
-    box-sizing: border-box;
+    font-size: 23px; 
+    font-weight: bold; 
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); 
+    box-sizing: border-box; /* 幅や高さに余白と枠線を含める */
+}
+
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
+
+/* ダウンロードアイコン */
+.download-icon {
+    position: relative; /* アイコン内部の位置を指定する基準にする */
+    display: inline-block; /* 横並びに配置できるようにする */
+    width: 20px; 
+    height: 20px; 
+    flex-shrink: 0; /* アイコンが縮まないようにする */
+}
+
+/* 矢印の縦線 */
+.download-icon::before {
+    content: ""; /* 矢印の縦線を表示する */
+    position: absolute; 
+    top: 1px; 
+    left: 9px; 
+    width: 2px; 
+    height: 11px; 
+    background-color: #FFFFFF; 
+}
+
+/* 矢印の先端 */
+.download-icon::after {
+    content: ""; /* 矢印の先端を表示する */
+    position: absolute; /* アイコン内の位置を指定する */
+    top: 6px; 
+    left: 5px; 
+    width: 8px; 
+    height: 8px; 
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF; 
+    transform: rotate(45deg); /* 線を回転させて矢印の形にする */
+}
+
+/* ファイルを受ける部分 */
+.download-icon span {
+    position: absolute; 
+    bottom: 1px; 
+    left: 3px; 
+    width: 14px; 
+    height: 6px; 
+    border: 2px solid #FFFFFF; 
+    border-top: none; 
+    box-sizing: border-box; 
 }

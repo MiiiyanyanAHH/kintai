@@ -60,7 +60,7 @@ footer {
     justify-content: center; /* 文字を左右中央に配置する */
     position: absolute; /* 通常の配置から独立させて位置を指定する */
     top: 35px; /* 画面上端から35pxの位置 */
-    left: 5px; /* 画面左端から5pxの位置 */
+    left: 30px; /* 画面左端から5pxの位置 */
     width: 120px; /* ボタンの幅 */
     height: 47px; /* ボタンの高さ */
     flex-shrink: 0; /* ボタンが縮まないようにする */
@@ -75,6 +75,14 @@ footer {
     box-sizing: border-box;
      z-index: 10; /* ほかの要素より前に表示する */
 }
+
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
 
 
 .kazoe{

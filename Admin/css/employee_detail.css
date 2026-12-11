@@ -1,264 +1,389 @@
+
+/* =====================================
+   全体の設定
+===================================== */
+
 body {
-  margin: 0; /*外側、内側の余白なし*/
-  padding: 0;
-  height: 100vh; 
-  overflow: hidden;
-  display: flex;
-  flex-direction: column; /*縦方向に並べる*/
-  font-family: sans-serif;
-  background-color: #F1F5F2;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: sans-serif;
+    background-color: #F1F5F2;
 }
 
-/*フッター*/
+/* フッター */
 footer {
-  flex-shrink: 0; /*フッターが縮むのを防ぐ*/
-  text-align: center;/*文字を左右中央へ*/
-  line-height: 50px;/*行の高さ指定*/
-  padding: 0;
-  font-size: 16px;
-  color: #f8f8ff;
-  
-  height: 50px;
-  width: 100%;/*親要素の幅いっぱい*/
-  box-sizing: border-box;/*幅や高さにpadding.borderを含めて計算*/
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 50px;
+    padding: 0;
+    font-size: 16px;
+    color: #f8f8ff;
+    height: 50px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/*全体*/
+/* メイン部分 */
 .container {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  box-sizing: border-box;
-  padding: 34px 30px;
-  min-height: 0;
-  overflow: auto;
-  
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    padding: 34px 30px;
+    overflow: hidden;
 }
 
-/* ページ上部（戻るボタン＋タイトル） */
+/* =====================================
+   ページ上部
+===================================== */
+
+/* 戻るボタン・タイトル */
 .page-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
 }
 
-/*題名*/
+/* ページタイトル */
 .page-header h1 {
-  margin: 0;
-  margin-left:150px;
-  color: #1f2937;
-  font-size: 40px;
+    margin: 0 0 0 150px;
+    color: #1f2937;
+    font-size: 40px;
 }
 
-/*アイコン画像*/
-.prof img{
-  max-width: 100%;
-  width: 120px;
-  height: 120px;
-  margin-right: 25px;
-  object-fit: cover;
-  flex-shrink: 0;
+/* 戻るボタン */
+.backbutton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 35px;
+    left: 30px;
+    width: 120px;
+    height: 47px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    color: #087864;
+    border-radius: 40px;
+    border: 1px solid #b8e5da;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    z-index: 10;
 }
 
-.con{
-  display: flex;
-  align-items: center;
-  width: 500px;
-  
+/* 戻るボタンのホバー */
+.backbutton:hover {
+    background-color: #F0F8F5;
+    border-color: #55bea7;
+    box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+    transition: 0.2s;
 }
 
-/*左列のh2*/
-.con p{
-  margin: 0;
-  width:120px;
-  font-weight: bold;
-  font-size: 20px;
-  margin-bottom: 8px;
-}
+/* =====================================
+   左右2列・カード配置
+===================================== */
 
-/* 左右2列のグリッド */
+/* 4つのカードを2列・2段に配置 */
 .detail-grid {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  max-width: 1230px; /* 広がりすぎ防止 */
-  width: 100%;
-  margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* 画面の高さに合わせて2段に分配 */
+    grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr);
+
+    gap: 24px;
+
+    width: calc(100% - 168px);
+    max-width: 1350px;
+    margin: 0 0 0 168px;
+    box-sizing: border-box;
 }
 
+/* 左右の列の外枠をレイアウト上なくす */
 .left-col,
 .right-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 35px;
+    display: contents;
+}
+
+/* 各カードの配置 */
+.card.kihon {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.card.sis {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 管理者権限カードの内側 */
+.card.kanri {
+    padding-bottom: 40px;
+}
+
+.card.taisyoku {
+    grid-column: 2;
+    grid-row: 2;
 }
 
 /* 白いカード共通デザイン */
 .card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 24px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
+/* カードの見出し */
 .card h2 {
-  margin: 0 0 18px 0;
-  padding-bottom: 10px;
-  font-size: 28px;
-  color: #283a17;
-  border-bottom: 1px solid #bec4b9; /* 見出し下の薄い線 */
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    font-size: 28px;
+    color: #283A17;
+    border-bottom: 1px solid #BEC4B9;
 }
 
+/* =====================================
+   基本情報
+===================================== */
+
+/* プロフィール画像 */
+.prof img {
+    max-width: 100%;
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* 情報を横並びにする */
+.con {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* 項目名 */
+.con p {
+    margin: 0 0 8px;
+    width: 120px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* 基本情報の文字部分 */
 .prof-text {
-  flex: 1;
+    flex: 1;
 }
 
-/*--------------------左側のボタン--------------------------*/
+/* 基本情報の文字サイズ */
+.kihon span {
+    font-size: 20px;
+}
 
+/* =====================================
+   管理者権限
+===================================== */
 
+/* 管理者ID・パスワード */
+.kanri span {
+    font-size: 21px;
+    margin-left: 10px;
+}
 
-/*権限を変更ボタン*/
+/* 項目名 */
+.kanri p {
+    text-align: justify;
+    text-align-last: justify;
+    width: 130px;
+}
+
+/* =====================================
+   左側のボタン
+===================================== */
+
+/* 権限を変更ボタン */
 .btn-outline {
-  margin-top: 10px;
-  padding: 6px 16px;
-  background-color: #79a37b;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding: 7px 18px;
+    background-color: #79a37b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+
+    /* ボタンを少し上に移動 */
+    position: relative;
+    top: -8px;
 }
 
-/*アカウントを無効化.有効化ボタン共通（下らへんで個別で無効化だけ設定してる）*/
+/* アカウントを無効化・有効化ボタン */
 .btn-acount {
-  margin-top: 10px;
-  margin-left: 25px;
-  padding: 6px 16px;
-  background-color: #82bfc4;
-  color: #fffefd;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  border: none;
+    margin-top: 10px;
+    margin-left: 25px;
+    padding: 6px 16px;
+    background-color: #82bfc4;
+    color: #fffefd;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
 }
 
-/*権限を変更ボタン*/
+/* 権限を変更ボタンのホバー */
 .btn-outline:hover {
-  background-color: #658a67;
+    background-color: #658a67;
 }
 
-/*アカウントを無効化・有効化ボタン*/
+/* アカウントを無効化・有効化ボタンのホバー */
 .btn-acount:hover {
-  background-color: #598c91;
+    background-color: #598c91;
 }
 
+/* アカウントを無効化ボタン */
+#disable_modalbtn {
+    background-color: #ad7373;
+    color: #f3f3f3;
+}
 
-/*---------------------左側のボタンここまで-------------------------------*/
+/* =====================================
+   システム機能・QRコードボタン
+===================================== */
 
+/* システム機能カードの中身 */
+.card.sis > .sis {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
 
-/* システム機能：横長青ボタン */
+/* QRコードボタンの配置 */
 .QR_area {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 410px;
-  margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 75%;
+    max-width: 410px;
+    flex: 1;
+    margin: 0 auto;
 }
 
+/* QRコードボタン */
 .QR_gr {
-  width: 100%;
-  padding: 12px;
-  background-color: #7b9176;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
+    width: 200px;
+    height: 56px;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: #79a37b;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
 }
 
+/* マウスを乗せたとき */
 .QR_gr:hover {
-  background-color: rgb(169, 184, 171);
+    background-color: #658a67;
 }
 
+/* =====================================
+   退職手続き
+===================================== */
+
+/* 退職日ラベル */
 .form-label {
-  margin: 0 0 8px 0;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #374151;
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #374151;
 }
 
+/* 退職日入力欄と登録ボタン */
 .retire-form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
+/* 日付入力欄 */
 .date-input {
-  flex: 1;
-  padding: 9px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 0.95rem;
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
 }
 
+/* 登録ボタン */
 .btn-touroku {
-  padding: 10px 20px;
-  background-color: #d39b5b;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
+    padding: 10px 20px;
+    background-color: #d39b5b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 .btn-touroku:hover {
-  background-color: #e5bb89;
+    background-color: #e5bb89;
 }
 
-.kihon span{
-  font-size: 20px;
+/* =====================================
+   モーダル共通
+===================================== */
+
+/* モーダルの背景 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
 }
-.kanri span{
-  font-size: 21px;
-  margin-left: 10px;
-}
-.kanri p{
-  text-align: justify;
-  text-align-last: justify;
-  width: 130px;
-}
-
-
-/*モーダルの背景*/
-.modal{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-
-  background: rgba(0, 0, 0, 0.5);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  z-index: 1000;
-}
-
 
 /* hiddenのときは非表示 */
 .modal[hidden] {
     display: none !important;
 }
-
 
 /* モーダルの中身 */
 .modal-content {
@@ -271,21 +396,18 @@ footer {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-
+/* モーダル内の文章 */
 .modal-content p {
     text-align: center;
     text-align-last: center;
-
     letter-spacing: normal;
     width: 100%;
-
     line-height: 1.6;
     padding-top: 0;
     margin: 10px 0;
 }
 
-
-/* ボタンの配置 */
+/* モーダルのボタン配置 */
 .modal-btn {
     display: flex;
     justify-content: center;
@@ -293,6 +415,7 @@ footer {
     gap: 15px;
     margin-top: 25px;
 }
+
 /* フォームの余計な余白をなくす */
 .modal-btn form {
     margin: 0;
@@ -300,10 +423,7 @@ footer {
     display: flex;
 }
 
-
-
-
-/*いいえボタン（アカウントを無・有効化します。と権限変更しますの確認のモーダルボタン）*/
+/* いいえボタン */
 .btn-accountNO {
     padding: 4px 16px;
     background-color: #d9d9d9;
@@ -317,15 +437,13 @@ footer {
     text-align: center;
     margin: 0;
 }
+
 .btn-accountNO:hover {
     background-color: #b5b5b5;
     color: rgb(29, 27, 27);
 }
 
-
-
-/*はいボタン（アカウントを無・有効化します。と権限変更しますの確認のモーダルボタン）*/
-/* OKボタン */
+/* はいボタン */
 .btn-accountOK {
     padding: 4px 16px;
     background-color: #286e5e;
@@ -345,32 +463,19 @@ footer {
     color: white;
 }
 
-
-
-
-/*アカウントを無効化ボタン*/
-#disable_modalbtn{
-  background-color: #ad7373;
-  color: #f3f3f3;
-}
-
-
-/* モーダルのタイトル下線 */
+/* モーダルのタイトル */
 .modal-content h2 {
-  border-bottom: 1px solid #bec4b9;
-  padding-bottom: 10px;
-  margin-bottom: 18px;
-  font-size: 30px;
-  margin-top: 0;
-  padding-top: 0;
+    border-bottom: 1px solid #bec4b9;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    font-size: 30px;
+    margin-top: 0;
+    padding-top: 0;
 }
 
-
-
-
-/*--------------------ここから権限の選択モーダル-----------------------*/
-
-
+/* =====================================
+   権限選択モーダル
+===================================== */
 
 /* 権限選択の説明 */
 .role-description {
@@ -426,12 +531,11 @@ footer {
     margin-top: 25px;
 }
 
-/*---------------ここまで権限の選択モーダル--------------*/
+/* =====================================
+   アカウント発行完了モーダル
+===================================== */
 
-/*--------ここから権限を変更してIDとパスワードを発行完了したときのモーダル----------*/
-
-
-/* アカウント発行完了モーダル */
+/* モーダル背景 */
 .account-result-modal {
     background: rgba(0, 0, 0, 0.5);
 }
@@ -448,7 +552,7 @@ footer {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* このモーダル内のpの設定 */
+/* モーダル内の文章 */
 .account-result-content p {
     width: auto;
     text-align: center;
@@ -552,15 +656,9 @@ footer {
     font-size: 14px;
 }
 
-/*--------ここまで権限を変更してIDとパスワードを発行完了したときのモーダル----------*/
-
-/*-------------------------左側のモーダルについてはここまで-----------------------------*/
-
-/*----------------------------ここから右側のモーダルデザイン----------------------------*/
-
-
-/*-------------------------QRコード表示のみのモーダルデザイン---------------------*/
-/* QRコード表示モーダル専用 */
+/* =====================================
+   QRコード表示モーダル
+===================================== */
 
 /* モーダル本体 */
 .qr-display-content {
@@ -623,18 +721,6 @@ footer {
 #qr_close:hover {
     background-color: #323535;
 }
-
-
-
-/*------------------ここからQRコードを再発行のモーダル--------------*/
-
-
-/*確認モーダルは下の方でまとめてつくってます。QR再発行確認と、退職日確認共通*/
-
-
-
-
-
 
 /* =====================================
    QRコード再発行完了モーダル
@@ -700,17 +786,18 @@ footer {
     background-color: #323535;
 }
 
-
 /* =====================================
-   印刷プレビュー専用（QR表示＆再発行完了 共通）
+   QRコード印刷プレビュー
 ===================================== */
+
 @media print {
+
     /* 画面全体を非表示 */
     body * {
         visibility: hidden;
     }
 
-    /* 開いている方のモーダルだけ表示（hidden属性がない方だけdisplay:flexにする） */
+    /* 開いているモーダルだけ表示 */
     #qr_modal:not([hidden]),
     #qr_modal:not([hidden]) *,
     #reissue_complete_modal:not([hidden]),
@@ -757,14 +844,8 @@ footer {
     }
 }
 
-
-
-
-
-/*-------------------退職日手続き-------------------*/
-
 /* =====================================
-   確認モーダル共通（QR再発行・退職日登録）
+   QRコード再発行・退職日登録の確認モーダル
 ===================================== */
 
 /* モーダル本体 */
@@ -775,12 +856,14 @@ footer {
     text-align: center;
 }
 
+/* 見出し */
 #reissue_checkmodal h3,
 #retire_checkmodal h3 {
     margin: 15px 0 8px;
     font-size: 18px;
 }
 
+/* 説明文 */
 #reissue_checkmodal p,
 #retire_checkmodal p {
     font-size: 14px;
@@ -821,7 +904,7 @@ footer {
     background-color: #b5b5b5;
 }
 
-/* 確定ボタン（再発行・登録） */
+/* 確定ボタン */
 #reissue_checkmodal .r_OK,
 #retire_checkmodal .r_OK {
     background-color: #286e5e;
@@ -832,38 +915,85 @@ footer {
 #retire_checkmodal .r_OK:hover {
     background-color: #1e5246;
 }
+
+/* =====================================
+   退職手続き完了アイコン
+===================================== */
+
 .retire-complete-icon {
-  width: 55px;                /* 横幅55px */
-  height: 55px;               /* 高さ55px（幅と高さを同じにして正方形にする） */
-  background-color: #e5f1eb;  /* 背景を薄い緑色にする */
-  color: #286e5e;             /* チェック文字の色を濃い緑にする */
-  border-radius: 50%;         /* 正方形の角を50%丸めて「正円」にする */
-  display: flex;              /* 中の文字を配置しやすくする */
-  justify-content: center;    /* 左右の真ん中に配置 */
-  align-items: center;        /* 上下の真ん中に配置 */
-  margin: 0 auto 20px;        /* 丸自体をモーダルの左右中央に置き、下に20px余白 */
-  font-size: 32px;            /* チェック記号の大きさ */
-  font-weight: bold;          /* チェック記号を太字にする */
+    width: 55px;
+    height: 55px;
+    background-color: #e5f1eb;
+    color: #286e5e;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    font-weight: bold;
 }
 
-/* 戻るボタンの設定 */
-.backbutton {
-    display: flex;
-    align-items: center; /* 文字を上下中央に配置する */
-    justify-content: center; /* 文字を左右中央に配置する */
-    position: absolute; /* 通常の配置から独立させて位置を指定する */
-    top: 35px; /* 画面上端から35pxの位置 */
-    left: 5px; /* 画面左端から5pxの位置 */
-    width: 120px; /* ボタンの幅 */
-    height: 47px; /* ボタンの高さ */
-    flex-shrink: 0; /* ボタンが縮まないようにする */
-    background-color: #ffffff; /* 背景色 */
-    color: #087864; /* 文字色 */
-    border-radius: 40px; /* 角を丸くする */
-    border: 1px solid #b8e5da; /* 枠線の太さと色 */
-    text-decoration: none; /* リンクの下線を消す */
-    font-size: 23px; /* 文字の大きさ */
-    font-weight: bold; /* 文字を太くする */
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* 影を付ける */
-    box-sizing: border-box;
+/* =====================================
+   画面が小さい場合のレイアウト
+===================================== */
+
+@media screen and (max-width: 800px) {
+
+    /* メイン画面をスクロール可能にする */
+    .container {
+        overflow-y: auto;
+    }
+
+    /* カードを縦1列に並べる */
+   .detail-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(290px, 1.1fr) minmax(220px, 1fr);
+    gap: 24px;
+    max-width: 1350px;
+    width: calc(100% - 148px);
+    margin: 0 0 0 120px;
+}
+
+    /* 左右の列を通常表示に戻す */
+    .left-col,
+    .right-col {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* カードの高さを内容に合わせる */
+    .card {
+        height: auto;
+        min-height: auto;
+    }
+
+    /* 基本情報のアイコン */
+    .prof img {
+        width: 80px;
+        height: 80px;
+        margin-right: 12px;
+    }
+
+    /* タイトル */
+    .page-header h1 {
+        font-size: 28px;
+        margin-left: 120px;
+    }
+
+    /* 戻るボタン */
+    .backbutton {
+        width: 100px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+/* 4つのカード全体を少し左に移動 */
+.detail-grid {
+    transform: translateX(-20px);
 }

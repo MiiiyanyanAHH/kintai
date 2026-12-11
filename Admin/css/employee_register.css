@@ -131,7 +131,7 @@ button:hover {
     justify-content: center; /* 文字を左右中央に配置する */
     position: absolute; /* 通常の配置から独立させて位置を指定する */
     top: 35px; /* 画面上端から35pxの位置 */
-    left: 5px; /* 画面左端から5pxの位置 */
+    left: 30px; /* 画面左端から5pxの位置 */
     width: 120px; /* ボタンの幅 */
     height: 47px; /* ボタンの高さ */
     flex-shrink: 0; /* ボタンが縮まないようにする */
@@ -145,6 +145,14 @@ button:hover {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* 影を付ける */
     box-sizing: border-box;
 }
+
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
 
 /* スクロールバーを非表示にする */
 html {
