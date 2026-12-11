@@ -154,15 +154,15 @@ footer {
   height: 40px;
   top: 0;
   z-index: 2;
-  background-color: #C9E5DC;
-  color: #285F50;
+  background-color: #C5D8D0;
+  color: #174D40;
 }
 
 /* 各セルに薄い緑の線 */
 .preview-table th,
 .preview-table td{
-  border-right: 1px solid #d5e2dd;
-  border-bottom: 1px sokid #d5e2dd;
+  border-right: 1px solid #ADC8BC;
+  border-bottom: 1px solid #d5e2dd;
   box-sizing: border-box;
 }
 

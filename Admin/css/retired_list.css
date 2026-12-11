@@ -36,9 +36,11 @@ footer {
 }
 
 .h1_container{
+  text-align: left;
+}
 
-  font-size: 18px;
-  text-align: center;
+.h1_container h1{
+  font-size: 40px;
 }
 .yoko_con .back-link {
   position: absolute;
@@ -48,8 +50,10 @@ footer {
 .yoko_con{
   display: flex;
    align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   position: relative;
+  width: 80%;
+  margin: 0 auto;
 }
 
 
@@ -60,7 +64,7 @@ footer {
     justify-content: center; /* 文字を左右中央に配置する */
     position: absolute; /* 通常の配置から独立させて位置を指定する */
     top: 35px; /* 画面上端から35pxの位置 */
-    left: 5px; /* 画面左端から5pxの位置 */
+    left: 30px; /* 画面左端から5pxの位置 */
     width: 120px; /* ボタンの幅 */
     height: 47px; /* ボタンの高さ */
     flex-shrink: 0; /* ボタンが縮まないようにする */
@@ -75,19 +79,28 @@ footer {
     box-sizing: border-box;
      z-index: 10; /* ほかの要素より前に表示する */
 }
+/* マウスを乗せた時（ホバー時） */
+ .backbutton:hover {
+   background-color: #F0F8F5;
+   border-color: #55bea7;
+   box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
+   transition: 0.2s;
+ }
 
 
 .kazoe{
   font-size: 20px;
   margin-bottom: 19px;
-  margin-left: 30px;
-  background-color: #7e7e7e2d;
-  padding: 3px 60px;
-  border-radius: 19px;
+  margin-left: 0;
+  background-color: #DCE9E3;
+  padding: 6px 35px;
+  border-radius: 30px;
+  color: #285F50;
 }
 .count-number {
-    color: rgb(32, 155, 15);
+    color: #52766B;
     font-size: 23px;
+    font-weight: bold;
 }
 .kazoe_container{
   display: flex;
@@ -97,7 +110,7 @@ footer {
 
 .kintai table{
   margin-top: 0px;
-  width: auto; /* 必要に応じて幅を微調整 */
+  width: 80%; /* 必要に応じて幅を微調整 */
   min-width: 75%;
   margin-left: auto;
   margin-right: auto;
@@ -117,11 +130,11 @@ footer {
   max-height: none;
 }
 
-.preview-table{
+.kintai .preview-table{
   width: 80%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
   margin: 0 auto;
+  border: 1px solid #C9D8D1;
 }
 
 .preview-table th {
@@ -129,8 +142,11 @@ footer {
   height: 40px;
   top: 0;
   z-index: 2;
-  background-color: #354742;
-  color: rgb(255, 255, 255);
+  background-color: #52766B;
+  color: #ffffff;
+  padding: 12px 30px;
+  border: 1px solid #6F9185;
+  white-space: nowrap;
 }
 
 .kintai th {
@@ -140,7 +156,8 @@ footer {
 }
 
 .kintai td{
-  padding:10px 47px;
+  padding:13px 30px;
+  border: 1px solid #D2DED8;
 }
 
 /* 各列のテキスト位置を整える 
@@ -152,5 +169,9 @@ nth-child()は親要素の中で何番目にある要素か指定するもの*/
 
 /* 奇数行 */
 .preview-table tbody tr:nth-child(odd) {
-  background-color: #e0e8e9;
+  background-color: #E5ECE9;
+}
+/* 偶数行 */
+.preview-table tbody tr:nth-child(even) {
+    background-color: #F8FAF9;
 }
