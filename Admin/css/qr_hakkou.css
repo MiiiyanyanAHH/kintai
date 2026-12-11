@@ -257,3 +257,25 @@ body{
     color: #356B57;
     font-size: 13px;
 }
+
+/* 戻るボタンの設定 */
+.backbutton {
+    display: flex;
+    align-items: center; /* 文字を上下中央に配置する */
+    justify-content: center; /* 文字を左右中央に配置する */
+    position: absolute; /* 通常の配置から独立させて位置を指定する */
+    top: 35px; /* 画面上端から35pxの位置 */
+    left: 5px; /* 画面左端から5pxの位置 */
+    width: 120px; /* ボタンの幅 */
+    height: 47px; /* ボタンの高さ */
+    flex-shrink: 0; /* ボタンが縮まないようにする */
+    background-color: #ffffff; /* 背景色 */
+    color: #087864; /* 文字色 */
+    border-radius: 40px; /* 角を丸くする */
+    border: 1px solid #b8e5da; /* 枠線の太さと色 */
+    text-decoration: none; /* リンクの下線を消す */
+    font-size: 23px; /* 文字の大きさ */
+    font-weight: bold; /* 文字を太くする */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* 影を付ける */
+    box-sizing: border-box;
+}

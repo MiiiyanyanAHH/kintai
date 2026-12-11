@@ -264,6 +264,7 @@
 ?>
 
 <body>
+    <a href="../../Admin/php/csv_export.php" class="backbutton">←戻る</a>
 
     <?php include('kanri_header.php'); ?>
     <?php include('kanri_sidebar.php'); ?>
@@ -329,6 +330,8 @@
 
             <?php endforeach; ?>
         </tbody>
+
+
 
 
 </table>

@@ -37,7 +37,7 @@ if ($employee !== null) {
     const qrData = employeeId + ',' + qrDate;
 </script>
 
-    <a href="employee_kanri.php" class="back-link">← 戻る</a>
+    <a href="../../Admin/php/employee_kanri.php" class="backbutton">←戻る</a>
 
     <main class="container">
 
