@@ -53,12 +53,16 @@ width: 100%;
 /* display: flex;		 */
 display: grid;
 flex: 1;
-min-height: 0;		
+min-height: 0;
+
 /* flex-wrap: wrap;				 */
 /* justify-content: space-between;				
 align-items: stretch;
 align-content: flex-start;				 */				
-}				
+}			
+.shusei-content:has(.kintai){
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}	
 
 /* 修正前の画面だけ調整 */
 .shusei-content:not(:has(.kintai)){
@@ -246,11 +250,15 @@ align-items: center;
   box-sizing: border-box;
 }
 
-/* 偶数行に薄い色を付ける */
-.table-scroll tbody tr:nth-child(even){
-  background-color: #f3f8f6;
+/* 通常行は奇数・偶数とも同じ色 */
+.table-scroll tbody tr{
+  background-color: #FDFDFD;
 }
 
+/* 通常行のホバー */
+.table-scroll tbody tr:not(.status-check):not(.status-edited):hover td{
+  background-color: #F8FAFC;
+}
 
 /* 検索エリア */
 .search-area{
@@ -313,7 +321,9 @@ align-items: center;
   justify-content: space-between;
   width: 80%;
   margin: 0 auto;
-  flex: 0 0 80%;
+  height: 55px;
+  flex-shrink: 0;
+  flex: 0 0 80%; 
 }
 /* 検索エリイアの幅 */
 .search-area{

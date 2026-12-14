@@ -74,7 +74,7 @@ if($operation_type === '削除'){
     foreach($detail_ids as $id){
       //対象の勤怠を取得
       $stmt = $pdo->prepare(
-        "select employee_id, operation_type
+        "select employee_id, work_date, operation_type
         from attendance_details
         where detail_id = ?
         and is_deleted = 0
@@ -120,16 +120,18 @@ if($operation_type === '削除'){
       $stmt = $pdo->prepare(
         "insert into correction_logs(
         employee_id,
+        work_date,
         admin_id,
         changed_at,
         changed_item,
         new_value,
         operation_type
-        ) values(?,?,now(),?,?,?)"
+        ) values(?,?,?,now(),?,?,?)"
       );
 
       $stmt->execute([
         $detail['employee_id'],
+        $detail['work_date'],
         $admin_id,
         $changed_item,
         $new_value,
@@ -179,6 +181,11 @@ $end_time = !empty($data['end_time']) ? $data['end_time']:null;
 
 $work_type =  $data['work_type'] ?? null;
 
+//変更前の値
+$old_start_time = $data['old_start_time'] ?? '';
+$old_end_time = $data['old_end_time'] ?? '';
+$old_work_type = $data['old_work_type'] ?? '';
+
 
 //勤怠追加の場合
 if($operation_type === '追加'){
@@ -206,6 +213,28 @@ $stmt = $pdo->prepare(
     $end_time,
     $work_type,
     $admin_id
+  ]);
+
+  // 管理者ログを保存 勤怠追加もログへ登録
+  $stmt = $pdo->prepare(
+    "insert into correction_logs(
+      employee_id,
+      work_date,
+      admin_id,
+      changed_at,
+      changed_item,
+      new_value,
+      operation_type
+    ) values(?,?,?,now(),?,?,?)"
+  );
+
+  $stmt->execute([
+    $employee_id,
+    $work_date,
+    $admin_id,
+    '勤怠追加',
+    '出勤：' . ($start_time ?? '未設定') . ' / 退勤：' . ($end_time ?? '未設定') . ' / 勤務区分：' . $work_type,
+    '追加'
   ]);
 
   echo json_encode([
@@ -239,10 +268,14 @@ $existing = $stmt->fetch(PDO::FETCH_ASSOC);
 //既存データがある場合
 if($existing){
 
-    //どの項目が変更されたか判定
-    $start_changed = ($existing['start_time'] != $start_time) ? 1 : 0;
-    $end_changed = ($existing['end_time'] != $end_time) ? 1 : 0;
-    $work_type_changed = ($existing['work_type'] != $work_type) ? 1 : 0;
+  // 時刻の形式を HH:MM にそろえる
+  $existing_start = substr($existing['start_time'] ?? '', 0, 5);
+  $existing_end = substr($existing['end_time'] ?? '', 0, 5);
+
+  // 変更前と変更後を比較
+  $start_changed = ($existing_start != ($start_time ?? '')) ? 1 : 0;
+  $end_changed = ($existing_end != ($end_time ?? '')) ? 1 : 0;
+  $work_type_changed = ($existing['work_type'] != $work_type) ? 1 : 0;
 
   //既存データを更新
   $stmt = $pdo->prepare(
@@ -273,6 +306,11 @@ if($existing){
 
 
 }else{
+    //どの項目が変更されたか判定
+  $start_changed = ($old_start_time != $start_time) ? 1 : 0;
+  $end_changed = ($old_end_time != $end_time) ? 1 : 0;
+  $work_type_changed = ($old_work_type != $work_type) ? 1 : 0;
+
   //新しい勤怠データを登録
   $stmt = $pdo->prepare(
     "insert into attendance_details(
@@ -288,7 +326,7 @@ if($existing){
       start_time_changed,
       end_time_changed,
       work_type_changed
-    ) values(?,?,?,?,?,?,?,'修正',?,1,1,1)"
+    ) values(?,?,?,?,?,?,?,'修正',?,?,?,?)"
   );
 
   $stmt->execute([
@@ -299,9 +337,48 @@ if($existing){
     $work_type,
     $original_start,
     $original_end,
-    $admin_id
+    $admin_id,
+    $start_changed,
+    $end_changed,
+    $work_type_changed
   ]);
 }
+
+  //変更履歴を保存
+  $log_changed_at = date('Y-m-d H:i:s');
+
+  //変更された項目だけ登録
+  $log_items = [
+    '出勤時間' => [$start_changed, $start_time],
+    '退勤時間' => [$end_changed, $end_time],
+    '勤務区分' => [$work_type_changed, $work_type]
+  ];
+
+  foreach($log_items as $item => [$changed, $new_value]){
+    if($changed){
+      $stmt = $pdo->prepare(
+        "insert into correction_logs(
+          employee_id,
+          work_date,
+          admin_id,
+          changed_at,
+          changed_item,
+          new_value,
+          operation_type
+        ) values(?,?,?,?,?,?,?)"
+      );
+
+      $stmt->execute([
+        $employee_id,
+        $work_date,
+        $admin_id,
+        $log_changed_at,
+        $item,
+        $new_value,
+        '修正'
+      ]);
+    }
+  }
 
 //保存成功をjavascriptに返す
 echo json_encode([

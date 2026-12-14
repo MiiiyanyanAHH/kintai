@@ -30,6 +30,7 @@
                   <th>変更日時</th>
                   <th>変更者ID</th>
                   <th>対象社員ID</th>
+                  <th>対象日付</th>
                   <th>変更項目</th>
                   <th>変更後の値</th>
                   <th>操作種別</th>
@@ -44,6 +45,7 @@
                     correction_logs.changed_at, 
                     correction_logs.admin_id, 
                     correction_logs.employee_id, 
+                    correction_logs.work_date,
                     correction_logs.changed_item, 
                     correction_logs.new_value, 
                     correction_logs.operation_type 
@@ -66,6 +68,7 @@
                           echo '<td>' . htmlspecialchars($row['changed_at']) . '</td>';
                           echo '<td>' . htmlspecialchars($row['admin_id']) . '</td>';
                           echo '<td>' . htmlspecialchars($row['employee_id']) . '</td>';
+                          echo '<td>'. htmlspecialchars($row['work_date']).'</td>';
                           echo '<td>' . htmlspecialchars($row['changed_item']) . '</td>';
                           echo '<td>' .htmlspecialchars($row['new_value']) . '</td>';
                           echo '<td>' . htmlspecialchars($row['operation_type']) . '</td>';

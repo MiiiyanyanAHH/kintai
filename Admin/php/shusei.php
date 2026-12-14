@@ -438,7 +438,16 @@ unset($row);
                      ).'</td>';
                       
                       //修正ボタン
-                      echo '<td><button type="button" class="edit-btn">修正</button></td>';
+                      if(
+                        isset($data['detail']) &&
+                        $data['detail']['operation_type'] === '追加'
+                      ){
+                        //追加した勤怠は修正できない
+                        echo '<td></td>';
+                      }else{
+                        //通常の勤怠・修正済み勤怠は修正できる
+                        echo '<td><button type="button" class="edit-btn">修正</button></td>';
+                      }
                       echo '</tr>';
                     }
               ?> 
@@ -556,12 +565,19 @@ unset($row);
           const newWorkType = cells[6].querySelector('select').value;
 
         console.log({
-          employeeId,
-          workDate,
-          originalStart,
-          originalEnd,
+          // employeeId,
+          // workDate,
+          // originalStart,
+          // originalEnd,
+          // newStartTime,
+          // newEndTime,
+          // newWorkType
+
+          oldStartTime: row.dataset.startTime,
           newStartTime,
+          oldEndTime: row.dataset.endTime,
           newEndTime,
+          oldWorkType: row.dataset.workType,
           newWorkType
       });
 
@@ -576,6 +592,13 @@ unset($row);
         work_date: workDate,
         original_start_timestamp: originalStart,
         original_end_timestamp: originalEnd,
+        
+        //変更前の値
+        old_start_time: row.dataset.startTime,
+        old_end_time: row.dataset.endTime,
+        old_work_type: row.dataset.workType,
+
+        //変更後の値
         start_time: newStartTime,
         end_time: newEndTime,
         work_type: newWorkType
