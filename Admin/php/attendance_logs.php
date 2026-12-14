@@ -1,5 +1,6 @@
-<?php session_start(); 
-
+<<?php
+// 管理者のログイン状態や権限を確認するファイルを読み込む
+require_once __DIR__ . '/admin_auth.php';
 ?>
 
 

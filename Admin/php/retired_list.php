@@ -1,10 +1,6 @@
 <?php
-// データベースに接続
-$pdo = new PDO(
-    'mysql:host=localhost;dbname=kinta_db;charset=utf8mb4',
-    'root',
-    ''
-);
+// 管理者のログイン状態や権限を確認するファイルを読み込む
+require_once __DIR__ . '/admin_auth.php';
 
 try{
 //エラー発生したら例外発生させる。

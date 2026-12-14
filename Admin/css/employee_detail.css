@@ -1,4 +1,3 @@
-
 /* =====================================
    全体の設定
 ===================================== */
@@ -40,6 +39,7 @@ footer {
     overflow: hidden;
 }
 
+
 /* =====================================
    ページ上部
 ===================================== */
@@ -62,34 +62,11 @@ footer {
 
 /* 戻るボタン */
 .backbutton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     position: absolute;
     top: 35px;
     left: 30px;
-    width: 120px;
-    height: 47px;
-    flex-shrink: 0;
-    background-color: #ffffff;
-    color: #087864;
-    border-radius: 40px;
-    border: 1px solid #b8e5da;
-    text-decoration: none;
-    font-size: 23px;
-    font-weight: bold;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    box-sizing: border-box;
-    z-index: 10;
 }
 
-/* 戻るボタンのホバー */
-.backbutton:hover {
-    background-color: #F0F8F5;
-    border-color: #55bea7;
-    box-shadow: 0 4px 10px rgba(7, 93, 80, 0.15);
-    transition: 0.2s;
-}
 
 /* =====================================
    左右2列・カード配置
@@ -165,6 +142,7 @@ footer {
     border-bottom: 1px solid #BEC4B9;
 }
 
+
 /* =====================================
    基本情報
 ===================================== */
@@ -205,21 +183,40 @@ footer {
     font-size: 20px;
 }
 
+
 /* =====================================
    管理者権限
 ===================================== */
 
-/* 管理者ID・パスワード */
-.kanri span {
-    font-size: 21px;
-    margin-left: 10px;
+/* 管理者ID・パスワードの行 */
+.kanri .con {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    max-width: none;
+    gap: 0;
 }
 
 /* 項目名 */
-.kanri p {
-    text-align: justify;
-    text-align-last: justify;
-    width: 130px;
+.kanri .con p {
+    flex: 0 0 140px;
+    width: 140px;
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: left;
+    text-align-last: auto;
+    line-height: 1.5;
+}
+
+/* ID・パスワードの値 */
+.kanri .con span {
+    display: inline-block;
+    font-size: 21px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
 }
 
 /* =====================================
@@ -240,7 +237,7 @@ footer {
 
     /* ボタンを少し上に移動 */
     position: relative;
-    top: -8px;
+    top: -7px;
 }
 
 /* アカウントを無効化・有効化ボタン */
@@ -254,6 +251,11 @@ footer {
     font-weight: bold;
     cursor: pointer;
     border: none;
+
+    
+    /* ボタンを少し上に移動 */
+    position: relative;
+    top: -7px;
 }
 
 /* 権限を変更ボタンのホバー */
@@ -271,6 +273,7 @@ footer {
     background-color: #ad7373;
     color: #f3f3f3;
 }
+
 
 /* =====================================
    システム機能・QRコードボタン
@@ -315,6 +318,7 @@ footer {
 .QR_gr:hover {
     background-color: #658a67;
 }
+
 
 /* =====================================
    退職手続き
@@ -361,6 +365,7 @@ footer {
 .btn-touroku:hover {
     background-color: #e5bb89;
 }
+
 
 /* =====================================
    モーダル共通
@@ -473,6 +478,7 @@ footer {
     padding-top: 0;
 }
 
+
 /* =====================================
    権限選択モーダル
 ===================================== */
@@ -530,6 +536,7 @@ footer {
 #authority-form .modal-btn {
     margin-top: 25px;
 }
+
 
 /* =====================================
    アカウント発行完了モーダル
@@ -615,25 +622,54 @@ footer {
     font-weight: bold;
 }
 
-/* パスワード入力欄 */
+/* =====================================
+   ID・パスワード入力欄
+===================================== */
+
+/* 入力欄とボタンの配置 */
 .account-result-input-wrap {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
+    width: 100%;
 }
 
-/* パスワード */
+/* ID・パスワードの入力欄 */
 .account-result-input {
-    width: 210px;
-    padding: 7px;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 48px;
+    padding: 7px 12px;
+    box-sizing: border-box;
     font-size: 16px;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 6px;
 }
 
-/* パスワード表示ボタン */
-.account-result-eye {
+/* 目のボタン・コピー共通 */
+.account-result-eye,
+.account-result-copy {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: #e8f3ec;
     cursor: pointer;
-    padding: 5px 8px;
+    font-size: 20px;
+}
+
+/* 目のボタン・コピーのホバー */
+.account-result-eye:hover,
+.account-result-copy:hover {
+    background-color: #d4e9dc;
 }
 
 /* 注意事項 */
@@ -655,6 +691,7 @@ footer {
 .account-result-message-text {
     font-size: 14px;
 }
+
 
 /* =====================================
    QRコード表示モーダル
@@ -722,6 +759,7 @@ footer {
     background-color: #323535;
 }
 
+
 /* =====================================
    QRコード再発行完了モーダル
 ===================================== */
@@ -786,6 +824,7 @@ footer {
     background-color: #323535;
 }
 
+
 /* =====================================
    QRコード印刷プレビュー
 ===================================== */
@@ -843,6 +882,7 @@ footer {
         display: inline-block;
     }
 }
+
 
 /* =====================================
    QRコード再発行・退職日登録の確認モーダル
@@ -916,6 +956,7 @@ footer {
     background-color: #1e5246;
 }
 
+
 /* =====================================
    退職手続き完了アイコン
 ===================================== */
@@ -934,6 +975,7 @@ footer {
     font-weight: bold;
 }
 
+
 /* =====================================
    画面が小さい場合のレイアウト
 ===================================== */
@@ -945,18 +987,18 @@ footer {
         overflow-y: auto;
     }
 
-    /* カードを縦1列に並べる */
-   .detail-grid {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: minmax(290px, 1.1fr) minmax(220px, 1fr);
-    gap: 24px;
-    max-width: 1350px;
-    width: calc(100% - 148px);
-    margin: 0 0 0 120px;
-}
+    /* カード配置 */
+    .detail-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: minmax(290px, 1.1fr) minmax(220px, 1fr);
+        gap: 24px;
+        max-width: 1350px;
+        width: calc(100% - 148px);
+        margin: 0 0 0 120px;
+    }
 
     /* 左右の列を通常表示に戻す */
     .left-col,
@@ -984,14 +1026,12 @@ footer {
         font-size: 28px;
         margin-left: 120px;
     }
-
-    /* 戻るボタン */
-    .backbutton {
-        width: 100px;
-        height: 40px;
-        font-size: 18px;
-    }
 }
+
+
+/* =====================================
+   4つのカード全体の位置調整
+===================================== */
 
 /* 4つのカード全体を少し左に移動 */
 .detail-grid {

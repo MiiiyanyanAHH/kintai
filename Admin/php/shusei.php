@@ -1,12 +1,7 @@
-<?php session_start(); 
+<?php
+require_once __DIR__ . '/admin_auth.php';
 
 $admin_id = $_SESSION['admin_id']?? '';
-
-  $pdo = new PDO(
-    'mysql:host=localhost;dbname=kinta_db;charset=utf8mb4',
-    'root',
-    ''
-);
 
 //社員一覧を取得退職者を除外
 $stmt = $pdo->query("select * from employees where retire_date is null");
@@ -505,64 +500,54 @@ unset($row);
     </main>   
 
     <?php include('footer.php'); ?>
-    <script>
-      const table = document.querySelector('.kintai table');
+    
+<script>
+    // 勤怠一覧のテーブルを取得
+    const table = document.querySelector('.kintai table');
 
-      if(table){
-      //テーブル全体にクリックイベントを設定
-      table.addEventListener('click',function(event){
-        //押されたボタンを取得
-        const button = event.target.closest('button');
+    if (table) {
 
-        if(!button) return;
+        // テーブル全体にクリックイベントを設定
+        table.addEventListener('click', function(event) {
 
-        //ボタンがある行を取得
-        const row = button.closest('tr');
-        const cells = row.querySelectorAll('td');
-        const actionCell = cells[7];
+            // 押されたボタンを取得
+            const button = event.target.closest('button');
 
-        //①修正ボタンが押されたとき
-        if(button.classList.contains('edit-btn')){
-          const startTime = cells[3].textContent.trim();
-          const endTime = cells[5].textContent.trim();
-          const workType = cells[6].textContent.trim();
+            if (!button) return;
 
-          //修正前の値を保存しておく
-          row.dataset.startTime = startTime;
-          row.dataset.endTime = endTime;
-          row.dataset.workType = workType;
+            // ボタンがある行を取得
+            const row = button.closest('tr');
+            const cells = row.querySelectorAll('td');
+            const actionCell = cells[7];
 
-          //出勤時間
-          cells[3].innerHTML = `<input type="time" value="${startTime}">`;
+            // ① 修正ボタンが押されたとき
+            if (button.classList.contains('edit-btn')) {
 
-          //退勤時間
-          cells[5].innerHTML = `<input type="time" value="${endTime}">`;
+                const startTime = cells[3].textContent.trim();
+                const endTime = cells[5].textContent.trim();
+                const workType = cells[6].textContent.trim();
 
-          //勤務区分
-          cells[6].innerHTML = `<select>
-                               <option value="通常勤務" ${workType === '通常勤務' ? 'selected':''}>通常勤務</option>
-                               <option value="有給" ${workType === '有給' ? 'selected' : ''}>有給</option>
-                               <option value="欠勤" ${workType ===  '欠勤' ? 'selected' : ''}>欠勤</option>
-                               </select>
-                            `;
+                // 修正前の値を保存しておく
+                row.dataset.startTime = startTime;
+                row.dataset.endTime = endTime;
+                row.dataset.workType = workType;
 
-          //操作ボタンを切り替える
-          actionCell.innerHTML = `
-              <button type="button" class="save-btn">保存</button>
-              <button type="button" class="cancel-btn">キャンセル</button>
-          `;
-        }
+                // 出勤時間
+                cells[3].innerHTML =
+                    `<input type="time" value="${startTime}">`;
 
-        //②保存ボタンが押されたとき
-        else if(button.classList.contains('save-btn')){
-            const employeeId = row.dataset.employeeId;
-            const workDate = row.dataset.workDate;
-            const originalStart = row.dataset.originalStart;
-            const originalEnd = row.dataset.originalEnd;
+                // 退勤時間
+                cells[5].innerHTML =
+                    `<input type="time" value="${endTime}">`;
 
-          const newStartTime = cells[3].querySelector('input').value;
-          const newEndTime = cells[5].querySelector('input').value;
-          const newWorkType = cells[6].querySelector('select').value;
+                // 勤務区分
+                cells[6].innerHTML = `
+                    <select>
+                        <option value="通常勤務" ${workType === '通常勤務' ? 'selected' : ''}>通常勤務</option>
+                        <option value="有給" ${workType === '有給' ? 'selected' : ''}>有給</option>
+                        <option value="欠勤" ${workType === '欠勤' ? 'selected' : ''}>欠勤</option>
+                    </select>
+                `;
 
         console.log({
           // employeeId,
@@ -580,7 +565,15 @@ unset($row);
           oldWorkType: row.dataset.workType,
           newWorkType
       });
+                // 操作ボタンを切り替える
+                actionCell.innerHTML = `
+                    <button type="button" class="save-btn">保存</button>
+                    <button type="button" class="cancel-btn">キャンセル</button>
+                `;
+            }
 
+            // ② 保存ボタンが押されたとき
+            else if (button.classList.contains('save-btn')) {
 
           fetch('shusei_save.php', {
         method: 'POST',
@@ -607,207 +600,266 @@ unset($row);
 .then(response => response.json())
 .then(data => {
     console.log(data);
+                const employeeId = row.dataset.employeeId;
+                const workDate = row.dataset.workDate;
+                const originalStart = row.dataset.originalStart;
+                const originalEnd = row.dataset.originalEnd;
 
+                const newStartTime = cells[3].querySelector('input').value;
+                const newEndTime = cells[5].querySelector('input').value;
+                const newWorkType = cells[6].querySelector('select').value;
 
-    if(data.success){
-      alert('勤怠を保存しました。');
-      location.reload();
- }else { 
-  alert(data.message);
-  
- }
-})
- .catch(error => {
-    console.error('保存エラー：',error);
-    alert('保存中にエラーが発生しました。');
- });
+                // 入力内容を確認
+                console.log({
+                    employeeId,
+                    workDate,
+                    originalStart,
+                    originalEnd,
+                    newStartTime,
+                    newEndTime,
+                    newWorkType
+                });
 
- }
+                // 修正内容をPHPに送信
+                fetch('shusei_save.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        employee_id: employeeId,
+                        work_date: workDate,
+                        original_start_timestamp: originalStart,
+                        original_end_timestamp: originalEnd,
+                        start_time: newStartTime,
+                        end_time: newEndTime,
+                        work_type: newWorkType
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
 
-        //③キャンセルボタンが押されたとき
-        else if(button.classList.contains('cancel-btn')){
-          //修正前の値に戻す
-            cells[3].textContent = row.dataset.startTime;
-            cells[5].textContent = row.dataset.endTime;
-            cells[6].textContent = row.dataset.workType;
+                    console.log(data);
 
-            //操作欄を修正ボタンに戻す
-            actionCell.innerHTML = `
-              <button type="button" class = "edit-btn">修正</button>
-            `;
-        }
+                    if (data.success) {
+                        alert('勤怠を保存しました。');
+                        location.reload();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('保存エラー：', error);
+                    alert('保存中にエラーが発生しました。');
+                });
+            }
 
-      });
- }
-      //ポップアップを取得する
-      const addModal = document.getElementById('addModal');
-      const addBtn = document.getElementById('add-btn');
-      const closeModal = document.getElementById('closeModal');
+            // ③ キャンセルボタンが押されたとき
+            else if (button.classList.contains('cancel-btn')) {
 
-      //クリックしたときにポップアップを開閉する処理
-      //勤怠追加ボタンを押したとき
-      addBtn.addEventListener('click', function(){
-        addModal.hidden = false;
-      });
+                // 修正前の値に戻す
+                cells[3].textContent = row.dataset.startTime;
+                cells[5].textContent = row.dataset.endTime;
+                cells[6].textContent = row.dataset.workType;
 
-      //キャンセルボタンを押したとき
-      closeModal.addEventListener('click', function(){
-        addModal.hidden = true;
-      });
-
-      //勤怠追加フォーム
-      const addForm = document.getElementById('addForm');
-
-      addForm.addEventListener('submit', function(event){
-        //フォーム送信によるページ更新を防ぐ
-        event.preventDefault();
-
-        //入力内容を取得
-        const employeeId = document.getElementById('addEmployeeId').value;
-        const workDate = document.getElementById('addDate').value;
-        const startTime = document.getElementById('addStartTime').value;
-        const endTime = document.getElementById('addEndTime').value;
-        const workType = document.getElementById('addWorkType').value;
-
-        //入力内容をPHPに送信
-        fetch('shusei_save.php',{
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            employee_id: employeeId,
-            work_date: workDate,
-            start_time: startTime,
-            end_time: endTime,
-            work_type:workType,
-            operation_type: '追加'
-
-          })
-        })
-       .then(response => response.json()).then(data=> {
-        console.log(data);
-
-        if(data.success){
-          alert('勤怠を追加しました。');
-          location.reload();
-        } else {
-          alert(data.message);
-        }
-       })
-       .catch(error => {
-        console.error('追加エラー:', error);
-        alert('勤怠の追加に失敗しました。');
-      });
-      //submitイベントの終了
- });
-
-
- //削除モードのボタンを取得
- const deleteModeBtn = document.getElementById('deleteModeBtn');
- const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
- const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-
- //チェックボックスがある列を取得
- const deleteColumns = document.querySelectorAll('.delete-column');
-
-//チェックボックスを取得
-const deleteCheckboxes = document.querySelectorAll('.delete-checkbox');
-
-//チェックされた数に応じて削除ボタンを切り替える
-function updateDeleteButton(){
-  //チェックされているチェックボックスの数を数える
-  const checkedCount = document.querySelectorAll(
-    '.delete-checkbox:checked'
-  ).length;
-
-  //1件以上選択されていれば削除ボタンを有効にする
-  confirmDeleteBtn.disabled = checkedCount == 0;
-}
-
-//チェックボックスに変更があったとき
-deleteCheckboxes.forEach(checkbox => {
-  checkbox.addEventListener('change',updateDeleteButton);
-});
-
-//削除モードを開始
-deleteModeBtn.addEventListener('click', function(){
-  //チェックボックスを表示
-  deleteColumns.forEach(column =>{
-    column.hidden = false;
-  });
-  //ボタンを切り替える
-  deleteModeBtn.hidden = true;
-  cancelDeleteBtn.hidden = false;
-  confirmDeleteBtn.hidden = false;
-});
-
-//削除モードをキャンセル
-cancelDeleteBtn.addEventListener('click', function(){
-  //チェックを全て外す
-  deleteCheckboxes.forEach(checkbox => {
-    checkbox.checked = false;
-  });
-
-  //チェックボックスを非表示
-  deleteColumns.forEach(column => {
-    column.hidden = true;
-  });
-
-  //ボタンをもとに戻す
-  deleteModeBtn.hidden = false;
-  cancelDeleteBtn.hidden = true;
-  confirmDeleteBtn.hidden = true;
-  confirmDeleteBtn.disabled = true;
-});
-
-//選択した勤怠を削除する
-confirmDeleteBtn.addEventListener('click', function(){
-  //チェックされたチェックボックスを取得
-  const checkedBoxes = document.querySelectorAll(
-    '.delete-checkbox:checked'
-  );
-
-  //選択されたdetail_idを配列にする
-  const deleteIds = Array.from(checkedBoxes).map(
-    checkbox => checkbox.value
-  );
-
-  //選択された勤怠がなければ修了
-  if(deleteIds.length === 0){
-    return;
-  }
-  //削除対象を確認
-  //削除前に確認
-  if(!confirm('選択した勤怠を削除します。\n\n・修正した勤怠：修正前の状態に戻ります。\n・追加した勤怠：勤怠データが削除されます。\n\nよろしいですか？')){
-    return;
-  }
-  //PHPに削除対象のIDを送信
-  fetch('shusei_save.php',{
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      operation_type: '削除',
-      detail_ids: deleteIds
-    })
-  })
-  .then(response => response.json())
-  .then(result => {
-    alert(result.message);
-
-    if(result.success){
-      location.reload();
+                // 操作欄を修正ボタンに戻す
+                actionCell.innerHTML = `
+                    <button type="button" class="edit-btn">修正</button>
+                `;
+            }
+        });
     }
-  })
-  .catch(error => {
-    console.error('削除エラー：', error);
-    alert('通信に失敗しました。');
-  });
-  
-});
-    </script>
+
+
+    // 勤怠追加ポップアップの要素を取得
+    const addModal = document.getElementById('addModal');
+    const addBtn = document.getElementById('add-btn');
+    const closeModal = document.getElementById('closeModal');
+
+    // 勤怠追加ボタンが存在する場合
+    if (addBtn && addModal && closeModal) {
+
+        // 勤怠追加ボタンを押したとき
+        addBtn.addEventListener('click', function() {
+            addModal.hidden = false;
+        });
+
+        // キャンセルボタンを押したとき
+        closeModal.addEventListener('click', function() {
+            addModal.hidden = true;
+        });
+
+        // 勤怠追加フォーム
+        const addForm = document.getElementById('addForm');
+
+        addForm.addEventListener('submit', function(event) {
+
+            // フォーム送信によるページ更新を防ぐ
+            event.preventDefault();
+
+            // 入力内容を取得
+            const employeeId = document.getElementById('addEmployeeId').value;
+            const workDate = document.getElementById('addDate').value;
+            const startTime = document.getElementById('addStartTime').value;
+            const endTime = document.getElementById('addEndTime').value;
+            const workType = document.getElementById('addWorkType').value;
+
+            // 入力内容をPHPに送信
+            fetch('shusei_save.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    employee_id: employeeId,
+                    work_date: workDate,
+                    start_time: startTime,
+                    end_time: endTime,
+                    work_type: workType,
+                    operation_type: '追加'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+
+                console.log(data);
+
+                if (data.success) {
+                    alert('勤怠を追加しました。');
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('追加エラー:', error);
+                alert('勤怠の追加に失敗しました。');
+            });
+        });
+    }
+
+
+    // 削除モードのボタンを取得
+    const deleteModeBtn = document.getElementById('deleteModeBtn');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    // チェックボックスがある列を取得
+    const deleteColumns = document.querySelectorAll('.delete-column');
+
+    // チェックボックスを取得
+    const deleteCheckboxes = document.querySelectorAll('.delete-checkbox');
+
+    // 削除ボタンが存在する場合
+    if (deleteModeBtn && cancelDeleteBtn && confirmDeleteBtn) {
+
+        // チェックされた数に応じて削除ボタンを切り替える
+        function updateDeleteButton() {
+
+            // チェックされている数を数える
+            const checkedCount = document.querySelectorAll(
+                '.delete-checkbox:checked'
+            ).length;
+
+            // 1件以上選択されていれば削除ボタンを有効にする
+            confirmDeleteBtn.disabled = checkedCount === 0;
+        }
+
+        // チェックボックスに変更があったとき
+        deleteCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateDeleteButton);
+        });
+
+        // 削除モードを開始
+        deleteModeBtn.addEventListener('click', function() {
+
+            // チェックボックスを表示
+            deleteColumns.forEach(column => {
+                column.hidden = false;
+            });
+
+            // ボタンを切り替える
+            deleteModeBtn.hidden = true;
+            cancelDeleteBtn.hidden = false;
+            confirmDeleteBtn.hidden = false;
+        });
+
+        // 削除モードをキャンセル
+        cancelDeleteBtn.addEventListener('click', function() {
+
+            // チェックをすべて外す
+            deleteCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // チェックボックスを非表示
+            deleteColumns.forEach(column => {
+                column.hidden = true;
+            });
+
+            // ボタンを元に戻す
+            deleteModeBtn.hidden = false;
+            cancelDeleteBtn.hidden = true;
+            confirmDeleteBtn.hidden = true;
+            confirmDeleteBtn.disabled = true;
+        });
+
+        // 選択した勤怠を削除する
+        confirmDeleteBtn.addEventListener('click', function() {
+
+            // チェックされたチェックボックスを取得
+            const checkedBoxes = document.querySelectorAll(
+                '.delete-checkbox:checked'
+            );
+
+            // 選択されたdetail_idを配列にする
+            const deleteIds = Array.from(checkedBoxes).map(
+                checkbox => checkbox.value
+            );
+
+            // 選択された勤怠がなければ終了
+            if (deleteIds.length === 0) {
+                return;
+            }
+
+            // 削除前に確認
+            if (!confirm(
+                '選択した勤怠を削除します。\n\n' +
+                '・修正した勤怠：修正前の状態に戻ります。\n' +
+                '・追加した勤怠：勤怠データが削除されます。\n\n' +
+                'よろしいですか？'
+            )) {
+                return;
+            }
+
+            // PHPに削除対象のIDを送信
+            fetch('shusei_save.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    operation_type: '削除',
+                    detail_ids: deleteIds
+                })
+            })
+            .then(response => response.json())
+            .then(result => {
+
+                alert(result.message);
+
+                if (result.success) {
+                    location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('削除エラー：', error);
+                alert('通信に失敗しました。');
+            });
+        });
+    }
+</script>
+
      <!-- ハンバーガーメニュー用JavaScript -->
     <script src="../js/kanri_menu.js"></script>
   </body>

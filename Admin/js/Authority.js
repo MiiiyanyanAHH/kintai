@@ -24,6 +24,10 @@ const accountPassword = document.getElementById('authority-admin-password');//�
 // パスワード表示ボタン
 const passwordViewBtn = document.getElementById('authority-password-view');
 
+// コピー用ボタン
+const adminIdCopyBtn = document.getElementById('authority-id-copy');
+const passwordCopyBtn = document.getElementById('authority-password-copy');
+
 // アカウント発行完了モーダルの閉じるボタン
 const accountCloseBtn = document.getElementById('authority-account-close');
 
@@ -114,7 +118,8 @@ if (authorityForm) {
                     accountEmployeeName.textContent = data.employee_name;
 
                     // 管理者IDを表示
-                    accountAdminId.textContent = data.admin_id;
+                    // accountAdminId.textContent = data.admin_id;
+                       accountAdminId.value = data.admin_id;
 
                     // パスワードを設定
                     accountPassword.value = data.password;
@@ -154,6 +159,57 @@ if (passwordViewBtn && accountPassword) {
             accountPassword.type = 'text';
         } else {
             accountPassword.type = 'password';
+        }
+    });
+
+}
+
+// =====================================
+// 管理者ID・パスワードのコピー機能
+// =====================================
+
+
+// 管理者IDをコピー
+if (adminIdCopyBtn && accountAdminId) {
+
+    adminIdCopyBtn.addEventListener('click', async () => {
+
+        try {
+
+            // 管理者IDをクリップボードにコピー
+            await navigator.clipboard.writeText(accountAdminId.value);
+
+            alert('管理者IDをコピーしました。');
+
+        } catch (error) {
+
+            console.error('コピーエラー：', error);
+            alert('管理者IDのコピーに失敗しました。');
+
+        }
+
+    });
+
+}
+
+
+// パスワードをコピー
+if (passwordCopyBtn && accountPassword) {
+
+    passwordCopyBtn.addEventListener('click', async () => {
+
+        try {
+
+            // パスワードをクリップボードにコピー
+            await navigator.clipboard.writeText(accountPassword.value);
+
+            alert('パスワードをコピーしました。');
+
+        } catch (error) {
+
+            console.error('コピーエラー：', error);
+            alert('パスワードのコピーに失敗しました。');
+
         }
 
     });

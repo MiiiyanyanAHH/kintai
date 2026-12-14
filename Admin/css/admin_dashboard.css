@@ -341,3 +341,45 @@ body {
 .attendance-card:nth-child(2) th {
     background-color: #F8EBDD;
 }
+
+/* =====================================
+   出勤者・出勤予定一覧のスクロール設定
+===================================== */
+
+/* テーブルを表示するカード */
+.attendance-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* テーブル部分をスクロール可能にする */
+.attendance-card table {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-collapse: collapse;
+}
+
+/* テーブルの見出しを固定 */
+.attendance-card thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* テーブルの幅を維持 */
+.attendance-card thead,
+.attendance-card tbody {
+    width: 100%;
+}
+
+/* 列幅を均等にする */
+.attendance-card tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
