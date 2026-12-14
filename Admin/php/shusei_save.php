@@ -1,9 +1,11 @@
 <?php
-session_start();
+// 管理者のログイン状態や権限を確認するファイルを読み込む
+require_once __DIR__ . '/admin_auth.php';
+
 header('Content-Type: application/json; charset=utf-8');
 
-//データベース接続
-$pdo = new PDO('mysql:host=localhost;dbname=kinta_db;charset=utf8mb4','root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+// データベース接続
+// $pdo = new PDO('mysql:host=localhost;dbname=kinta_db;charset=utf8mb4','root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
 //JavaScriptから送られたJSONデータを受け取る
 // $data = json_decode(file_get_contents('php://input'),true);
@@ -17,14 +19,7 @@ $admin_id = $_SESSION['admin_id'] ?? '';
 //操作の種類を取得
 $operation_type = $data['operation_type'] ?? '修正';
 
-//管理者ログイン確認
-if(empty($admin_id)){
-  echo json_encode([
-    'success' => false,
-    'message' => 'ログインしてください。'
-  ]);
-  exit;
-}
+
 //削除以外の場合は社員IDと勤務日を確認
 if($operation_type !== '削除'){
   if(

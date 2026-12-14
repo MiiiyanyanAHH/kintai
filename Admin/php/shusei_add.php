@@ -1,5 +1,6 @@
 <?php
-session_start();
+// 管理者のログイン状態や権限を確認するファイルを読み込む
+require_once __DIR__ . '/admin_auth.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -16,14 +17,6 @@ if (empty($admin_id)) {
 }
 
 try {
-    // データベースに接続
-    $pdo = new PDO(
-        'mysql:host=localhost;dbname=kinta_db;charset=utf8mb4',
-        'root',
-        '',
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
-
     // JavaScriptから送られたデータを受け取る
     $data = json_decode(file_get_contents('php://input'), true);
 

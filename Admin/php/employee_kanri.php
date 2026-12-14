@@ -1,5 +1,7 @@
-
 <?php
+// 管理者のログイン状態や権限を確認するファイルを読み込む
+require_once __DIR__ . '/admin_auth.php';
+
 // データベースに接続
 $pdo = new PDO(
     'mysql:host=localhost;dbname=kinta_db;charset=utf8mb4',
@@ -36,11 +38,6 @@ $sql = "SELECT e.employee_id,e.employee_name,e.hire_date,e.retire_date,a.active,
   echo "接続失敗:".$e->getMessage();
   exit();
 }
-?>
-
-
-<?php
-session_start();
 ?>
 
 <!DOCTYPE html>

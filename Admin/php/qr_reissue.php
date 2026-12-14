@@ -1,4 +1,3 @@
-
 <?php
 //QRコード再発行のため、QRコード識別日更新する処理
 session_start();
