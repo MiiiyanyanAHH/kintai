@@ -228,7 +228,7 @@ footer {
     margin-top: 10px;
     margin-bottom: 12px;
     padding: 7px 18px;
-    background-color: #79a37b;
+    background-color: #8B7BA8;
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -260,7 +260,7 @@ footer {
 
 /* 権限を変更ボタンのホバー */
 .btn-outline:hover {
-    background-color: #658a67;
+    background-color: #74638F;
 }
 
 /* アカウントを無効化・有効化ボタンのホバー */
@@ -272,6 +272,11 @@ footer {
 #disable_modalbtn {
     background-color: #ad7373;
     color: #f3f3f3;
+}
+
+/* アカウントを無効化ボタンのホバー */
+#disable_modalbtn:hover {
+    background-color: #925d5d;
 }
 
 
@@ -763,6 +768,16 @@ footer {
 /* =====================================
    QRコード再発行完了モーダル
 ===================================== */
+
+/* QRコード再発行ボタン */
+.QR_reset_btn {
+    background-color: #668FA8;
+}
+
+.QR_reset_btn:hover {
+    background-color: #52788F;
+}
+
 
 /* モーダル本体 */
 .qr-reissue-content {

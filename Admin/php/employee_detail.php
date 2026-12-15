@@ -319,7 +319,7 @@ try {
 
 
               <div>
-                <button type="button" id="QR_reset" class="QR_gr">QRコード再発行</button>
+                <button type="button"  id="QR_reset"  class="QR_gr QR_reset_btn">QRコード再発行</button>
               </div>
             </div>
 
