@@ -50,7 +50,8 @@ $sql = "
             log_days.work_date,
             NULL AS start_plan,
             NULL AS end_plan,
-            NULL AS work_type
+            '通常勤務' AS work_type
+
 
         FROM (
             SELECT
@@ -287,6 +288,64 @@ foreach ($detailsList as $detail) {
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
+// 勤怠情報が要確認かどうか判定する
+foreach ($attendanceList as &$row) {
+
+    // 出勤・退勤時刻を取得する
+    $startTime = $row['start_time'] ?? '';
+    $endTime = $row['end_time'] ?? '';
+
+    // 出勤・退勤の有無を確認する
+    $hasStartTime = !empty($startTime);
+    $hasEndTime = !empty($endTime);
+
+    // 勤務予定が登録されているか確認する
+    $hasSchedule = (
+        !empty($row['start_plan']) ||
+        !empty($row['end_plan'])
+    );
+
+    // 勤務区分を取得する
+    $workType = $row['work_type'] ?? '';
+
+    // 初期状態は通常とする
+    $row['is_attention'] = false;
+
+    // ① 欠勤なのに打刻がある場合
+    if ($workType === '欠勤') {
+
+        if ($hasStartTime || $hasEndTime) {
+            $row['is_attention'] = true;
+        }
+
+    // ② 有給なのに出勤・退勤時刻がそろっていない場合
+    } elseif ($workType === '有給') {
+
+        if (!$hasStartTime || !$hasEndTime) {
+            $row['is_attention'] = true;
+        }
+
+    // ③ 勤務予定があるのに出勤・退勤時刻がそろっていない場合
+    } elseif ($hasSchedule) {
+
+        if (!$hasStartTime || !$hasEndTime) {
+            $row['is_attention'] = true;
+        }
+
+    // ④ 勤務予定がないのに打刻がある場合
+    } elseif ($hasStartTime || $hasEndTime) {
+
+        $row['is_attention'] = true;
+    }
+}
+
+// foreachで使用した参照を解除する
+unset($row);
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // 表示順を整理する
 usort($attendanceList, function ($a, $b) {
 

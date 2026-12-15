@@ -198,3 +198,13 @@ main.container > div {
     border-top: none; 
     box-sizing: border-box; 
 }
+
+/* 要確認の勤怠行 */
+.preview-table tbody tr.status-check td {
+    background-color: #FFE5E5;
+}
+
+/* 要確認の勤怠行にマウスを乗せたとき */
+.preview-table tbody tr.status-check:hover td {
+    background-color: #FADADA;
+}

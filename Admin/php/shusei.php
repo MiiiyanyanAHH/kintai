@@ -174,21 +174,28 @@ $detail_stmt->execute([
 ]);
 
 $details = $detail_stmt->fetchAll(PDO::FETCH_ASSOC);
-//元の勤怠データと修正データを照合する
+// 元の勤怠データと修正データを照合する
 foreach($rows as &$row){
   foreach ($details as $detail){
+
+    // 追加データは既存の行と照合しない
+    if ($detail['operation_type'] === '追加') {
+      continue;
+    }
+
     if(
         $row['original_start_timestamp'] == $detail['original_start_timestamp'] &&
         $row['original_end_timestamp'] == $detail['original_end_timestamp'] &&
         $row['display_date'] == $detail['work_date']
     ){
-      //修正データが見つかった場合
+      // 修正データが見つかった場合
       $row['detail'] = $detail;
       break;
     }
   }
 }
 unset($row);
+
   //追加された勤怠データを一覧に追加
   foreach($details as $detail){
 
@@ -338,35 +345,80 @@ unset($row);
           <tbody>
           <?php 
                     foreach($rows as $data){
-                      
+                      // 行の状態を判定する
+                        $rowClass = '';
 
-                      //行の状態を判定する
-                      $rowClass = '';
+                        // 出勤・退勤時刻を取得する
+                        if (isset($data['detail'])) {
+                            // 管理者が修正・追加したデータ
+                            $checkStartTime = $data['detail']['start_time'] ?? '';
+                            $checkEndTime = $data['detail']['end_time'] ?? '';
+                            $checkWorkType = $data['detail']['work_type'] ?? '';
+                        } else {
+                            // 通常のQR打刻データ
+                            $checkStartTime = $data['shukin_time'] ?? '';
+                            $checkEndTime = $data['taikin_time'] ?? '';
+                            $checkWorkType = $data['work_type'] ?? '';
 
-                      //管理者が追加・修正した勤怠
-                      if(isset($data['detail'])){
-                        $rowClass ='status-edited';
-                      }else{
-                        //実際の出勤・退勤時刻を取得
-                                            $checkStartTime = $data['shukin_time'] ?? '';
-                        $checkEndTime = $data['taikin_time'] ?? '';
-
-                        // 打刻漏れがある場合
-                        if(
-                          (
-                             !empty($data['start_plan']) ||
-                             !empty($checkStartTime) ||
-                              !empty($checkEndTime)
-                           ) &&
-                           (
-                              empty($checkStartTime) || 
-                              empty($checkEndTime)
-                           ) &&
-                           ($data['work_type'] ?? '') !== '欠勤'
-                           ){
-                            $rowClass = 'status-check';
+                            // QR打刻がある場合は通常勤務として扱う
+                            if (
+                                empty($checkWorkType) &&
+                                (!empty($checkStartTime) || !empty($checkEndTime))
+                            ) {
+                                $checkWorkType = '通常勤務';
+                            }
                         }
-                    }
+
+                        // 出勤・退勤の有無を確認する
+                        $hasStartTime = !empty($checkStartTime);
+                        $hasEndTime = !empty($checkEndTime);
+
+                        // 勤務予定があるか確認する
+                        $hasSchedule = (
+                            !empty($data['start_plan']) ||
+                            !empty($data['end_plan'])
+                        );
+
+                        // 要確認かどうかを判定する
+                        $isAttention = false;
+
+                        // ① 欠勤なのに打刻がある場合
+                        if ($checkWorkType === '欠勤') {
+
+                            if ($hasStartTime || $hasEndTime) {
+                                $isAttention = true;
+                            }
+
+                        // ② 有給なのに出勤・退勤時刻がそろっていない場合
+                        } elseif ($checkWorkType === '有給') {
+
+                            if (!$hasStartTime || !$hasEndTime) {
+                                $isAttention = true;
+                            }
+
+                        // ③ 勤務予定があるのに出勤・退勤時刻がそろっていない場合
+                        } elseif ($hasSchedule) {
+
+                            if (!$hasStartTime || !$hasEndTime) {
+                                $isAttention = true;
+                            }
+
+                        // ④ 勤務予定がないのに打刻がある場合
+                        } elseif ($hasStartTime || $hasEndTime) {
+
+                            $isAttention = true;
+                        }
+
+                        // 要確認を優先して色を設定する
+                        if ($isAttention) {
+                            $rowClass = 'status-check';
+
+                        // 要確認ではなく、管理者が修正・追加したデータは青色
+                        } elseif (isset($data['detail'])) {
+                            $rowClass = 'status-edited';
+                        }
+
+                      
                       
                       echo '<tr class="'.$rowClass.'"
                         data-employee-id="'.htmlspecialchars($employee_id, ENT_QUOTES, 'UTF-8').'"

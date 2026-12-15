@@ -124,7 +124,7 @@ $attendanceList = prepareAttendanceData($pdo, $startDate, $endDate);
 
                         <?php foreach ($attendanceList as $row): ?>
 
-                            <tr>
+                            <tr class="<?= !empty($row['is_attention']) ? 'status-check' : '' ?>">
 
                                 <td>
                                     <?= htmlspecialchars($row['employee_id'] ?? '', ENT_QUOTES, 'UTF-8') ?>
