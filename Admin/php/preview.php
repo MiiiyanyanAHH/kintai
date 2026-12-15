@@ -39,6 +39,14 @@ $endDate = date('Y-m-d', strtotime($startDate . '+1 month'));
 //関数呼び出し 勤怠データを取得・整理する
 $attendanceList = prepareAttendanceData($pdo, $startDate, $endDate);
 
+// 要確認の勤怠データの件数を数える
+$attentionCount = 0;
+
+foreach ($attendanceList as $row) {
+    if (!empty($row['is_attention'])) {
+        $attentionCount++;
+    }
+}
 
 ?>
 <!DOCTYPE html>
@@ -81,20 +89,21 @@ $attendanceList = prepareAttendanceData($pdo, $startDate, $endDate);
                 <p><?= $year ?>年<?= $monthnumber ?>月 プレビュー</p>
 
                 <!-- CSV出力ボタン -->
-                <a
-                    href="csv_download.php?month=<?= urlencode($month) ?>"
-                    class="csv-download-button"
-                >
+                    <a
+                        href="csv_download.php?month=<?= urlencode($month) ?>"
+                        class="csv-download-button"
+                        onclick="<?= $attentionCount > 0 ? "return confirm('要確認の勤怠データが {$attentionCount} 件あります。このままCSVを出力しますか？');" : '' ?>"
+                    >
 
-                    <!-- ダウンロードアイコン -->
-                    <span class="download-icon">
-                        <span></span>
-                    </span>
+                        <!-- ダウンロードアイコン -->
+                        <span class="download-icon">
+                            <span></span>
+                        </span>
 
-                    <!-- ボタンの文字 -->
-                    CSV出力
+                        <!-- ボタンの文字 -->
+                        CSV出力
 
-                </a>
+                    </a>
 
             </div>
 
