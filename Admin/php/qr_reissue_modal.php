@@ -1,6 +1,5 @@
+
 <!--QR再発行確認モーダルと、確定モーダル-->
-
-
 
 <!-- QRコード再発行確認モーダル -->
 <div id="reissue_checkmodal" class="modal" hidden>

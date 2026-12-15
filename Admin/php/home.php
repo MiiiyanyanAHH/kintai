@@ -1,3 +1,6 @@
+
+<!-- 打刻画面or社員管理画面を選択するところ -->
+
 <!DOCTYPE html>
 <html lang="ja">
   

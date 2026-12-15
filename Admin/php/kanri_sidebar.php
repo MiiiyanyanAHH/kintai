@@ -1,4 +1,6 @@
 
+<!-- サイドバーのメニュー内容 -->
+
 <aside class="kanri-sidebar" id="kanri-sidebar">
 
     <nav class="kanri-sidebar-menu">
