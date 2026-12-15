@@ -549,22 +549,15 @@ unset($row);
                     </select>
                 `;
 
-        console.log({
-          // employeeId,
-          // workDate,
-          // originalStart,
-          // originalEnd,
-          // newStartTime,
-          // newEndTime,
-          // newWorkType
-
-          oldStartTime: row.dataset.startTime,
-          newStartTime,
-          oldEndTime: row.dataset.endTime,
-          newEndTime,
-          oldWorkType: row.dataset.workType,
-          newWorkType
-      });
+      //   console.log({
+      //      employeeId,
+      //      workDate,
+      //      originalStart,
+      //      originalEnd,
+      //      newStartTime,
+      //      newEndTime,
+      //      newWorkType
+      // });
                 // 操作ボタンを切り替える
                 actionCell.innerHTML = `
                     <button type="button" class="save-btn">保存</button>
@@ -572,87 +565,61 @@ unset($row);
                 `;
             }
 
-            // ② 保存ボタンが押されたとき
-            else if (button.classList.contains('save-btn')) {
+    
+else if (button.classList.contains('save-btn')) {
 
-          fetch('shusei_save.php', {
+    // 行から社員ID・勤務日・元の打刻を取得
+    const employeeId = row.dataset.employeeId;
+    const workDate = row.dataset.workDate;
+    const originalStart = row.dataset.originalStart;
+    const originalEnd = row.dataset.originalEnd;
+
+    // 入力された修正後の値を取得
+    const newStartTime = cells[3].querySelector('input').value;
+    const newEndTime = cells[5].querySelector('input').value;
+    const newWorkType = cells[6].querySelector('select').value;
+
+    // 修正内容をPHPに送信
+    fetch('shusei_save.php', {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-        employee_id: employeeId,
-        work_date: workDate,
-        original_start_timestamp: originalStart,
-        original_end_timestamp: originalEnd,
-        
-        //変更前の値
-        old_start_time: row.dataset.startTime,
-        old_end_time: row.dataset.endTime,
-        old_work_type: row.dataset.workType,
+            employee_id: employeeId,
+            work_date: workDate,
+            original_start_timestamp: originalStart,
+            original_end_timestamp: originalEnd,
 
-        //変更後の値
-        start_time: newStartTime,
-        end_time: newEndTime,
-        work_type: newWorkType
+            // 変更前の値
+            old_start_time: row.dataset.startTime,
+            old_end_time: row.dataset.endTime,
+            old_work_type: row.dataset.workType,
+
+            // 変更後の値
+            start_time: newStartTime,
+            end_time: newEndTime,
+            work_type: newWorkType
+        })
     })
-})
-.then(response => response.json())
-.then(data => {
-    console.log(data);
-                const employeeId = row.dataset.employeeId;
-                const workDate = row.dataset.workDate;
-                const originalStart = row.dataset.originalStart;
-                const originalEnd = row.dataset.originalEnd;
+    .then(response => response.json())
+    .then(data => {
 
-                const newStartTime = cells[3].querySelector('input').value;
-                const newEndTime = cells[5].querySelector('input').value;
-                const newWorkType = cells[6].querySelector('select').value;
+        console.log(data);
 
-                // 入力内容を確認
-                console.log({
-                    employeeId,
-                    workDate,
-                    originalStart,
-                    originalEnd,
-                    newStartTime,
-                    newEndTime,
-                    newWorkType
-                });
+        if (data.success) {
+            alert('勤怠を保存しました。');
+            location.reload();
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('保存エラー：', error);
+        alert('保存中にエラーが発生しました。');
+    });
+}
 
-                // 修正内容をPHPに送信
-                fetch('shusei_save.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        employee_id: employeeId,
-                        work_date: workDate,
-                        original_start_timestamp: originalStart,
-                        original_end_timestamp: originalEnd,
-                        start_time: newStartTime,
-                        end_time: newEndTime,
-                        work_type: newWorkType
-                    })
-                })
-                .then(response => response.json())
-                .then(data => {
-
-                    console.log(data);
-
-                    if (data.success) {
-                        alert('勤怠を保存しました。');
-                        location.reload();
-                    } else {
-                        alert(data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('保存エラー：', error);
-                    alert('保存中にエラーが発生しました。');
-                });
-            }
 
             // ③ キャンセルボタンが押されたとき
             else if (button.classList.contains('cancel-btn')) {
