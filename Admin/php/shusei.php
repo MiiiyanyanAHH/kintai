@@ -1,7 +1,8 @@
 
-<!-- 月別勤怠修正画面 -->
 
 <?php
+/////////////月別勤怠修正画面////////////
+
 require_once __DIR__ . '/admin_auth.php';
 
 $admin_id = $_SESSION['admin_id']?? '';

@@ -1,7 +1,7 @@
 
-<!-- （csv用）勤怠データを取得・整理する関数 -->
 
 <?php
+///////////(csv用）勤怠データを取得・整理する関数//////////
 
 // 勤怠データを取得・整理する関数
 function prepareAttendanceData($pdo, $startDate, $endDate) {

@@ -1,7 +1,8 @@
 
-<!-- QRコード再発行のため、QRコード識別日更新する処理 -->
 
 <?php
+//////////QRコード再発行のため、QRコード識別日更新する処理////////////
+
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 

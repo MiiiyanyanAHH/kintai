@@ -1,7 +1,9 @@
 
-<!-- ログイン画面 -->
 
-<?php session_start(); 
+<?php
+////////////ログイン画面///////////
+
+session_start(); 
 // ログイン状態などのセッションを使えるようにする[セッションは、ページを移動してもログイン状態などの情報を引き継ぐための仕組み]
 //データベースに接続 
 $pdo = new PDO('mysql:host=localhost; dbname=kinta_db; charset=utf8mb4', 'root', '',
