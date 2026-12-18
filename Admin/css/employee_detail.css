@@ -1050,5 +1050,6 @@ footer {
 
 /* 4つのカード全体を少し左に移動 */
 .detail-grid {
-    transform: translateX(-20px);
+    position: relative;
+    left: -20px;
 }
