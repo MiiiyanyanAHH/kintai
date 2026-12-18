@@ -1,4 +1,11 @@
+
+
+
+
 <?php
+// 勤怠管理システムの共通設定を読み込む
+  require_once __DIR__ . '/../../common/attendance_config.php';
+
 $data = json_decode(file_get_contents("php://input"),true);
 
 $employeeId = $data["employeeId"];
@@ -16,7 +23,7 @@ $sql->execute([$employeeId,$qrIssueDate]);
     //退職日を検索しNULLだったらログテーブルを検索
     if($result["retire_date"] == NULL){
         //タイムゾーン設定
-        date_default_timezone_set('Asia/Tokyo');
+        //date_default_timezone_set('Asia/Tokyo');
         //ログテーブルを検索。社員IDと今日の日付と一致するログがあるか。(ここのコードを修正)
         //$sql=$pdo->prepare('select * from attendance_logs where employee_id=? and DATE(time_stamp)=? order by time_stamp desc limit 1');
         //$sql->execute([$employeeId,date('Y-m-d')]);
@@ -29,15 +36,25 @@ $sql->execute([$employeeId,$qrIssueDate]);
         //$attendanceTime = '2026-11-26 04:00:01';
 
        // 打刻日時から4時間1秒引いて、勤務日を判定する
-        $targetDate = date('Y-m-d', strtotime($attendanceTime . ' -4 hours -1 second'));
+        //$targetDate = date('Y-m-d', strtotime($attendanceTime . ' -4 hours -1 second'));
 
         // 勤怠日の開始時刻(午前4時1秒)
-        $startTime = $targetDate . ' 04:00:01';
+        //$startTime = $targetDate . ' 04:00:01';
 
         // 開始時刻の日付から1日後の日付を取得する
-        $nextDate = date('Y-m-d', strtotime($startTime . ' +1 day'));
+        //$nextDate = date('Y-m-d', strtotime($startTime . ' +1 day'));
         // 翌日の午前4時00分01秒を終了時刻に設定する
-        $endTime = $nextDate . ' 04:00:01';
+        //$endTime = $nextDate . ' 04:00:01';
+        // 38行目～47行目を下記の3行に変更
+
+        // 勤務日を取得する
+            $targetDate = getWorkDate($attendanceTime);
+
+        // 勤務日の開始時刻を取得する
+            $startTime = getWorkStartTime($targetDate);
+
+        // 勤務日の終了時刻を取得する
+            $endTime = getWorkEndTime($startTime);
 
         // QRコードを読み取った社員の、勤務日の最新の打刻ログを検索する
         $sql = $pdo->prepare('select * from attendance_logs where employee_id=? and

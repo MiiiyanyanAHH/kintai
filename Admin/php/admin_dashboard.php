@@ -3,6 +3,9 @@
 <?php
 //////////管理者ダッシュボード画面//////////
 
+// 勤怠管理システムの共通設定を読み込む
+require_once __DIR__ . '/../../common/attendance_config.php';
+
 // 管理者のログイン状態や権限を確認するファイルを読み込む
 require_once __DIR__ . '/admin_auth.php';
 
@@ -26,10 +29,22 @@ $stmt->execute(['employee_id' => $employee_id]);
 // 検索結果から氏名を取得
 $loginUser = $stmt->fetch();
 
-// 今日の勤務日を取得する
-$now = new DateTime('now', new DateTimeZone('Asia/Tokyo'));
-$now->modify('-4 hours -1 second'); // 4時間1秒前に設定
-$workDate = $now->format('Y-m-d');
+// 今日の勤務日を取得する(ここを修正しました)
+//$now = new DateTime('now', new DateTimeZone('Asia/Tokyo'));
+//$now->modify('-4 hours -1 second'); // 4時間1秒前に設定
+//$workDate = $now->format('Y-m-d');
+
+// 現在の日時を取得する
+$attendanceTime = date('Y-m-d H:i:s');
+
+// 共通関数を使って今日の勤務日を取得する
+$workDate = getWorkDate($attendanceTime);
+
+// 勤務日の開始時刻を取得する
+$startTime = getWorkStartTime($workDate);
+
+// 勤務日の終了時刻を取得する
+$endTime = getWorkEndTime($startTime);
 
 // 今日の勤務予定者を取得するSQL
 $sql = "SELECT 
@@ -37,20 +52,22 @@ $sql = "SELECT
               e.employee_name, 
               a.start_plan, 
               a.end_plan,
+
         (SELECT l.time_type
          FROM attendance_logs l
          WHERE l.employee_id = a.employee_id
-               AND l.time_stamp > CONCAT(a.work_date, ' 04:00:00')
-               AND l.time_stamp <= DATE_ADD(CONCAT(a.work_date, ' 04:00:00'), INTERVAL 1 DAY)
-               ORDER BY l.time_stamp DESC LIMIT 1) AS latest_time_type,
+               AND l.time_stamp >= :start_time1
+               AND l.time_stamp < :end_time1
+         ORDER BY l.time_stamp DESC LIMIT 1) AS latest_time_type,
+
         (SELECT DATE_FORMAT(l.time_stamp, '%H:%i')
-        FROM attendance_logs l
-        WHERE l.employee_id = a.employee_id
-                AND l.time_stamp > CONCAT(a.work_date, ' 04:00:00')
-                AND l.time_stamp <= DATE_ADD(CONCAT(a.work_date, ' 04:00:00'), INTERVAL 1 DAY)
-                AND l.time_type = '出勤'
-        ORDER BY l.time_stamp DESC LIMIT 1) AS attendance_time
-        
+         FROM attendance_logs l
+         WHERE l.employee_id = a.employee_id
+               AND l.time_stamp >= :start_time2
+               AND l.time_stamp < :end_time2
+               AND l.time_type = '出勤'
+         ORDER BY l.time_stamp DESC LIMIT 1) AS attendance_time
+
         FROM attendance a
         INNER JOIN employees e ON a.employee_id = e.employee_id
         WHERE a.work_date = :work_date
@@ -58,7 +75,14 @@ $sql = "SELECT
 
 // SQLを実行する
 $stmt = $pdo->prepare($sql);
-$stmt->execute(['work_date' => $workDate]);
+$stmt->execute([
+    'start_time1' => $startTime,
+    'end_time1' => $endTime,
+    'start_time2' => $startTime,
+    'end_time2' => $endTime,
+    'work_date' => $workDate
+]);
+
 
 // 今日の勤務予定者をすべて取得
 $todaySchedule = $stmt->fetchAll();

@@ -80,8 +80,7 @@ foreach ($attendanceList as $row) {
             <!-- プレビュータイトルと各ボタン -->
             <div class="preview-heading">
 
-                <!-- 戻るボタン -->
-                <a href="../../Admin/php/csv_export.php" class="backbutton">
+                <a href="csv_export.php?month=<?= urlencode($month) ?>" class="backbutton">
                     ←戻る
                 </a>
 
