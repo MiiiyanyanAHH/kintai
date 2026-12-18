@@ -31,7 +31,7 @@ VALUES
 ('E00002', 'ADM9X4M', '2kM0&2xR', 1, 0),
 ('E00003', 'ADM3B8Q', 'KbPc94E6', 1, 0),
 ('E00004', 'ADM6T1R', 'Z3L7bcwQ', 1, 0),
-('E000014','ADMYSFA', 'NTA9Lhot', 1, 0),
+('E00014','ADMYSFA', 'NTA9Lhot', 1, 0),
 
 ('E00005', 'ADM2W5N', 'nDdpbc1r', 1, 1),
 ('E00007', 'ADM8C3J', 'LQxvXDC4', 1, 1),
