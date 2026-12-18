@@ -31,14 +31,14 @@ VALUES
 ('E00002', 'ADM9X4M', '2kM0&2xR', 1, 0),
 ('E00003', 'ADM3B8Q', 'KbPc94E6', 1, 0),
 ('E00004', 'ADM6T1R', 'Z3L7bcwQ', 1, 0),
-('E000014','ADMYSFA', 'NTA9Lhot', 1, 0),
+('E00014','ADMYSFA', 'NTA9Lhot', 1, 0),
 
 ('E00005', 'ADM2W5N', 'nDdpbc1r', 1, 1),
 ('E00007', 'ADM8C3J', 'LQxvXDC4', 1, 1),
 ('E00009', 'ADM4H9L', 'It#4VxRG', 1, 1),
 ('E00011', 'ADM5F2D', 'CyEiNx7y', 1, 1),
 ('E00013', 'ADM1Y7K', 'lSGlK!E3', 1, 1),
-('E00015', 'ADMWQU2', '&vrZCfy7', 1, 1),
+('E00015', 'ADMWQU2', '&vrZCfy7', 1, 1);
 -- ('E00017', 'ADM6N8B', '39EwH$f7', 1, 1),
 -- ('E00019', 'ADM7J4X', '5pfA8d3U', 1, 1),
 -- ('E00020', 'ADM3L9W', 'A8mK2pQ5', 1, 1);
