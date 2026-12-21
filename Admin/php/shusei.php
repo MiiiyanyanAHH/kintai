@@ -483,10 +483,18 @@ if (
 
 
                                     // 要確認を優先して色を設定する
-                                    if ($isAttention) {
+                                    // 追加データは勤務区分や時刻に関係なく青色
+                                    if (
+                                        isset($data['detail']) &&
+                                        $data['detail']['operation_type'] === '追加'
+                                    ) {
+                                        $rowClass = 'status-edited';
+
+                                    // それ以外は要確認を優先
+                                    } elseif ($isAttention) {
                                         $rowClass = 'status-check';
 
-                                    // 要確認ではなく、管理者が修正・追加したデータは青色
+                                    // 修正済みデータは青色
                                     } elseif (isset($data['detail'])) {
                                         $rowClass = 'status-edited';
                                     }
@@ -638,12 +646,12 @@ if (
 
                             <label>
                                 出勤時刻
-                                <input type="time" id="addStartTime">
+                                <input type="time" id="addStartTime" required>
                             </label>
 
                             <label>
                                 退勤時刻
-                                <input type="time" id="addEndTime">
+                                <input type="time" id="addEndTime" required>
                             </label>
 
                             <label>
@@ -652,7 +660,7 @@ if (
                                     <option value="" selected disabled>勤務区分を選択してください</option>
                                     <option value="通常勤務">通常勤務</option>
                                     <option value="有給">有給</option>
-                                    <option value="欠勤">欠勤</option>
+                                    <!-- <option value="欠勤">欠勤</option> -->
                                 </select>
                             </label>
 

@@ -188,6 +188,20 @@ $old_work_type = $data['old_work_type'] ?? '';
 
 //勤怠追加の場合
 if($operation_type === '追加'){
+// 勤怠追加の必須項目を確認
+if (
+    $start_time === null ||
+    $end_time === null ||
+    $work_type === null ||
+    !in_array($work_type, ['通常勤務', '有給'], true)
+) {
+    echo json_encode([
+        'success' => false,
+        'message' => '出勤時刻・退勤時刻・勤務区分を正しく入力してください。'
+    ]);
+    exit;
+}
+
 
 $stmt = $pdo->prepare(
   "insert into attendance_details(
