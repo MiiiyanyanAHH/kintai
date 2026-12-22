@@ -3,6 +3,10 @@
 <?php
 //////////管理者のログイン状態や権限を確認するファイル///////////
 
+// PHPのタイムゾーンを日本時間に設定
+date_default_timezone_set('Asia/Tokyo');
+
+
 // セッションがまだ開始されていない場合だけ、セッションを開始する
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
